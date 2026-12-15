@@ -1,0 +1,775 @@
+title: Notes on Real Analysis
+author: Arjun Joisha
+items:
+  home:
+    title: Home
+    path: /
+    kind: home
+    available: true
+  preface:
+    title: Preface
+    path: /preface/
+    kind: frontmatter
+    available: false
+  real-and-complex-numbers:
+    title: "Real and Complex Number Systems"
+    path: /real-and-complex-numbers/
+    kind: chapter
+    number: 1
+    available: true
+    sections:
+      - id: real-and-complex-numbers.introduction
+        title: "Introduction"
+        path: /real-and-complex-numbers/introduction/
+        number: "1.1"
+        available: false
+      - id: real-and-complex-numbers.ordered-sets
+        title: "Ordered Sets"
+        path: /real-and-complex-numbers/ordered-sets/
+        number: "1.2"
+        available: false
+      - id: real-and-complex-numbers.fields
+        title: "Fields"
+        path: /real-and-complex-numbers/fields/
+        number: "1.3"
+        available: false
+      - id: real-and-complex-numbers.the-real-field
+        title: "The Real Field"
+        path: /real-and-complex-numbers/the-real-field/
+        number: "1.4"
+        available: false
+      - id: real-and-complex-numbers.extended-real-numbers
+        title: "Extended Real Numbers"
+        path: /real-and-complex-numbers/extended-real-numbers/
+        number: "1.5"
+        available: false
+      - id: real-and-complex-numbers.the-complex-field
+        title: "The Complex Field"
+        path: /real-and-complex-numbers/the-complex-field/
+        number: "1.6"
+        available: false
+      - id: real-and-complex-numbers.euclidean-spaces
+        title: "Euclidean Spaces"
+        path: /real-and-complex-numbers/euclidean-spaces/
+        number: "1.7"
+        available: false
+      - id: real-and-complex-numbers.appendix
+        title: "Appendix"
+        path: /real-and-complex-numbers/appendix/
+        number: "1.8"
+        available: false
+      - id: real-and-complex-numbers.exercises
+        title: "Exercises"
+        path: /real-and-complex-numbers/exercises/
+        number: "1.9"
+        available: false
+  basic-topology:
+    title: "Basic Topology"
+    path: /basic-topology/
+    kind: chapter
+    number: 2
+    available: true
+    sections:
+      - id: basic-topology.finite-and-infinite-sets
+        title: "Finite and Infinite Sets"
+        path: /basic-topology/finite-and-infinite-sets/
+        number: "2.1"
+        available: false
+      - id: basic-topology.metric-spaces
+        title: "Metric Spaces"
+        path: /basic-topology/metric-spaces/
+        number: "2.2"
+        available: false
+      - id: basic-topology.compact-sets
+        title: "Compact Sets"
+        path: /basic-topology/compact-sets/
+        number: "2.3"
+        available: false
+      - id: basic-topology.perfect-sets
+        title: "Perfect Sets"
+        path: /basic-topology/perfect-sets/
+        number: "2.4"
+        available: false
+      - id: basic-topology.connected-sets
+        title: "Connected Sets"
+        path: /basic-topology/connected-sets/
+        number: "2.5"
+        available: false
+      - id: basic-topology.exercises
+        title: "Exercises"
+        path: /basic-topology/exercises/
+        number: "2.6"
+        available: false
+  sequences-and-series:
+    title: "Numerical Sequences and Series"
+    path: /sequences-and-series/
+    kind: chapter
+    number: 3
+    available: true
+    sections:
+      - id: sequences-and-series.convergence-of-sequences
+        title: "Convergence of Sequences"
+        path: /sequences-and-series/convergence-of-sequences/
+        number: "3.1"
+        available: false
+      - id: sequences-and-series.subsequences
+        title: "Subsequences"
+        path: /sequences-and-series/subsequences/
+        number: "3.2"
+        available: false
+      - id: sequences-and-series.cauchy-sequences
+        title: "Cauchy Sequences"
+        path: /sequences-and-series/cauchy-sequences/
+        number: "3.3"
+        available: false
+      - id: sequences-and-series.limit-superior-and-limit-inferior
+        title: "Limit Superior and Limit Inferior"
+        path: /sequences-and-series/limit-superior-and-limit-inferior/
+        number: "3.4"
+        available: false
+      - id: sequences-and-series.special-sequences
+        title: "Special Sequences"
+        path: /sequences-and-series/special-sequences/
+        number: "3.5"
+        available: false
+      - id: sequences-and-series.series
+        title: "Series"
+        path: /sequences-and-series/series/
+        number: "3.6"
+        available: false
+      - id: sequences-and-series.series-with-nonnegative-terms
+        title: "Series with Nonnegative Terms"
+        path: /sequences-and-series/series-with-nonnegative-terms/
+        number: "3.7"
+        available: false
+      - id: sequences-and-series.eulers-number
+        title: "Euler's Number"
+        path: /sequences-and-series/eulers-number/
+        number: "3.8"
+        available: false
+      - id: sequences-and-series.root-and-ratio-tests
+        title: "Root and Ratio Tests"
+        path: /sequences-and-series/root-and-ratio-tests/
+        number: "3.9"
+        available: false
+      - id: sequences-and-series.power-series
+        title: "Power Series"
+        path: /sequences-and-series/power-series/
+        number: "3.10"
+        available: false
+      - id: sequences-and-series.summation-by-parts
+        title: "Summation by Parts"
+        path: /sequences-and-series/summation-by-parts/
+        number: "3.11"
+        available: false
+      - id: sequences-and-series.absolute-convergence
+        title: "Absolute Convergence"
+        path: /sequences-and-series/absolute-convergence/
+        number: "3.12"
+        available: false
+      - id: sequences-and-series.sums-and-products-of-series
+        title: "Sums and Products of Series"
+        path: /sequences-and-series/sums-and-products-of-series/
+        number: "3.13"
+        available: false
+      - id: sequences-and-series.rearrangements
+        title: "Rearrangements"
+        path: /sequences-and-series/rearrangements/
+        number: "3.14"
+        available: false
+      - id: sequences-and-series.exercises
+        title: "Exercises"
+        path: /sequences-and-series/exercises/
+        number: "3.15"
+        available: false
+  continuity:
+    title: "Continuity"
+    path: /continuity/
+    kind: chapter
+    number: 4
+    available: true
+    sections:
+      - id: continuity.limits-of-functions
+        title: "Limits of Functions"
+        path: /continuity/limits-of-functions/
+        number: "4.1"
+        available: false
+      - id: continuity.continuous-functions
+        title: "Continuous Functions"
+        path: /continuity/continuous-functions/
+        number: "4.2"
+        available: false
+      - id: continuity.compactness-and-continuity
+        title: "Compactness and Continuity"
+        path: /continuity/compactness-and-continuity/
+        number: "4.3"
+        available: false
+      - id: continuity.connectedness-and-continuity
+        title: "Connectedness and Continuity"
+        path: /continuity/connectedness-and-continuity/
+        number: "4.4"
+        available: false
+      - id: continuity.discontinuities
+        title: "Discontinuities"
+        path: /continuity/discontinuities/
+        number: "4.5"
+        available: false
+      - id: continuity.monotone-functions
+        title: "Monotone Functions"
+        path: /continuity/monotone-functions/
+        number: "4.6"
+        available: false
+      - id: continuity.infinite-limits-and-limits-at-infinity
+        title: "Infinite Limits and Limits at Infinity"
+        path: /continuity/infinite-limits-and-limits-at-infinity/
+        number: "4.7"
+        available: false
+      - id: continuity.exercises
+        title: "Exercises"
+        path: /continuity/exercises/
+        number: "4.8"
+        available: false
+  differentiation:
+    title: "Differentiation"
+    path: /differentiation/
+    kind: chapter
+    number: 5
+    available: true
+    sections:
+      - id: differentiation.derivatives-of-real-functions
+        title: "Derivatives of Real Functions"
+        path: /differentiation/derivatives-of-real-functions/
+        number: "5.1"
+        available: false
+      - id: differentiation.mean-value-theorems
+        title: "Mean Value Theorems"
+        path: /differentiation/mean-value-theorems/
+        number: "5.2"
+        available: false
+      - id: differentiation.continuity-of-derivatives
+        title: "Continuity of Derivatives"
+        path: /differentiation/continuity-of-derivatives/
+        number: "5.3"
+        available: false
+      - id: differentiation.lhopitals-rule
+        title: "L'Hôpital's Rule"
+        path: /differentiation/lhopitals-rule/
+        number: "5.4"
+        available: false
+      - id: differentiation.higher-derivatives
+        title: "Higher Derivatives"
+        path: /differentiation/higher-derivatives/
+        number: "5.5"
+        available: false
+      - id: differentiation.taylors-theorem
+        title: "Taylor's Theorem"
+        path: /differentiation/taylors-theorem/
+        number: "5.6"
+        available: false
+      - id: differentiation.derivatives-of-vector-valued-functions
+        title: "Derivatives of Vector-Valued Functions"
+        path: /differentiation/derivatives-of-vector-valued-functions/
+        number: "5.7"
+        available: false
+      - id: differentiation.exercises
+        title: "Exercises"
+        path: /differentiation/exercises/
+        number: "5.8"
+        available: false
+  riemann-stieltjes-integral:
+    title: "The Riemann–Stieltjes Integral"
+    path: /riemann-stieltjes-integral/
+    kind: chapter
+    number: 6
+    available: true
+    sections:
+      - id: riemann-stieltjes-integral.definition-and-existence
+        title: "Definition and Existence"
+        path: /riemann-stieltjes-integral/definition-and-existence/
+        number: "6.1"
+        available: false
+      - id: riemann-stieltjes-integral.integral-properties
+        title: "Integral Properties"
+        path: /riemann-stieltjes-integral/integral-properties/
+        number: "6.2"
+        available: false
+      - id: riemann-stieltjes-integral.integration-and-differentiation
+        title: "Integration and Differentiation"
+        path: /riemann-stieltjes-integral/integration-and-differentiation/
+        number: "6.3"
+        available: false
+      - id: riemann-stieltjes-integral.integrating-vector-valued-functions
+        title: "Integrating Vector-Valued Functions"
+        path: /riemann-stieltjes-integral/integrating-vector-valued-functions/
+        number: "6.4"
+        available: false
+      - id: riemann-stieltjes-integral.rectifiable-curves
+        title: "Rectifiable Curves"
+        path: /riemann-stieltjes-integral/rectifiable-curves/
+        number: "6.5"
+        available: false
+      - id: riemann-stieltjes-integral.exercises
+        title: "Exercises"
+        path: /riemann-stieltjes-integral/exercises/
+        number: "6.6"
+        available: false
+  sequences-and-series-of-functions:
+    title: "Sequences and Series of Functions"
+    path: /sequences-and-series-of-functions/
+    kind: chapter
+    number: 7
+    available: true
+    sections:
+      - id: sequences-and-series-of-functions.the-problem-of-interchanging-limits
+        title: "The Problem of Interchanging Limits"
+        path: /sequences-and-series-of-functions/the-problem-of-interchanging-limits/
+        number: "7.1"
+        available: false
+      - id: sequences-and-series-of-functions.uniform-convergence
+        title: "Uniform Convergence"
+        path: /sequences-and-series-of-functions/uniform-convergence/
+        number: "7.2"
+        available: false
+      - id: sequences-and-series-of-functions.continuity-under-uniform-convergence
+        title: "Continuity under Uniform Convergence"
+        path: /sequences-and-series-of-functions/continuity-under-uniform-convergence/
+        number: "7.3"
+        available: false
+      - id: sequences-and-series-of-functions.integration-under-uniform-convergence
+        title: "Integration under Uniform Convergence"
+        path: /sequences-and-series-of-functions/integration-under-uniform-convergence/
+        number: "7.4"
+        available: false
+      - id: sequences-and-series-of-functions.differentiation-under-uniform-convergence
+        title: "Differentiation under Uniform Convergence"
+        path: /sequences-and-series-of-functions/differentiation-under-uniform-convergence/
+        number: "7.5"
+        available: false
+      - id: sequences-and-series-of-functions.equicontinuity
+        title: "Equicontinuity"
+        path: /sequences-and-series-of-functions/equicontinuity/
+        number: "7.6"
+        available: false
+      - id: sequences-and-series-of-functions.the-stone-weierstrass-theorem
+        title: "The Stone–Weierstrass Theorem"
+        path: /sequences-and-series-of-functions/the-stone-weierstrass-theorem/
+        number: "7.7"
+        available: false
+      - id: sequences-and-series-of-functions.exercises
+        title: "Exercises"
+        path: /sequences-and-series-of-functions/exercises/
+        number: "7.8"
+        available: false
+  special-functions:
+    title: "Special Functions"
+    path: /special-functions/
+    kind: chapter
+    number: 8
+    available: true
+    sections:
+      - id: special-functions.power-series
+        title: "Power Series"
+        path: /special-functions/power-series/
+        number: "8.1"
+        available: false
+      - id: special-functions.exponentials-and-logarithms
+        title: "Exponentials and Logarithms"
+        path: /special-functions/exponentials-and-logarithms/
+        number: "8.2"
+        available: false
+      - id: special-functions.trigonometric-functions
+        title: "Trigonometric Functions"
+        path: /special-functions/trigonometric-functions/
+        number: "8.3"
+        available: false
+      - id: special-functions.the-fundamental-theorem-of-algebra
+        title: "The Fundamental Theorem of Algebra"
+        path: /special-functions/the-fundamental-theorem-of-algebra/
+        number: "8.4"
+        available: false
+      - id: special-functions.fourier-series
+        title: "Fourier Series"
+        path: /special-functions/fourier-series/
+        number: "8.5"
+        available: false
+      - id: special-functions.the-gamma-function
+        title: "The Gamma Function"
+        path: /special-functions/the-gamma-function/
+        number: "8.6"
+        available: false
+      - id: special-functions.exercises
+        title: "Exercises"
+        path: /special-functions/exercises/
+        number: "8.7"
+        available: false
+  functions-of-several-variables:
+    title: "Functions of Several Variables"
+    path: /functions-of-several-variables/
+    kind: chapter
+    number: 9
+    available: true
+    sections:
+      - id: functions-of-several-variables.linear-maps
+        title: "Linear Maps"
+        path: /functions-of-several-variables/linear-maps/
+        number: "9.1"
+        available: false
+      - id: functions-of-several-variables.differentiation
+        title: "Differentiation"
+        path: /functions-of-several-variables/differentiation/
+        number: "9.2"
+        available: false
+      - id: functions-of-several-variables.the-contraction-principle
+        title: "The Contraction Principle"
+        path: /functions-of-several-variables/the-contraction-principle/
+        number: "9.3"
+        available: false
+      - id: functions-of-several-variables.the-inverse-function-theorem
+        title: "The Inverse Function Theorem"
+        path: /functions-of-several-variables/the-inverse-function-theorem/
+        number: "9.4"
+        available: false
+      - id: functions-of-several-variables.the-implicit-function-theorem
+        title: "The Implicit Function Theorem"
+        path: /functions-of-several-variables/the-implicit-function-theorem/
+        number: "9.5"
+        available: false
+      - id: functions-of-several-variables.the-rank-theorem
+        title: "The Rank Theorem"
+        path: /functions-of-several-variables/the-rank-theorem/
+        number: "9.6"
+        available: false
+      - id: functions-of-several-variables.determinants
+        title: "Determinants"
+        path: /functions-of-several-variables/determinants/
+        number: "9.7"
+        available: false
+      - id: functions-of-several-variables.higher-order-derivatives
+        title: "Higher-Order Derivatives"
+        path: /functions-of-several-variables/higher-order-derivatives/
+        number: "9.8"
+        available: false
+      - id: functions-of-several-variables.differentiation-under-the-integral-sign
+        title: "Differentiation under the Integral Sign"
+        path: /functions-of-several-variables/differentiation-under-the-integral-sign/
+        number: "9.9"
+        available: false
+      - id: functions-of-several-variables.exercises
+        title: "Exercises"
+        path: /functions-of-several-variables/exercises/
+        number: "9.10"
+        available: false
+  integration-of-differential-forms:
+    title: "Integration of Differential Forms"
+    path: /integration-of-differential-forms/
+    kind: chapter
+    number: 10
+    available: true
+    sections:
+      - id: integration-of-differential-forms.integration
+        title: "Integration"
+        path: /integration-of-differential-forms/integration/
+        number: "10.1"
+        available: false
+      - id: integration-of-differential-forms.primitive-maps
+        title: "Primitive Maps"
+        path: /integration-of-differential-forms/primitive-maps/
+        number: "10.2"
+        available: false
+      - id: integration-of-differential-forms.partitions-of-unity
+        title: "Partitions of Unity"
+        path: /integration-of-differential-forms/partitions-of-unity/
+        number: "10.3"
+        available: false
+      - id: integration-of-differential-forms.change-of-variables
+        title: "Change of Variables"
+        path: /integration-of-differential-forms/change-of-variables/
+        number: "10.4"
+        available: false
+      - id: integration-of-differential-forms.differential-forms
+        title: "Differential Forms"
+        path: /integration-of-differential-forms/differential-forms/
+        number: "10.5"
+        available: false
+      - id: integration-of-differential-forms.simplices-and-chains
+        title: "Simplices and Chains"
+        path: /integration-of-differential-forms/simplices-and-chains/
+        number: "10.6"
+        available: false
+      - id: integration-of-differential-forms.stokes-theorem
+        title: "Stokes' Theorem"
+        path: /integration-of-differential-forms/stokes-theorem/
+        number: "10.7"
+        available: false
+      - id: integration-of-differential-forms.closed-and-exact-forms
+        title: "Closed and Exact Forms"
+        path: /integration-of-differential-forms/closed-and-exact-forms/
+        number: "10.8"
+        available: false
+      - id: integration-of-differential-forms.vector-analysis
+        title: "Vector Analysis"
+        path: /integration-of-differential-forms/vector-analysis/
+        number: "10.9"
+        available: false
+      - id: integration-of-differential-forms.exercises
+        title: "Exercises"
+        path: /integration-of-differential-forms/exercises/
+        number: "10.10"
+        available: false
+  lebesgue-theory:
+    title: "Lebesgue Measure and Integration"
+    path: /lebesgue-theory/
+    kind: chapter
+    number: 11
+    available: true
+    sections:
+      - id: lebesgue-theory.set-functions
+        title: "Set Functions"
+        path: /lebesgue-theory/set-functions/
+        number: "11.1"
+        available: false
+      - id: lebesgue-theory.constructing-lebesgue-measure
+        title: "Constructing Lebesgue Measure"
+        path: /lebesgue-theory/constructing-lebesgue-measure/
+        number: "11.2"
+        available: false
+      - id: lebesgue-theory.measure-spaces
+        title: "Measure Spaces"
+        path: /lebesgue-theory/measure-spaces/
+        number: "11.3"
+        available: false
+      - id: lebesgue-theory.measurable-functions
+        title: "Measurable Functions"
+        path: /lebesgue-theory/measurable-functions/
+        number: "11.4"
+        available: false
+      - id: lebesgue-theory.simple-functions
+        title: "Simple Functions"
+        path: /lebesgue-theory/simple-functions/
+        number: "11.5"
+        available: false
+      - id: lebesgue-theory.lebesgue-integration
+        title: "Lebesgue Integration"
+        path: /lebesgue-theory/lebesgue-integration/
+        number: "11.6"
+        available: false
+      - id: lebesgue-theory.comparison-with-riemann-integration
+        title: "Comparison with Riemann Integration"
+        path: /lebesgue-theory/comparison-with-riemann-integration/
+        number: "11.7"
+        available: false
+      - id: lebesgue-theory.integrating-complex-valued-functions
+        title: "Integrating Complex-Valued Functions"
+        path: /lebesgue-theory/integrating-complex-valued-functions/
+        number: "11.8"
+        available: false
+      - id: lebesgue-theory.square-integrable-functions
+        title: "Square-Integrable Functions"
+        path: /lebesgue-theory/square-integrable-functions/
+        number: "11.9"
+        available: false
+      - id: lebesgue-theory.exercises
+        title: "Exercises"
+        path: /lebesgue-theory/exercises/
+        number: "11.10"
+        available: false
+  bibliography:
+    title: Bibliography
+    path: /bibliography/
+    kind: backmatter
+    available: false
+chapter_order:
+  - real-and-complex-numbers
+  - basic-topology
+  - sequences-and-series
+  - continuity
+  - differentiation
+  - riemann-stieltjes-integral
+  - sequences-and-series-of-functions
+  - special-functions
+  - functions-of-several-variables
+  - integration-of-differential-forms
+  - lebesgue-theory
+reading_order:
+  - preface
+  - real-and-complex-numbers
+  - real-and-complex-numbers.introduction
+  - real-and-complex-numbers.ordered-sets
+  - real-and-complex-numbers.fields
+  - real-and-complex-numbers.the-real-field
+  - real-and-complex-numbers.extended-real-numbers
+  - real-and-complex-numbers.the-complex-field
+  - real-and-complex-numbers.euclidean-spaces
+  - real-and-complex-numbers.appendix
+  - real-and-complex-numbers.exercises
+  - basic-topology
+  - basic-topology.finite-and-infinite-sets
+  - basic-topology.metric-spaces
+  - basic-topology.compact-sets
+  - basic-topology.perfect-sets
+  - basic-topology.connected-sets
+  - basic-topology.exercises
+  - sequences-and-series
+  - sequences-and-series.convergence-of-sequences
+  - sequences-and-series.subsequences
+  - sequences-and-series.cauchy-sequences
+  - sequences-and-series.limit-superior-and-limit-inferior
+  - sequences-and-series.special-sequences
+  - sequences-and-series.series
+  - sequences-and-series.series-with-nonnegative-terms
+  - sequences-and-series.eulers-number
+  - sequences-and-series.root-and-ratio-tests
+  - sequences-and-series.power-series
+  - sequences-and-series.summation-by-parts
+  - sequences-and-series.absolute-convergence
+  - sequences-and-series.sums-and-products-of-series
+  - sequences-and-series.rearrangements
+  - sequences-and-series.exercises
+  - continuity
+  - continuity.limits-of-functions
+  - continuity.continuous-functions
+  - continuity.compactness-and-continuity
+  - continuity.connectedness-and-continuity
+  - continuity.discontinuities
+  - continuity.monotone-functions
+  - continuity.infinite-limits-and-limits-at-infinity
+  - continuity.exercises
+  - differentiation
+  - differentiation.derivatives-of-real-functions
+  - differentiation.mean-value-theorems
+  - differentiation.continuity-of-derivatives
+  - differentiation.lhopitals-rule
+  - differentiation.higher-derivatives
+  - differentiation.taylors-theorem
+  - differentiation.derivatives-of-vector-valued-functions
+  - differentiation.exercises
+  - riemann-stieltjes-integral
+  - riemann-stieltjes-integral.definition-and-existence
+  - riemann-stieltjes-integral.integral-properties
+  - riemann-stieltjes-integral.integration-and-differentiation
+  - riemann-stieltjes-integral.integrating-vector-valued-functions
+  - riemann-stieltjes-integral.rectifiable-curves
+  - riemann-stieltjes-integral.exercises
+  - sequences-and-series-of-functions
+  - sequences-and-series-of-functions.the-problem-of-interchanging-limits
+  - sequences-and-series-of-functions.uniform-convergence
+  - sequences-and-series-of-functions.continuity-under-uniform-convergence
+  - sequences-and-series-of-functions.integration-under-uniform-convergence
+  - sequences-and-series-of-functions.differentiation-under-uniform-convergence
+  - sequences-and-series-of-functions.equicontinuity
+  - sequences-and-series-of-functions.the-stone-weierstrass-theorem
+  - sequences-and-series-of-functions.exercises
+  - special-functions
+  - special-functions.power-series
+  - special-functions.exponentials-and-logarithms
+  - special-functions.trigonometric-functions
+  - special-functions.the-fundamental-theorem-of-algebra
+  - special-functions.fourier-series
+  - special-functions.the-gamma-function
+  - special-functions.exercises
+  - functions-of-several-variables
+  - functions-of-several-variables.linear-maps
+  - functions-of-several-variables.differentiation
+  - functions-of-several-variables.the-contraction-principle
+  - functions-of-several-variables.the-inverse-function-theorem
+  - functions-of-several-variables.the-implicit-function-theorem
+  - functions-of-several-variables.the-rank-theorem
+  - functions-of-several-variables.determinants
+  - functions-of-several-variables.higher-order-derivatives
+  - functions-of-several-variables.differentiation-under-the-integral-sign
+  - functions-of-several-variables.exercises
+  - integration-of-differential-forms
+  - integration-of-differential-forms.integration
+  - integration-of-differential-forms.primitive-maps
+  - integration-of-differential-forms.partitions-of-unity
+  - integration-of-differential-forms.change-of-variables
+  - integration-of-differential-forms.differential-forms
+  - integration-of-differential-forms.simplices-and-chains
+  - integration-of-differential-forms.stokes-theorem
+  - integration-of-differential-forms.closed-and-exact-forms
+  - integration-of-differential-forms.vector-analysis
+  - integration-of-differential-forms.exercises
+  - lebesgue-theory
+  - lebesgue-theory.set-functions
+  - lebesgue-theory.constructing-lebesgue-measure
+  - lebesgue-theory.measure-spaces
+  - lebesgue-theory.measurable-functions
+  - lebesgue-theory.simple-functions
+  - lebesgue-theory.lebesgue-integration
+  - lebesgue-theory.comparison-with-riemann-integration
+  - lebesgue-theory.integrating-complex-valued-functions
+  - lebesgue-theory.square-integrable-functions
+  - lebesgue-theory.exercises
+  - bibliography
+navigation:
+  real-and-complex-numbers:
+    next:
+      title: Chapter 2 overview
+      path: /basic-topology/
+  basic-topology:
+    previous:
+      title: Chapter 1 overview
+      path: /real-and-complex-numbers/
+    next:
+      title: Chapter 3 overview
+      path: /sequences-and-series/
+  sequences-and-series:
+    previous:
+      title: Chapter 2 overview
+      path: /basic-topology/
+    next:
+      title: Chapter 4 overview
+      path: /continuity/
+  continuity:
+    previous:
+      title: Chapter 3 overview
+      path: /sequences-and-series/
+    next:
+      title: Chapter 5 overview
+      path: /differentiation/
+  differentiation:
+    previous:
+      title: Chapter 4 overview
+      path: /continuity/
+    next:
+      title: Chapter 6 overview
+      path: /riemann-stieltjes-integral/
+  riemann-stieltjes-integral:
+    previous:
+      title: Chapter 5 overview
+      path: /differentiation/
+    next:
+      title: Chapter 7 overview
+      path: /sequences-and-series-of-functions/
+  sequences-and-series-of-functions:
+    previous:
+      title: Chapter 6 overview
+      path: /riemann-stieltjes-integral/
+    next:
+      title: Chapter 8 overview
+      path: /special-functions/
+  special-functions:
+    previous:
+      title: Chapter 7 overview
+      path: /sequences-and-series-of-functions/
+    next:
+      title: Chapter 9 overview
+      path: /functions-of-several-variables/
+  functions-of-several-variables:
+    previous:
+      title: Chapter 8 overview
+      path: /special-functions/
+    next:
+      title: Chapter 10 overview
+      path: /integration-of-differential-forms/
+  integration-of-differential-forms:
+    previous:
+      title: Chapter 9 overview
+      path: /functions-of-several-variables/
+    next:
+      title: Chapter 11 overview
+      path: /lebesgue-theory/
+  lebesgue-theory:
+    previous:
+      title: Chapter 10 overview
+      path: /integration-of-differential-forms/

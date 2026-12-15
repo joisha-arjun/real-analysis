@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="{{ lang | default(value="en") }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}{{ config.title }}{% endblock title %}</title>
+<meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+<link rel="icon" href="{{ get_url(path="favicon.svg") }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ get_url(path="css/book.css", cachebust=true) }}">
+<script>
+window.MathJax = {
+  loader: {load: ['[tex]/ams', 'ui/lazy']},
+  options: {
+    lazyMargin: '300px'
+  },
+  tex: {
+    inlineMath: [['$', '$']],
+    displayMath: [['$$', '$$']],
+    processEscapes: true,
+    packages: {'[+]': ['ams']},
+    macros: {
+      id: '\\operatorname{id}',
+      im: '\\operatorname{im}',
+      coker: '\\operatorname{coker}',
+      Hom: '\\operatorname{Hom}',
+      Mor: '\\operatorname{Mor}',
+      vspan: '\\operatorname{span}',
+      rank: '\\operatorname{rank}',
+      tr: '\\operatorname{tr}',
+      Sym: '\\operatorname{Sym}',
+      extp: '\\bigwedge'
+    }
+  },
+  chtml: {matchFontHeight: false},
+  startup: {
+    ready() {
+      const enhanceDisplayMath = (root) => {
+        const nodes = root.matches?.('mjx-container[display="true"]')
+          ? [root]
+          : root.querySelectorAll?.('mjx-container[display="true"]') || [];
+        nodes.forEach((node) => {
+          node.classList.add('math-overflow');
+          if (node.tabIndex < 0) node.tabIndex = 0;
+        });
+      };
+
+      MathJax.startup.defaultReady();
+      MathJax.startup.promise.then(() => {
+        enhanceDisplayMath(document);
+        new MutationObserver((mutations) => {
+          mutations.forEach((mutation) => {
+            mutation.addedNodes.forEach((node) => {
+              if (node.nodeType === Node.ELEMENT_NODE) enhanceDisplayMath(node);
+            });
+          });
+        }).observe(document.body, {childList: true, subtree: true});
+      });
+    }
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@{{ config.extra.mathjax_version }}/tex-chtml.js"></script>
+{% block head %}{% endblock head %}
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="mobile-header">
+<a href="{{ get_url(path="/", trailing_slash=true) }}">{{ config.title }}</a>
+<details class="mobile-nav">
+<summary>Contents</summary>
+<div class="mobile-nav__panel">{% include "partials/sidebar.html" %}</div>
+</details>
+</header>
+<div class="book-layout">
+<aside class="sidebar">{% include "partials/sidebar.html" %}</aside>
+<main id="main-content" class="main-content" tabindex="-1">
+{% block content %}{% endblock content %}
+</main>
+</div>
+<footer class="site-footer">
+<span>© {{ config.extra.author }}</span>
+<a href="{{ get_url(path="licenses/book-engine.txt") }}">Book engine by Dongryul Kim · MIT License</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ config.title }}{% endblock title %}
+{% block content %}
+{% set book = load_data(path="data/book.yml") %}
+<article class="home">
+<header class="home__masthead">
+<h1>{{ book.title }}</h1>
+<p class="home__author">{{ book.author }}</p>
+<div class="home__metadata" aria-label="Edition information">
+<span>Web edition</span>
+</div>
+<nav class="home__actions" aria-label="Start reading">
+{% set first_chapter_id = book.chapter_order | first %}
+{% set first_chapter = book.items | get(key=first_chapter_id) %}
+{% if book.items.preface.available %}<a href="{{ get_url(path=book.items.preface.path, trailing_slash=true) }}">Start reading</a>{% elif first_chapter.available %}<a href="{{ get_url(path=first_chapter.path, trailing_slash=true) }}">View Chapter 1 outline</a>{% endif %}
+</nav>
+</header>
+
+<section class="home__section home__about" aria-labelledby="about-heading">
+<h2 id="about-heading">About the book</h2>
+<div class="prose">{{ section.content | safe }}</div>
+</section>
+
+<section class="home__section contents" aria-label="Contents">
+<ol class="contents__chapters">
+{% set preface = book.items.preface %}
+<li class="contents__matter">
+<div class="contents__chapter"><span class="contents__number" aria-hidden="true"></span>{% if preface.available %}<a href="{{ get_url(path=preface.path, trailing_slash=true) }}">{{ preface.title }}</a>{% else %}<span class="pending">{{ preface.title }}</span>{% endif %}</div>
+</li>
+{% for chapter_id in book.chapter_order %}
+{% set chapter = book.items | get(key=chapter_id) %}
+<li>
+<div class="contents__chapter"><span class="contents__number">{{ chapter.number }}</span>{% if chapter.available %}<a href="{{ get_url(path=chapter.path, trailing_slash=true) }}">{{ chapter.title }}</a>{% else %}<span class="pending">{{ chapter.title }}</span>{% endif %}</div>
+<ol>
+{% for item in chapter.sections %}
+<li><span class="contents__number">{{ item.number }}</span>{% if item.available %}<a href="{{ get_url(path=item.path, trailing_slash=true) }}">{{ item.title }}</a>{% else %}<span class="pending">{{ item.title }}</span>{% endif %}</li>
+{% endfor %}
+</ol>
+</li>
+{% endfor %}
+{% set bibliography = book.items.bibliography %}
+<li class="contents__matter">
+<div class="contents__chapter"><span class="contents__number" aria-hidden="true"></span>{% if bibliography.available %}<a href="{{ get_url(path=bibliography.path, trailing_slash=true) }}">{{ bibliography.title }}</a>{% else %}<span class="pending">{{ bibliography.title }}</span>{% endif %}</div>
+</li>
+</ol>
+</section>
+</article>
+{% endblock content %}

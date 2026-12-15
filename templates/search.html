@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Search · {{ config.title }}{% endblock title %}
+{% block content %}
+<article class="search-page prose">
+<header class="page-header">
+<p class="eyebrow">Reference</p>
+<h1>Search</h1>
+</header>
+<form class="search-form" role="search" action="{{ get_url(path="/search/", trailing_slash=true) }}" method="get">
+<label for="search-input">Search the notes</label>
+<div><input id="search-input" name="q" type="search" autocomplete="off"><button type="submit">Search</button></div>
+</form>
+<p id="search-status" role="status" aria-live="polite"></p>
+<ol id="search-results" class="search-results"></ol>
+<noscript><p>Search requires JavaScript. The subject index and table of contents remain available without it.</p></noscript>
+</article>
+{% endblock content %}
+{% block head %}
+<script defer src="{{ get_url(path="elasticlunr.min.js") }}"></script>
+<script defer src="{{ get_url(path="search_index.en.js") }}"></script>
+<script defer src="{{ get_url(path="js/search.js", cachebust=true) }}"></script>
+{% endblock head %}

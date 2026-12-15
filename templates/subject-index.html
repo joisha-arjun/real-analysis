@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Subject index · {{ config.title }}{% endblock title %}
+{% block content %}
+{% set index = load_data(path="data/index.yml") %}
+<article class="subject-index prose">
+<header class="page-header">
+<p class="eyebrow">Reference</p>
+<h1>Subject index</h1>
+</header>
+{% if index.entries | length == 0 %}<p>No index entries yet.</p>{% endif %}
+<nav class="index-jump" aria-label="Index letters">
+{% for letter in index.letters %}<a href="#index-letter-{{ letter | lower }}">{{ letter }}</a>{% endfor %}
+</nav>
+{% for letter in index.letters %}
+<section class="index-letter" aria-labelledby="index-letter-{{ letter | lower }}">
+<h2 id="index-letter-{{ letter | lower }}">{{ letter }}</h2>
+<dl class="index-list">
+{% for entry in index.entries %}
+{% if entry.letter == letter %}
+<div class="index-entry">
+<dt id="index-{{ entry.term | slugify }}">{{ entry.term }}</dt>
+<dd>
+{% if entry.occurrences is defined %}
+<ul>{% for occurrence in entry.occurrences %}<li><a href="{{ get_url(path=occurrence.path, trailing_slash=true) }}#{{ occurrence.anchor }}">{{ occurrence.context }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% if entry.subentries is defined %}
+<dl>
+{% for subentry in entry.subentries %}
+<dt>{{ subentry.term }}</dt>
+<dd><ul>{% for occurrence in subentry.occurrences %}<li><a href="{{ get_url(path=occurrence.path, trailing_slash=true) }}#{{ occurrence.anchor }}">{{ occurrence.context }}</a></li>{% endfor %}</ul></dd>
+{% endfor %}
+</dl>
+{% endif %}
+</dd>
+</div>
+{% endif %}
+{% endfor %}
+</dl>
+</section>
+{% endfor %}
+</article>
+{% endblock content %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Chapter {{ section.extra.number }}: {{ section.title }} · {{ config.title }}{% endblock title %}
+{% block description %}Chapter {{ section.extra.number }} of {{ config.title }}: {{ section.title }}{% endblock description %}
+{% block content %}
+{% set book = load_data(path="data/book.yml") %}
+{% set chapter = book.items | get(key=section.extra.book_id) %}
+<article class="chapter prose" id="top">
+<header class="page-header">
+<p class="eyebrow">Chapter {{ chapter.number }}</p>
+<h1>{% if chapter.title_math is defined %}{{ chapter.title_math }}{% else %}{{ chapter.title }}{% endif %}</h1>
+</header>
+{{ section.content | safe }}
+<nav class="chapter-sections" aria-labelledby="chapter-sections-heading">
+<h2 id="chapter-sections-heading">Sections</h2>
+<ol>
+{% for item in chapter.sections %}
+<li>{% if item.available %}<a href="{{ get_url(path=item.path, trailing_slash=true) }}"><span>{{ item.number }}</span> {{ item.title }}</a>{% else %}<span class="pending"><span>{{ item.number }}</span> {{ item.title }}</span>{% endif %}</li>
+{% endfor %}
+</ol>
+</nav>
+{% set nav = book.navigation | get(key=section.extra.book_id) %}
+<nav class="page-navigation" aria-label="Previous and next pages">
+{% if nav.previous is defined %}<a class="page-navigation__previous" href="{{ get_url(path=nav.previous.path, trailing_slash=true) }}">Previous <span>{{ nav.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+{% if nav.next is defined %}<a class="page-navigation__next" href="{{ get_url(path=nav.next.path, trailing_slash=true) }}">Next <span>{{ nav.next.title }}</span></a>{% endif %}
+</nav>
+</article>
+{% endblock content %}

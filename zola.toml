@@ -1,0 +1,26 @@
+base_url = "https://joisha-arjun.github.io/real-analysis/"
+title = "Real Analysis"
+description = "A work in progress, my real analysis notes"
+default_language = "en"
+compile_sass = false
+build_search_index = true
+generate_feeds = false
+minify_html = false
+
+[markdown]
+smart_punctuation = false
+
+[markdown.highlighting]
+theme = "catppuccin-mocha"
+
+[search]
+include_title = true
+include_description = true
+include_date = false
+include_path = true
+include_content = true
+index_format = "elasticlunr_javascript"
+
+[extra]
+author = "Arjun Joisha"
+mathjax_version = "4.0.0"

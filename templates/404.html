@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page not found · {{ config.title }}{% endblock title %}
+{% block description %}The requested page could not be found.{% endblock description %}
+{% block content %}
+<article class="book-page prose">
+<header class="page-header">
+<p class="eyebrow">Error 404</p>
+<h1>Page not found</h1>
+</header>
+<p>The requested page does not exist.</p>
+<p><a href="{{ get_url(path="/", trailing_slash=true) }}">Return to the book homepage</a> or use the <a href="{{ get_url(path="/search/", trailing_slash=true) }}">full-text search</a>.</p>
+</article>
+{% endblock content %}

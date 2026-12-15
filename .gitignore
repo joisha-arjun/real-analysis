@@ -1,0 +1,24 @@
+*.aux
+*.idx
+*.ilg
+*.ind
+*.log
+*.out
+*.gz
+*.toc
+
+*.swp
+
+# Zola build output
+/public/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local files
+.DS_Store
+.env
+.env.*
+*.pem
+*.key

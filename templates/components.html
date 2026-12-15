@@ -1,0 +1,145 @@
+{% component book.statement(kind: string, label: string, title: string = "", slogan: string = "") -%}
+{% set registry = load_data(path="data/labels.yml") -%}
+{% set item = registry.labels | get(key=label) -%}
+<section class="statement statement--{{ kind }}" id="{{ item.anchor }}" aria-labelledby="{{ item.anchor }}-heading">
+{%- for alias in item.aliases %}<span class="legacy-anchor" id="{{ alias }}" aria-hidden="true"></span>{% endfor -%}
+<header class="statement__header" id="{{ item.anchor }}-heading">
+<span class="statement__kind">{{ kind | capitalize }}</span>
+<span class="statement__number">{{ item.number }}</span>
+{%- if title %}<span class="statement__title">({{ title }})</span>{% endif -%}
+<a class="permalink" href="#{{ item.anchor }}" aria-label="Permanent link to {{ kind }} {{ item.number }}">#</a>
+</header>
+{%- if slogan %}<aside class="statement__slogan">{{ slogan }}</aside>{% endif -%}
+<div class="statement__body">{{ body | markdown | safe }}</div>
+</section>
+{%- endcomponent book.statement %}
+
+{% component book.definition(label: string, title: string = "", slogan: string = "") -%}
+{% <book.statement kind="definition" label={label} title={title} slogan={slogan}> %}{{ body | safe }}{% </book.statement> %}
+{%- endcomponent book.definition %}
+
+{% component book.theorem(label: string, title: string = "", slogan: string = "") -%}
+{% <book.statement kind="theorem" label={label} title={title} slogan={slogan}> %}{{ body | safe }}{% </book.statement> %}
+{%- endcomponent book.theorem %}
+
+{% component book.lemma(label: string, title: string = "", slogan: string = "") -%}
+{% <book.statement kind="lemma" label={label} title={title} slogan={slogan}> %}{{ body | safe }}{% </book.statement> %}
+{%- endcomponent book.lemma %}
+
+{% component book.proposition(label: string, title: string = "", slogan: string = "") -%}
+{% <book.statement kind="proposition" label={label} title={title} slogan={slogan}> %}{{ body | safe }}{% </book.statement> %}
+{%- endcomponent book.proposition %}
+
+{% component book.corollary(label: string, title: string = "", slogan: string = "") -%}
+{% <book.statement kind="corollary" label={label} title={title} slogan={slogan}> %}{{ body | safe }}{% </book.statement> %}
+{%- endcomponent book.corollary %}
+
+{% component book.example(label: string, title: string = "", slogan: string = "") -%}
+{% <book.statement kind="example" label={label} title={title} slogan={slogan}> %}{{ body | safe }}{% </book.statement> %}
+{%- endcomponent book.example %}
+
+{% component book.exercise(label: string, title: string = "", slogan: string = "") -%}
+{% <book.statement kind="exercise" label={label} title={title} slogan={slogan}> %}{{ body | safe }}{% </book.statement> %}
+{%- endcomponent book.exercise %}
+
+{% component book.remark(label: string, title: string = "", slogan: string = "") -%}
+{% <book.statement kind="remark" label={label} title={title} slogan={slogan}> %}{{ body | safe }}{% </book.statement> %}
+{%- endcomponent book.remark %}
+
+{% component book.custom_list() -%}
+<div class="custom-list">{{ body | markdown | safe }}</div>
+{%- endcomponent book.custom_list %}
+
+{% component book.labeled_list() -%}
+<ol class="custom-list custom-list--labeled">{{ body | safe }}</ol>
+{%- endcomponent book.labeled_list %}
+
+{% component book.labeled_item(marker: string) -%}
+<li><span class="list-marker">{{ marker }}</span><div class="list-content">{{ body | markdown | safe }}</div></li>
+{%- endcomponent book.labeled_item %}
+
+{% component book.bullet_list() -%}
+<ul class="book-list">{{ body | safe }}</ul>
+{%- endcomponent book.bullet_list %}
+
+{% component book.list_item() -%}
+<li>{{ body | markdown | safe }}</li>
+{%- endcomponent book.list_item %}
+
+{% component book.proof(title: string = "Proof", label: string = "") -%}
+{% if label -%}
+{% set registry = load_data(path="data/labels.yml") -%}
+{% set canonical = registry.aliases | get(key=label, default=label) -%}
+{% set referenced = registry.labels | get(key=canonical) -%}
+{% endif -%}
+<div class="proof" role="region" aria-label="{{ title }}{% if label %} {{ referenced.number }}{% endif %}">
+<div class="proof__title">{{ title }}{% if label %} <a class="cross-reference" href="{{ get_url(path=referenced.path, trailing_slash=true) }}#{{ referenced.anchor }}">{{ referenced.number }}</a>{% endif %}.</div>
+<div class="proof__body">{{ body | markdown | safe }}</div>
+</div>
+{%- endcomponent book.proof %}
+
+{% component book.goal(title: string = "Goal") -%}
+<aside class="goal" aria-label="{{ title }}">
+<div class="goal__title">{{ title }}</div>
+<div class="goal__body">{{ body | markdown | safe }}</div>
+</aside>
+{%- endcomponent book.goal %}
+
+{% component book.custom(title: string = "Note", label: string = "") -%}
+{% if label -%}
+{% set registry = load_data(path="data/labels.yml") -%}
+{% set canonical = registry.aliases | get(key=label, default=label) -%}
+{% set referenced = registry.labels | get(key=canonical) -%}
+{% endif -%}
+<aside class="goal" aria-label="{{ title }}{% if label %} {{ referenced.number }}{% endif %}">
+<div class="goal__title">{{ title }}{% if label %} <a class="cross-reference" href="{{ get_url(path=referenced.path, trailing_slash=true) }}#{{ referenced.anchor }}">{{ referenced.number }}</a>{% endif %}</div>
+<div class="goal__body">{{ body | markdown | safe }}</div>
+</aside>
+{%- endcomponent book.custom %}
+
+{% component book.footnotes() -%}
+<section class="footnotes" aria-label="Footnotes">
+<h2 class="visually-hidden">Footnotes</h2>
+{{ body | markdown | safe }}
+</section>
+{%- endcomponent book.footnotes %}
+
+{% component book.ref(label: string) -%}
+{% set registry = load_data(path="data/labels.yml") -%}
+{% set canonical = registry.aliases | get(key=label, default=label) -%}
+{% set item = registry.labels | get(key=canonical) -%}
+{%- if item.available -%}
+<a class="cross-reference" href="{{ get_url(path=item.path, trailing_slash=true) }}#{{ item.anchor }}">{{ item.number }}</a>
+{%- else -%}
+<span class="cross-reference cross-reference--pending" title="This reference is not yet available">{{ item.number }}</span>
+{%- endif -%}
+{%- endcomponent book.ref %}
+
+{% component book.index(anchor: string) -%}
+<span class="index-anchor" id="{{ anchor }}" aria-hidden="true"></span>
+{%- endcomponent book.index %}
+
+{% component book.slogan(text: string) -%}
+<aside class="standalone-slogan">{{ text }}</aside>
+{%- endcomponent book.slogan %}
+
+{% component book.diagram(id: string) -%}
+{% set registry = load_data(path="data/diagrams.yml") -%}
+{% set diagram = registry.diagrams | get(key=id) -%}
+{% if diagram.label is defined -%}
+{% set label_registry = load_data(path="data/labels.yml") -%}
+{% set item = label_registry.labels | get(key=diagram.label) -%}
+{% endif -%}
+<figure class="diagram" id="{% if diagram.label is defined %}{{ item.anchor }}{% else %}diagram-{{ id }}{% endif %}" style="--diagram-width: {{ diagram.width }}"{% if diagram.label is defined %} aria-labelledby="{{ item.anchor }}-caption"{% endif %}>
+{% if diagram.label is defined %}{% for alias in item.aliases %}<span class="legacy-anchor" id="{{ alias }}" aria-hidden="true"></span>{% endfor %}{% endif %}
+<div class="math-overflow" tabindex="0" role="group" aria-label="Scrollable diagram">
+<img src="{{ get_url(path=diagram.src) }}" alt="{{ diagram.alt }}" aria-describedby="diagram-{{ id }}-description">
+</div>
+<p class="visually-hidden" id="diagram-{{ id }}-description">{{ diagram.description }}</p>
+{% if diagram.label is defined %}<figcaption id="{{ item.anchor }}-caption"><span>Figure {{ item.number }}.</span> {{ diagram.caption }}</figcaption>{% endif %}
+</figure>
+{%- endcomponent book.diagram %}
+
+{% component book.break() -%}
+<hr class="thematic-break">
+{%- endcomponent book.break %}

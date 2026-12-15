@@ -1,0 +1,27 @@
+{% set book = load_data(path="data/book.yml") %}
+{% set active_path = current_path | default(value="") %}
+{% set current_parts = active_path | split(pat="/") %}
+<nav class="book-nav" aria-label="Book contents">
+<a class="book-nav__title" href="{{ get_url(path="/", trailing_slash=true) }}"{% if active_path == "/" %} aria-current="page"{% endif %}>{{ book.title }}</a>
+<ul class="book-nav__front">
+<li>{% if book.items.preface.available %}<a href="{{ get_url(path=book.items.preface.path, trailing_slash=true) }}"{% if active_path == book.items.preface.path %} aria-current="page"{% endif %}>Preface</a>{% else %}<span class="pending">Preface</span>{% endif %}</li>
+</ul>
+{% for chapter_id in book.chapter_order %}
+{% set chapter = book.items | get(key=chapter_id) %}
+{% set chapter_parts = chapter.path | split(pat="/") %}
+<details class="book-nav__chapter"{% if current_parts | nth(n=1) == chapter_parts | nth(n=1) %} open{% endif %}>
+<summary><span class="chapter-number">{{ chapter.number }}</span> {{ chapter.title }}</summary>
+<ul>
+<li class="book-nav__overview">{% if chapter.available %}<a href="{{ get_url(path=chapter.path, trailing_slash=true) }}"{% if active_path == chapter.path %} aria-current="page"{% endif %}>Chapter overview</a>{% else %}<span class="pending">Chapter overview</span>{% endif %}</li>
+{% for item in chapter.sections %}
+<li>{% if item.available %}<a href="{{ get_url(path=item.path, trailing_slash=true) }}"{% if active_path == item.path %} aria-current="page"{% endif %}><span class="section-number">{{ item.number }}</span> {{ item.title }}</a>{% else %}<span class="pending"><span class="section-number">{{ item.number }}</span> {{ item.title }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+</details>
+{% endfor %}
+<ul class="book-nav__back">
+<li>{% if book.items.bibliography.available %}<a href="{{ get_url(path=book.items.bibliography.path, trailing_slash=true) }}"{% if active_path == book.items.bibliography.path %} aria-current="page"{% endif %}>Bibliography</a>{% else %}<span class="pending">Bibliography</span>{% endif %}</li>
+<li><a href="{{ get_url(path="/index/", trailing_slash=true) }}"{% if active_path == "/index/" %} aria-current="page"{% endif %}>Subject index</a></li>
+<li><a href="{{ get_url(path="/search/", trailing_slash=true) }}"{% if active_path == "/search/" %} aria-current="page"{% endif %}>Search</a></li>
+</ul>
+</nav>
