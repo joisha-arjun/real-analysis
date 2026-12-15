@@ -1,5 +1,5 @@
 +++
-title = "Notes on Real Analysis"
+title = "Real Analysis"
 template = "home.html"
 sort_by = "weight"
 +++
