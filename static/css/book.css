@@ -194,7 +194,7 @@ mjx-container[display="true"] { max-width: 100%; margin: 1.25rem 0 !important; p
 .page-navigation__next { text-align: right; }
 .chapter-sections ol { padding-left: 0; list-style: none; }
 .chapter-sections li { margin: .7rem 0; }
-.chapter-sections li span:first-child { display: inline-block; width: 3rem; color: var(--muted); font-family: var(--sans); font-size: .85rem; }
+.chapter-sections li > a > span:first-child, .chapter-sections li > .pending > span:first-child { display: inline-block; width: 3rem; color: var(--muted); font-family: var(--sans); font-size: .85rem; }
 
 .home { max-width: 46rem; }
 .home__masthead { margin-top: .4rem; padding: 2.6rem 0 2.15rem; border: 0; }
