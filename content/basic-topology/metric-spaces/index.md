@@ -78,7 +78,7 @@ Let $x \in \overline{A}$, and suppose $x \notin A$.
 If $x \notin B$, there exists $\varepsilon > 0$ such
 that $B&#95;\varepsilon(x) \cap A = \varnothing$.
 Then $X \setminus B&#95;\varepsilon(x)$ is a closed set
-containing $A$ but not $x$, contrary to the definition
+containing $A$ but not $x$, contradicting the definition
 of $\overline{A}$.
 Thus $\overline{A} \subseteq A \cup B$.
 
