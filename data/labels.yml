@@ -95,14 +95,6 @@ labels:
     anchor: "metric-spaces.theorem-1"
     available: true
     aliases: []
-  basic-topology.metric-spaces.remark-1:
-    type: "remark"
-    number: "2.1.7"
-    title: ""
-    path: "/basic-topology/metric-spaces/"
-    anchor: "metric-spaces.remark-1"
-    available: true
-    aliases: []
 aliases:
   "def:metric-space": basic-topology.metric-spaces.metric-space
   "def:limit-point": basic-topology.metric-spaces.limit-point

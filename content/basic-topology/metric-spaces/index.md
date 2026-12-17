@@ -134,7 +134,3 @@ $$
 
 so $E$ is open in $Y$.
 {% </book.proof> %}
-
-{% <book.remark label="basic-topology.metric-spaces.remark-1"> %}
-See Definition {{ <book.ref label="def:metric-space" /> }}.
-{% </book.remark> %}
