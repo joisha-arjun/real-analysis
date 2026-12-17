@@ -13,35 +13,30 @@ items:
     number: 2
     available: true
     sections:
-      - id: basic-topology.finite-and-infinite-sets
-        title: "Finite and Infinite Sets"
-        path: /basic-topology/finite-and-infinite-sets/
-        number: "2.1"
-        available: false
       - id: basic-topology.metric-spaces
         title: "Metric Spaces"
         path: /basic-topology/metric-spaces/
-        number: "2.2"
-        available: false
+        number: "2.1"
+        available: true
       - id: basic-topology.compact-sets
         title: "Compact Sets"
         path: /basic-topology/compact-sets/
-        number: "2.3"
+        number: "2.2"
         available: false
       - id: basic-topology.perfect-sets
         title: "Perfect Sets"
         path: /basic-topology/perfect-sets/
-        number: "2.4"
+        number: "2.3"
         available: false
       - id: basic-topology.connected-sets
         title: "Connected Sets"
         path: /basic-topology/connected-sets/
-        number: "2.5"
+        number: "2.4"
         available: false
       - id: basic-topology.exercises
         title: "Exercises"
         path: /basic-topology/exercises/
-        number: "2.6"
+        number: "2.5"
         available: false
   sequences-and-series:
     title: "Numerical Sequences and Series"
@@ -534,7 +529,6 @@ chapter_order:
   - lebesgue-theory
 reading_order:
   - basic-topology
-  - basic-topology.finite-and-infinite-sets
   - basic-topology.metric-spaces
   - basic-topology.compact-sets
   - basic-topology.perfect-sets
