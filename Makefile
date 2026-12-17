@@ -4,7 +4,7 @@ build: content diagrams pdf
 	zola build
 
 content:
-	python3 tools/convert.py all --write
+	python3 tools/sync_metadata.py
 
 diagrams: content
 	python3 tools/render_diagrams.py

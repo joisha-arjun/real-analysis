@@ -1,30 +1,110 @@
 labels:
   basic-topology.metric-spaces:
-    type: section
+    type: "section"
     number: "2.1"
     title: "Metric Spaces"
-    path: /basic-topology/metric-spaces/
-    anchor: top
+    path: "/basic-topology/metric-spaces/"
+    anchor: "top"
     available: true
     aliases: []
-
+  basic-topology.compact-sets:
+    type: "section"
+    number: "2.2"
+    title: "Compact Sets"
+    path: "/basic-topology/compact-sets/"
+    anchor: "top"
+    available: false
+    aliases: []
+  basic-topology.perfect-sets:
+    type: "section"
+    number: "2.3"
+    title: "Perfect Sets"
+    path: "/basic-topology/perfect-sets/"
+    anchor: "top"
+    available: false
+    aliases: []
+  basic-topology.connected-sets:
+    type: "section"
+    number: "2.4"
+    title: "Connected Sets"
+    path: "/basic-topology/connected-sets/"
+    anchor: "top"
+    available: false
+    aliases: []
+  basic-topology.exercises:
+    type: "section"
+    number: "2.5"
+    title: "Exercises"
+    path: "/basic-topology/exercises/"
+    anchor: "top"
+    available: false
+    aliases: []
   basic-topology.metric-spaces.metric-space:
-    type: definition
+    type: "definition"
     number: "2.1.1"
     title: ""
-    path: /basic-topology/metric-spaces/
-    anchor: metric-spaces.metric-space
+    path: "/basic-topology/metric-spaces/"
+    anchor: "metric-spaces.metric-space"
     available: true
     aliases: ["def:metric-space"]
-
-  basic-topology.metric-spaces.remark-1:
-    type: remark
+  basic-topology.metric-spaces.limit-point:
+    type: "definition"
     number: "2.1.2"
     title: ""
-    path: /basic-topology/metric-spaces/
-    anchor: metric-spaces.remark-1
+    path: "/basic-topology/metric-spaces/"
+    anchor: "metric-spaces.limit-point"
+    available: true
+    aliases: ["def:limit-point"]
+  basic-topology.metric-spaces.limit-points:
+    type: "exercise"
+    number: "2.1.A"
+    title: ""
+    path: "/basic-topology/metric-spaces/"
+    anchor: "metric-spaces.limit-points"
+    available: true
+    aliases: ["def:limit-points"]
+  basic-topology.metric-spaces.closure:
+    type: "definition"
+    number: "2.1.3"
+    title: ""
+    path: "/basic-topology/metric-spaces/"
+    anchor: "metric-spaces.closure"
+    available: true
+    aliases: ["def:closure"]
+  basic-topology.metric-spaces.proposition-1:
+    type: "proposition"
+    number: "2.1.4"
+    title: ""
+    path: "/basic-topology/metric-spaces/"
+    anchor: "metric-spaces.proposition-1"
     available: true
     aliases: []
-
+  basic-topology.metric-spaces.metric-space-2:
+    type: "proposition"
+    number: "2.1.5"
+    title: ""
+    path: "/basic-topology/metric-spaces/"
+    anchor: "metric-spaces.metric-space-2"
+    available: true
+    aliases: []
+  basic-topology.metric-spaces.theorem-1:
+    type: "theorem"
+    number: "2.1.6"
+    title: ""
+    path: "/basic-topology/metric-spaces/"
+    anchor: "metric-spaces.theorem-1"
+    available: true
+    aliases: []
+  basic-topology.metric-spaces.remark-1:
+    type: "remark"
+    number: "2.1.7"
+    title: ""
+    path: "/basic-topology/metric-spaces/"
+    anchor: "metric-spaces.remark-1"
+    available: true
+    aliases: []
 aliases:
   "def:metric-space": basic-topology.metric-spaces.metric-space
+  "def:limit-point": basic-topology.metric-spaces.limit-point
+  "def:limit-points": basic-topology.metric-spaces.limit-points
+  "def:closure": basic-topology.metric-spaces.closure

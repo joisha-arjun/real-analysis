@@ -1144,7 +1144,7 @@ def convert_topology(output_root: Path) -> dict[str, object]:
         labels += state.label_records; indexes += state.index_records; diagrams.update(state.diagram_sources)
     diagram_dir = output_root / "diagrams" / "src"; diagram_dir.mkdir(parents=True, exist_ok=True)
     for identifier, source_text in diagrams.items(): (diagram_dir / f"{identifier}.tex").write_text(source_text, encoding="utf-8")
-    sections_data = [{"label":i,"type":"section","number":n,"title":t,"path":f"/basic-topology/{s}/","anchor":"top","available":True,"aliases":[]} for t,(i,s,n) in TOPOLOGY_SECTIONS.items()]
+    sections_data = [{"label":i,"type":"section","number":n,"title":t,"path":f"/basic-topology/{s}/","anchor":"top","available": t in {title for title, _ in sections},"aliases":[]} for t,(i,s,n) in TOPOLOGY_SECTIONS.items()]
     return {"labels":labels,"index":indexes,"diagrams":sorted(diagrams),"figures":[],"sections":sections_data}
 
 

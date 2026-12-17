@@ -1,10 +1,49 @@
 letters:
-  - M
+  - "C"
+  - "D"
+  - "L"
+  - "M"
 entries:
-  - term: metric space
-    letter: M
+  - term: "closure"
+    letter: "C"
     occurrences:
-      - path: /basic-topology/metric-spaces/
+      - path: "/basic-topology/metric-spaces/"
+        anchor: idx-basic-topology-closure
+        context: "Definition 2.1.3"
+      - path: "/basic-topology/metric-spaces/"
+        anchor: idx-basic-topology-closure-2
+        context: "Proposition 2.1.5"
+    letter_anchor: true
+  - term: "distance function"
+    letter: "D"
+    occurrences:
+      - path: "/basic-topology/metric-spaces/"
+        anchor: idx-basic-topology-distance-function
+        context: "Definition 2.1.1"
+    letter_anchor: true
+  - term: "limit point"
+    letter: "L"
+    occurrences:
+      - path: "/basic-topology/metric-spaces/"
+        anchor: idx-basic-topology-limit-point
+        context: "Definition 2.1.2"
+      - path: "/basic-topology/metric-spaces/"
+        anchor: idx-basic-topology-limit-point-2
+        context: "Exercise 2.1.A"
+      - path: "/basic-topology/metric-spaces/"
+        anchor: idx-basic-topology-limit-point-3
+        context: "Proposition 2.1.5"
+    letter_anchor: true
+  - term: "metric space"
+    letter: "M"
+    occurrences:
+      - path: "/basic-topology/metric-spaces/"
         anchor: idx-basic-topology-metric-space
-        context: Definition 2.1.1
+        context: "Definition 2.1.1"
+      - path: "/basic-topology/metric-spaces/"
+        anchor: idx-basic-topology-metric-space-2
+        context: "Definition 2.1.2"
+      - path: "/basic-topology/metric-spaces/"
+        anchor: idx-basic-topology-metric-space-3
+        context: "Proposition 2.1.5"
     letter_anchor: true
