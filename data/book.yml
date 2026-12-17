@@ -533,7 +533,6 @@ chapter_order:
   - integration-of-differential-forms
   - lebesgue-theory
 reading_order:
-  - preface
   - basic-topology
   - basic-topology.finite-and-infinite-sets
   - basic-topology.metric-spaces
