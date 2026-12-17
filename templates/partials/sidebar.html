@@ -3,9 +3,6 @@
 {% set current_parts = active_path | split(pat="/") %}
 <nav class="book-nav" aria-label="Book contents">
 <a class="book-nav__title" href="{{ get_url(path="/", trailing_slash=true) }}"{% if active_path == "/" %} aria-current="page"{% endif %}>{{ book.title }}</a>
-<ul class="book-nav__front">
-<li>{% if book.items.preface.available %}<a href="{{ get_url(path=book.items.preface.path, trailing_slash=true) }}"{% if active_path == book.items.preface.path %} aria-current="page"{% endif %}>Preface</a>{% else %}<span class="pending">Preface</span>{% endif %}</li>
-</ul>
 {% for chapter_id in book.chapter_order %}
 {% set chapter = book.items | get(key=chapter_id) %}
 {% set chapter_parts = chapter.path | split(pat="/") %}
