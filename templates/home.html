@@ -12,7 +12,9 @@
 <nav class="home__actions" aria-label="Start reading">
 {% set first_chapter_id = book.chapter_order | first %}
 {% set first_chapter = book.items | get(key=first_chapter_id) %}
-{% if book.items.preface.available %}<a href="{{ get_url(path=book.items.preface.path, trailing_slash=true) }}">Start reading</a>{% elif first_chapter.available %}<a href="{{ get_url(path=first_chapter.path, trailing_slash=true) }}">View Chapter 1 outline</a>{% endif %}
+{% if first_chapter.available %}
+<a href="{{ get_url(path=first_chapter.path, trailing_slash=true) }}">Start reading</a>
+{% endif %}
 </nav>
 </header>
 
@@ -23,10 +25,6 @@
 
 <section class="home__section contents" aria-label="Contents">
 <ol class="contents__chapters">
-{% set preface = book.items.preface %}
-<li class="contents__matter">
-<div class="contents__chapter"><span class="contents__number" aria-hidden="true"></span>{% if preface.available %}<a href="{{ get_url(path=preface.path, trailing_slash=true) }}">{{ preface.title }}</a>{% else %}<span class="pending">{{ preface.title }}</span>{% endif %}</div>
-</li>
 {% for chapter_id in book.chapter_order %}
 {% set chapter = book.items | get(key=chapter_id) %}
 <li>
