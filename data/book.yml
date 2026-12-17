@@ -6,63 +6,6 @@ items:
     path: /
     kind: home
     available: true
-  preface:
-    title: Preface
-    path: /preface/
-    kind: frontmatter
-    available: false
-  real-and-complex-numbers:
-    title: "Real and Complex Number Systems"
-    path: /real-and-complex-numbers/
-    kind: chapter
-    number: 1
-    available: true
-    sections:
-      - id: real-and-complex-numbers.introduction
-        title: "Introduction"
-        path: /real-and-complex-numbers/introduction/
-        number: "1.1"
-        available: false
-      - id: real-and-complex-numbers.ordered-sets
-        title: "Ordered Sets"
-        path: /real-and-complex-numbers/ordered-sets/
-        number: "1.2"
-        available: false
-      - id: real-and-complex-numbers.fields
-        title: "Fields"
-        path: /real-and-complex-numbers/fields/
-        number: "1.3"
-        available: false
-      - id: real-and-complex-numbers.the-real-field
-        title: "The Real Field"
-        path: /real-and-complex-numbers/the-real-field/
-        number: "1.4"
-        available: false
-      - id: real-and-complex-numbers.extended-real-numbers
-        title: "Extended Real Numbers"
-        path: /real-and-complex-numbers/extended-real-numbers/
-        number: "1.5"
-        available: false
-      - id: real-and-complex-numbers.the-complex-field
-        title: "The Complex Field"
-        path: /real-and-complex-numbers/the-complex-field/
-        number: "1.6"
-        available: false
-      - id: real-and-complex-numbers.euclidean-spaces
-        title: "Euclidean Spaces"
-        path: /real-and-complex-numbers/euclidean-spaces/
-        number: "1.7"
-        available: false
-      - id: real-and-complex-numbers.appendix
-        title: "Appendix"
-        path: /real-and-complex-numbers/appendix/
-        number: "1.8"
-        available: false
-      - id: real-and-complex-numbers.exercises
-        title: "Exercises"
-        path: /real-and-complex-numbers/exercises/
-        number: "1.9"
-        available: false
   basic-topology:
     title: "Basic Topology"
     path: /basic-topology/
@@ -579,7 +522,6 @@ items:
     kind: backmatter
     available: false
 chapter_order:
-  - real-and-complex-numbers
   - basic-topology
   - sequences-and-series
   - continuity
@@ -592,16 +534,6 @@ chapter_order:
   - lebesgue-theory
 reading_order:
   - preface
-  - real-and-complex-numbers
-  - real-and-complex-numbers.introduction
-  - real-and-complex-numbers.ordered-sets
-  - real-and-complex-numbers.fields
-  - real-and-complex-numbers.the-real-field
-  - real-and-complex-numbers.extended-real-numbers
-  - real-and-complex-numbers.the-complex-field
-  - real-and-complex-numbers.euclidean-spaces
-  - real-and-complex-numbers.appendix
-  - real-and-complex-numbers.exercises
   - basic-topology
   - basic-topology.finite-and-infinite-sets
   - basic-topology.metric-spaces
@@ -702,14 +634,7 @@ reading_order:
   - lebesgue-theory.exercises
   - bibliography
 navigation:
-  real-and-complex-numbers:
-    next:
-      title: Chapter 2 overview
-      path: /basic-topology/
   basic-topology:
-    previous:
-      title: Chapter 1 overview
-      path: /real-and-complex-numbers/
     next:
       title: Chapter 3 overview
       path: /sequences-and-series/
