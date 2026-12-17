@@ -1,0 +1,1840 @@
+\chapter{Vector spaces} \label{cha:VS}
+
+Linear algebra is the study of linear structures. Historically, the motivation for the subject was solving systems of linear equations. Given an equation like
+\[
+  \begin{cases} 3x + y = 5, \\ x + 3y = 7, \end{cases}
+\]
+how do we solve it? This question led mathematicians such as Leibniz, Cramer, and Gauss to study properties of systems of linear equations. Later, the notion of matrices was introduced to record and manipulate equations more easily. For example, the above equation could be written as
+\[
+  \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 5 \\ 7 \end{bmatrix}
+\]
+using matrix notation. Then multiply the inverse matrix from the left on both sides to solve the equation. 
+
+But such a concrete point of view is not always helpful in developing a theory. When you know too much about an object, it is easy to get lost in the pile of information. Abstraction is supposed to deal with such problems by taking away some, but not too much, information so that only the essential ones stand out. 
+
+In the abstract approach to linear algebra, we study mathematical objects called vector spaces. A vector space is a set with a linear structure, as we shall define it in Section~\ref{sec:2.VS}. We will try to understand these objects and the maps between them, look at ways to construct new vector spaces, and eventually classify all of them. 
+
+\section{Fields}
+
+To define a linear structure, we first need to choose a ``base'' for developing the notion of linearity. In Euclidean geometry, we work over the real numbers $\mathbb{R}$, roughly meaning that the notion of linearity works over $\mathbb{R}$. For instance, we can take a vector $v \in \mathbb{R}^2$ in the Euclidean plane and multiply it by any real number. A field is supposed to be the scalar number system by which we can multiply a vector. 
+
+\begin{definition}
+  \slogan{A field is a set with addition, subtraction, multiplication, and division}
+  A \textdef{field}\index{field} $k$ is a set with the choice of two elements\footnote{Here, $0$ and $1$ are not actually the integers $0$ and $1$. I could have used the symbols $s$ and $t$ to denote them if I wanted, but they play the role of $0$ and $1$. So it is helpful to indicate this fact by using the notations $0$ and $1$.} $0, 1 \in k$ and two maps $+, \cdot : k \times k \to k$ satisfying the following conditions: (Here, we denote $+(a, b) = a + b$ and $\cdot (a, b) = a \cdot b$ because they act like addition and multiplication.)
+  \begin{itemize}
+    \item[(F0)] $0 \neq 1$.
+    \item[(F1)] For all $a \in k$ we have $a + 0 = 0 + a = a$.
+    \item[(F2)] For all $a, b \in k$ we have $a + b = b + a$.
+    \item[(F3)] For all $a, b, c \in k$ we have $a + (b + c) = (a + b) + c$.
+    \item[(F4)] For all $a \in k$ there exists an $(-a) \in k$ such that $a + (-a) = (-a) + a = 0$.
+    \item[(F5)] For all $a \in k$ we have $a \cdot 1 = 1 \cdot a = a$
+    \item[(F6)] For all $a, b \in k$ we have $a \cdot b = b \cdot a$.
+    \item[(F7)] For all $a, b, c \in k$ we have $a \cdot (b \cdot c) = (a \cdot b) \cdot c$.
+    \item[(F8)] For all $a \in k$ with $a \neq 0$ there exists an $a^{-1} \in k$ such that $a \cdot a^{-1} = a^{-1} \cdot a = 1$.
+    \item[(F9)] For all $a, b, c \in k$ we have $a \cdot (b + c) = (a \cdot b) + (a \cdot c)$.
+  \end{itemize}
+\end{definition}
+
+The first axiom (F0) is stating that the field is not degenerate, i.e., has at least two elements. The next axioms (F1) to (F4) tell us about how addition behaves. Addition should have an identity element called $0$, be commutative, be associative, and have inverses. The axioms (F5) to (F8) state analogous properties for multiplication. One difference is that $0$ need not have a multiplicative inverse. The last axiom (F9) states that multiplication distributes over addition. 
+
+\begin{example}
+  The set of rational numbers $\mathbb{Q}$ is a field under usual addition and multiplication. The set of real numbers $\mathbb{R}$ and the set of complex numbers $\mathbb{C}$ are also fields under normal addition and multiplication. 
+\end{example}
+
+\begin{example}
+  Let $p$ be a prime number. We consider the set 
+  \[
+    \mathbb{F}_p = \{ 0, 1, 2, \ldots, p-1 \},
+  \]
+  and define addition and multiplication modulo $p$. Then $\mathbb{F}_p$ is a field. 
+\end{example}
+
+\begin{exercise}
+  Let $k$ be a field, and let $a, b, c \in k$. Show that $a + c = b + c$ implies $a = b$. Show that $a \cdot c = b \cdot c$ and $c \neq 0$ imply $a = b$. Show that $a \cdot b = 0$ implies $a = 0$ or $b = 0$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Multiplication by zero makes everything to zero}
+  Let $k$ be a field. Show that for all $x \in k$, we have $x \cdot 0 = 0$. (Hint: multiply both sides of $0 + 0 = 0$ by $x$.) So $0$ cannot have a multiplicative inverse, because of (F0). 
+\end{exercise}
+
+\begin{exercise}
+  Consider the subset
+  \[
+    \mathbb{Q}(i) = \{ a + b i : a, b \in \mathbb{Q} \} \subseteq \mathbb{C}.
+  \]
+  Check that $\mathbb{Q}(i)$ is a field under normal addition and multiplication. (Here, you also need to verify that $x, y \in \mathbb{Q}(i)$ implies $x + y, xy \in \mathbb{Q}(i)$, i.e., that addition and multiplication are well-defined.)
+\end{exercise}
+
+Sometimes, like in $\mathbb{F}_p$, adding $1$ many times can get you back to $0$. 
+
+\begin{definition}
+  Let $k$ be a field. If the sequence $1, 1 + 1, 1 + 1 + 1, \ldots$ never reaches $0$, we say that $k$ has \textdef{characteristic}\index{characteristic of a field} zero, and write $\operatorname{char} k = 0$. If one of $1 + \cdots + 1$ is equal to $0$, we define its \textdef{characteristic} $\operatorname{char} k$ as the least positive integer $n$ such that
+  \[
+    \overbrace{1 + \cdots + 1}^{n} = 0.
+  \]
+\end{definition}
+
+For instance, $\operatorname{char} \mathbb{Q} = 0$ and $\operatorname{char} \mathbb{C} = 0$ but $\operatorname{char} \mathbb{F}_p = p$. 
+
+\begin{exercise}
+  Show that the characteristic of a field is either $0$ or a prime number. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Every characteristic zero field contains the rationals}
+  Show that if $\operatorname{char} k = 0$ for a field $k$, then there exists a map $i : \mathbb{Q} \to k$ satisfying $i(0) = 0$, $i(1) = 1$, $i(a + b) = i(a) + i(b)$, and $i(ab) = i(a) i(b)$ for all $a, b \in \mathbb{Q}$. 
+\end{exercise}
+
+\section{Vector spaces} \label{sec:2.VS}
+
+We are now ready to define vector spaces. This notion is supposed to capture a linear structure, such as what a scaling means, or what a linear function on this space is. 
+
+\begin{definition}
+  \slogan{A vector space is a set with addition and scalar multiplication}
+  Fix a field $k$. A \textdef{vector space over}\index{vector space} $k$, or a $k$\textdef{-vector space} is a set $V$ with the choice of an element $0 \in V$ and two maps $+ : V \times V \to V$ and $\cdot : k \times V \to V$ satisfying the following conditions:
+  \begin{itemize}
+    \item[(VS1)] For all $v \in V$ we have $v + 0 = 0 + v = v$.
+    \item[(VS2)] For all $v, w \in V$ we have $v + w = w + v$.
+    \item[(VS3)] For all $v, w, u \in V$ we have $(v + w) + u = v + (w + u)$.
+    \item[(VS4)] For all $v \in V$ there exists an $(-v) \in V$ such that $v + (-v) = (-v) + v = 0$. 
+    \item[(VS5)] For all $v \in V$ we have $0 \cdot v = 0$ and $1 \cdot v = v$.
+    \item[(VS6)] For all $v \in V$ and $a, b \in k$ we have $(a \cdot b) \cdot v = a \cdot (b \cdot v)$.
+    \item[(VS7)] For all $v \in V$ and $a, b \in k$ we have $(a + b) \cdot v = a \cdot v + b \cdot v$. 
+    \item[(VS8)] For all $v, w \in V$ and $a \in k$ we have $a \cdot (v + w) = a \cdot v + a \cdot w$. 
+  \end{itemize}
+  An element of a vector space is called a \textdef{vector}\index{vector}. (The notion of a vector only makes sense when a vector space is given.)
+\end{definition}
+
+This might look similar to the definition of a field, but an important difference is that multiplication is not defined between two vectors. We only have the notion of multiplication by an element of $k$, that is, by a scalar. Let us look at some examples. 
+
+\begin{example}
+  The space
+  \[
+    k^3 = \{ (a_1, a_2, a_3) : a_1, a_2, a_3 \in k \}
+  \]
+  is a vector space over $k$. Here, addition and multiplication is defined as
+  \[
+    (a_1, a_2, a_3) + (b_1, b_2, b_3) = (a_1 + b_1, a_2 + b_2, a_3 + b_3), \quad a \cdot (b_1, b_2, b_3) = (a b_1, a b_2, a b_3),
+  \]
+  and the zero vector is $0 = (0, 0, 0)$. You can easily check that this satisfies all the axioms. If $k = \mathbb{R}$, this is the usual $3$-dimensional Euclidean space, where you can add vectors, or multiply vectors by real numbers. But here, we don't have dot products or cross products. 
+\end{example}
+
+\begin{example}
+  More generally, let $n \ge 0$ be an integer. We define
+  \[
+    k^n = \{ (a_1, \ldots, a_n) : a_i \in k \}
+  \]
+  with addition and multiplication
+  \[
+    (a_1, \ldots, a_n) + (b_1, \ldots, b_n) = (a_1 + b_1, \ldots, a_n + b_n), \quad a \cdot (b_1, \ldots, b_n) = (a b_1, \ldots, a b_n).
+  \]
+  This is a vector space. 
+\end{example}
+
+\begin{example}
+  What is $k^0$? Because an $n$-tuple is a map from $\{1, \ldots, n\}$ to $k$, the vector space $k^0$ consists of maps $\emptyset \to k$, of which there is exactly one. So we can write
+  \[
+    k^0 = 0 = \{ 0 \}.
+  \]
+  By abuse of notation, we shall call this vector space as $0$.\footnote{So far, we have three kinds of $0$. The symbol can mean $0 \in k$, or $0 \in V$, or the $0$ vector space. Make sure you do not confuse them.}
+\end{example}
+
+\begin{example}
+  What is $k^1$? This is going to be
+  \[
+    k = k^1 = \{ a : a \in k \},
+  \]
+  as a vector space. When we regard $k$ as a vector space, it forgets all about multiplication within itself. 
+\end{example}
+
+\begin{example}
+  Consider $\mathbb{R}$, but now we are going to look at it as a vector space over $\mathbb{Q}$. That is, we consider the usual addition $+ : \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ and usual multiplication $\cdot : \mathbb{Q} \times \mathbb{R} \to \mathbb{R}$. This defines $\mathbb{R}$ as a $\mathbb{Q}$-vector space. 
+\end{example}
+
+\begin{example}
+  Here is a crazier example. Take 
+  \[
+    C([0, 1]) = \{ \text{continuous functions } [0, 1] \to \mathbb{R} \},
+  \]
+  and consider it as a $\mathbb{R}$-vector space. Addition and multiplication is defined as
+  \[
+    (f + g)(x) = f(x) + g(x), \quad (a \cdot f)(x) = a \cdot f(x),
+  \]
+  where this makes sense because the sum of two continuous functions and a continuous function times a constant are again continuous. This satisfies all the axioms, so $C([0, 1])$ is a vector space over $\mathbb{R}$. 
+\end{example}
+
+\begin{exercise}
+  Show that the axiom (VS4) is actually redundant. That is, it can be derived from the other axioms. 
+\end{exercise}
+
+So we have defined this mathematical object called a vector space, which possesses a linear structure over $k$. Very often, when you define a mathematical object with structure, you want to also look at maps between the objects that behave well with respect to their structures. 
+
+\begin{definition}
+  \slogan{A linear map is a map preserving addition and scalar multiplication}
+  Let $V$ and $W$ be two $k$-vector spaces. We say that a map $T : V \to W$ is $k$-\textdef{linear}\index{linear map} or a \textdef{linear transformation}\index{linear transformation}, or simply a \textdef{homomorphism}\index{homomorphism}\index{morphism!of vector spaces} if it satisfies:
+  \begin{itemize}
+    \item[(L0)] $T(0) = 0$, where the first $0$ is $0 \in V$ and the second $0$ is $0 \in W$. 
+    \item[(L1)] For all $v_1, v_2 \in V$ we have $T(v_1 + v_2) = T(v_1) + T(v_2)$.
+    \item[(L2)] For all $a \in k$ and $v \in V$ we have $T(a v) = a T(v)$. 
+  \end{itemize}
+\end{definition}
+
+\begin{exercise}
+  Show that the identity map $\id_V : V \to V$ is always $k$-linear. Show also that the zero map $0 : V \to W$ given by $v \mapsto 0$ is also always $k$-linear. 
+\end{exercise}
+
+\begin{exercise}
+  Show that the first axiom (L0) is redundant. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Linear maps are closed under composition}
+  Let $T : V \to W$ and $S : W \to U$ be $k$-linear maps. Show that the composite map $S \circ T : V \to U$ is also $k$-linear. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a vector space over $k$. Show that there exists a unique $k$-linear map $V \to 0$ and also a unique $k$-linear map $0 \to V$. (Here $0$ should mean a $k$-vector space!)
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The Cauchy functional equation is a linearity condition over the rationals}
+  If you have ever had to study functional equations in the context of mathematical olympiads, you must have encountered what is called the \textdef{Cauchy functional equation}\index{Cauchy functional equation}. For a function $f : \mathbb{R} \to \mathbb{R}$, we say that the function satisfies the Cauchy equation if 
+  \[
+    f(x + y) = f(x) + f(y)
+  \]
+  for all $x, y \in \mathbb{R}$. Show that $f$ satisfies the Cauchy equation if and only if $f$ is $\mathbb{Q}$-linear, where $\mathbb{R}$ is regarded as a $\mathbb{Q}$-vector space. 
+\end{exercise}
+
+Sometimes we can have two vector spaces that are set-theoretically different, but similar-looking so that we do not wish to distinguish them. For instance, suppose we have a vector space $\{ (0, 0, 0) \}$ with one element. This looks just like the zero vector space $0 = \{ 0 \}$, but technically the two are not equal. 
+
+\begin{definition}
+  Let $V$ and $W$ be $k$-vector spaces. A $k$-linear map $T : V \to W$ is called an \textdef{isomorphism}\index{isomorphism} if there exists a map $S : W \to V$ such that $S \circ T = \id_V$ and $T \circ S = \id_W$. If there exists an isomorphism $V \to W$, we say that $V$ and $W$ are \textdef{isomorphic}\index{isomorphic} and write $V \cong W$. 
+\end{definition}
+
+\begin{exercise}
+  If $T : V \to W$ and $S : W \to U$ are isomorphisms, show that $S \circ T : V \to U$ is also an isomorphism. Deduce that ``isomorphic'' is an equivalence relation. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{An isomorphism is a bijective linear map}
+  Show that a $k$-linear map $V \to W$ is an isomorphism if and only if it is bijective. 
+\end{exercise}
+
+Our initial goal in developing linear algebra will be to classify all vector spaces. This means that we want to produce a ``list'' of all vector spaces. But there are too many vector spaces if we interpret this goal literally. Instead, we are going to be satisfied with producing a list such that every vector space is isomorphic to one of the vector spaces on our list. After all, we do not want to distinguish isomorphic vector spaces apart. 
+
+\begin{custom}[Goal]
+  Classify all vector spaces up to isomorphism. 
+\end{custom}
+
+\section{Matrices}
+
+Before initiating the grand project of classifying vector spaces, I would like to talk about matrices, which are generally presented to be the main objects of study in introductory linear algebra textbooks. 
+
+\begin{definition}
+  A $m \times n$ \textdef{matrix}\index{matrix} with entries in $k$ is a $k$-linear map $k^n \to k^m$, where $k^n$ and $k^m$ are regarded as $k$-vector spaces. 
+\end{definition}
+
+What does this mean? A matrix is supposed to be an array with numbers, not a linear map. But let us try to think about how we can encode a $k$-linear map $k^n \to k^m$. 
+
+As a warm-up, let us try to classify all $k$-linear maps $T : k \to k$, where both $k$ are considered as $k$-vector spaces. If we demand that $T(1) = c$ for some $c \in k$, then we get
+\[
+  T(a) = T(a \cdot 1) = a \cdot T(1) = a \cdot c = ac
+\]
+for all $a \in k$. That is, the value of $T(1)$ completely determines $T$. On the other hand, once we choose $T(1) = c$ arbitrarily, the map $T : a \mapsto ac$ is indeed a linear map, because
+\[
+  T(a + b) = (a + b) c = a c + bc = T(a) + T(b), \quad T(a \cdot b) = a b c = a (bc) = a T(b).
+\]
+This shows that there is a bijection 
+\[
+  \{ k\text{-linear maps } k \to k \} \quad \longleftrightarrow \quad k; \qquad T \mapsto T(1),
+\]
+and the linear maps $k \to k$ are completely classified by $k$. 
+
+\begin{exercise} \label{exer:2.3.onefree}
+  \slogan{Linear maps from the field to a vector space is classified by the vector space}
+  Let $V$ be an arbitrary vector space. Show that the linear maps $T : k \to V$ are classified by elements $V$. That is, exhibit a bijection
+  \[
+    \{ k\text{-linear maps } k \to V \} \quad \longleftrightarrow \quad V.
+  \]
+\end{exercise}
+
+Let us now try to classify linear maps $k^n \to k^m$. Here, we are going to use the notation
+\[
+  e_1 = (1, 0, \ldots, 0), \quad e_2 = (0, 1, 0, \ldots, 0), \quad \ldots.
+\]
+So, for instance, we can write
+\[
+  (a_1, a_2, \ldots, a_n) = a_1 e_1 + a_2 e_2 + \cdots + a_n e_n \in k^n.
+\]
+
+If $T : k^n \to k^m$ is a linear map, for each $1 \le j \le n$ we get an element $T(e_j) \in k^m$. Let us write
+\[
+  T(e_j) = (t_{1j}, t_{2j}, \ldots, t_{mj}) = \sum_{i=1}^{m} t_{ij} e_i.
+\]
+From a $k$-linear map $T : k^n \to k^m$, we have thus extracted $mn$ numbers $t_{ij} \in k$ for $1 \le i \le m$ and $1 \le j \le n$. These $mn$ numbers completely determine $T$, because
+\[
+  T((a_1, \ldots, a_n)) = T\biggl( \sum_{j=1}^{n} a_j e_j \biggr) = \sum_{j=1}^{n} a_j T(e_j) = \sum_{j=1}^{n} \sum_{i=1}^{m} a_j t_{ij} e_i.
+\]
+
+Conversely, for arbitrary numbers $t_{ij} \in k$, the map defined above is $k$-linear, because 
+\begin{align*}
+  T((a_1 + b_1, \ldots, a_n + b_n)) &= \sum_{j=1}^{n} \sum_{i=1}^{m} (a_j + b_j) t_{ij} e_i \\
+  &= \sum_{j=1}^{n} \sum_{i=1}^{m} a_j t_{ij} e_i + \sum_{j=1}^{n} \sum_{i=1}^{m} b_j t_{ij} e_i \\
+  &= T((a_1, \ldots, a_n)) + T((b_1, \ldots, b_n))
+\end{align*}
+and 
+\[
+  T(a (b_1, \ldots, b_n)) = \sum_{j=1}^{n} \sum_{i=1}^{m} (a b_j) t_{ij} e_i = a \sum_{j=1}^{n} \sum_{i=1}^{m} b_j t_{ij} e_i = a T((b_1, \ldots, b_n)).
+\]
+Hence the linear map $T : k^n \to k^m$ is uniquely determined by the numbers $t_{ij}$ and we get a bijection
+\[
+  \{ k\text{-linear maps } T : k^n \to k^m \} \quad \longleftrightarrow \quad \{ mn \text{ numbers } t_{ij} \in k \}. \tag{$\ast$}
+\]
+
+To keep track of all the numbers, we are going to introduce a new notation. Let us write
+\[
+  T = \begin{bmatrix} t_{11} & t_{12} & \cdots & t_{1n} \\ t_{21} & t_{22} & \cdots & t_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ t_{m1} & t_{m2} & \cdots & t_{mn} \end{bmatrix}
+\]
+when a linear map $T : k^n \to k^m$ on the left hand side of ($\ast$) corresponds to $t_{ij} \in k$ on the right hand side. With this notation, we are going to write 
+\[
+  T((a_1, \ldots, a_n)) = (b_1, \ldots, b_m)
+\]
+as
+\[
+  \begin{bmatrix} t_{11} & t_{12} & \cdots & t_{1n} \\ t_{21} & t_{22} & \cdots & t_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ t_{m1} & t_{m2} & \cdots & t_{mn} \end{bmatrix} \begin{bmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{bmatrix} = \begin{bmatrix} b_1 \\ b_2 \\ \vdots \\ b_m \end{bmatrix}.
+\]
+These are all equivalent to saying that
+\[
+  b_i = \sum_{j=1}^{n} t_{ij} a_j,
+\]
+but with the new notation, we can write out the equations explicitly in a single equation. 
+
+\begin{remark}
+  The notation seems to suggest that $(a_1, \ldots, a_n)$ is a $1 \times n$ matrix, rather than a vector in $k^n$. In a sense, this is true. Exercise~\ref{exer:2.3.onefree} shows that an element of a vector space can be canonically identified with a map from $k$ to the vector space. So an element of $k^n$ can be considered as a $k$-linear map $k \to k^n$, which is an $n \times 1$ matrix. If this is confusing, don't worry about it. 
+\end{remark}
+
+\begin{exercise}
+  Show that the identity map $\id : k^n \to k^n$ corresponds to the matrix
+  \[
+    I = \begin{bmatrix} 1 & 0 & \cdots & 0 \\ 0 & 1 & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 \end{bmatrix}.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Composition of linear maps corresponds to multiplication of matrices}
+  Let $S : k^n \to k^m$ and $T : k^m \to k^p$ be two matrices. ($S$ will be $m \times n$ and $T$ will be $p \times m$.) The composite $T \circ S = U : k^n \to k^p$ is going to be $k$-linear, and hence a matrix. Let $t_{ij}$, $s_{jl}$, $u_{il}$ be the matrix entries corresponding to the linear maps $T$, $S$, $U$. Then show that
+  \[
+    u_{il} = \sum_{j=1}^{m} t_{ij} s_{jl}.
+  \]
+  If you have learned about matrix multiplications before, check that this agrees with the ordinary way of multiplying matrices.
+\end{exercise}
+
+So from the perspective of linear maps, multiplication of matrices is nothing other than composition of linear maps. If you have been bewildered by the fact that matrix multiplication is associative, that is,
+\[
+  A (B C) = (A B) C
+\]
+for all matrices $A$, $B$, and $C$, now you know that this is because composition of maps is associative. 
+
+\section{Products and direct sums} \label{sec:2.prodcoprod}
+
+In this section, we are going to talk about constructing vector spaces. We have already seen the example of $k^n$ for $n$ a nonnegative integer. We can generalize this to the case where $n$ is infinite. 
+
+\begin{definition}
+  Let $S$ be a set. We define
+  \[
+    k^S = \{ \text{set of maps } S \to k \}
+  \]
+  with addition and scalar multiplication
+  \[
+    (f + g)(s) = f(s) + g(s), \quad (a \cdot f)(s) = a \cdot f(s)
+  \]
+  for $f, g \in k^S$, $s \in S$, and $a \in k$.
+\end{definition}
+
+\begin{exercise}
+  Check that this indeed a $k$-vector space. What is the $0$ vector?
+\end{exercise}
+
+Of course, if $S = \{ 1, 2, \ldots, n \}$ we retrieve the vector space $k^n$. But if $S$ is much larger, this vector space can be pretty huge. An interesting feature of this construction is that it is functorial. That is, if I have two sets $S_1, S_2$ and a map $\alpha : S_1 \to S_2$ of sets, then I get a map 
+\[
+  \alpha^\ast : k^{S_2} \to k^{S_1}; \quad (f : S_2 \to k) \mapsto (f \circ \alpha : S_1 \to k).
+\]
+It is clear from the definition that if $\alpha : S_1 \to S_2$ and $\beta : S_2 \to S_3$ are maps between sets, then $(\beta \circ \alpha)^\ast = \alpha^\ast \circ \beta^\ast$. 
+
+\begin{exercise}
+  Show that $\alpha^\ast$ is always $k$-linear. 
+\end{exercise}
+
+Although this construction is a natural generalization of $k^n$, there is a slightly different construction that is more important in studying vector spaces. 
+
+\begin{definition} \label{def:2.4.freeVS}
+  Let $S$ be a set. We define the \textdef{free vector space on}\index{free!vector space}\index{vector space!free} $S$ as
+  \[
+    k^{\oplus S} = \{ \text{set of maps } f : S \to k \text{ such that } f(s) \neq 0 \text{ only for finitely many } s \},
+  \]
+  with addition and scalar multiplication
+  \[
+    (f + g)(s) = f(s) + g(s), \quad (a \cdot f)(s) = a \cdot f(s)
+  \]
+  for $f, g \in k^{\oplus S}$, $s \in S$, and $a \in k$.
+\end{definition}
+
+Clearly, if $S$ is finite, the two vector spaces $k^S$ and $k^{\oplus S}$ agree, because anyhow there can be only finitely many $s$ such that $f(s) \neq 0$. But if $S$ is infinite, the vector space $k^{\oplus S}$ is strictly contained in $k^S$. 
+
+\begin{exercise}
+  Check that this is indeed a $k$-vector space. (Here you need to show that if $f$ and $g$ satisfy the ``finiteness of nonzero values'' condition, then $f + g$ and $a \cdot f$ satisfy the condition as well.) 
+\end{exercise}
+
+This construction deserves more explanation, as it might seem unmotivated to only take functions with finite nonzero values. For each $s \in S$, there is a function $S \to k$ that sends $s$ to $1 \in k$ and all other elements to $0 \in k$. This satisfies the finiteness condition, and hence is an element of $k^{\oplus S}$. We shall denote it by $\underline{s} \in k^{\oplus S}$, so that
+\[
+  \underline{s}(s^\prime) = \begin{cases} 1 & s^\prime = s \\ 0 & s^\prime \neq s. \end{cases}
+\]
+These vectors are supposed to be like $e_i \in k^n$. For pairwise distinct elements $s_1, \ldots, s_m \in S$ and nonzero scalars $a_1, \ldots, a_m \in k$, we can form the sum
+\[
+  v = a_1 \underline{s_1} + a_2 \underline{s_2} + \cdots + a_m \underline{s_m} \in k^{\oplus S}.
+\]
+The vector $v$, regarded as a map $S \to k$, sends $s_j$ to $a_j$ and all other $s \in S$ to $0$. In fact, every vector $v \in k^{\oplus S}$ can be written like this sum because $v$ is nonzero only on a finite number of $s$. Moreover such a presentation of $v$ as a linear combination of $\underline{s}$ is unique. So this is the ``freest'' vector space you can get by regarding elements of $S$ as symbols. (You're never allowed to add infinitely many vectors at once, because addition is only defined on two elements.) 
+
+This vector space enjoys a universal property. For any set $S$, there exists a natural (set) map
+\[
+  \iota : S \to k^{\oplus S}; \quad s \mapsto \underline{s}.
+\]
+(Because $S$ is a set, it does not make sense to ask if this map is linear or not.) The map $\iota$ is always injective, because $s \neq s^\prime$ implies $\underline{s} \neq \underline{s^\prime}$. (To see this, note that $\underline{s}(s) = 1$ while $\underline{s^\prime}(s) = 0$.) 
+
+\begin{proposition}[Universal property for free vector spaces] \label{prop:2.4.freeuniv} \index{universal property!for free vector spaces}
+  \slogan{A map from a set to a vector space is the same as a linear map from the free vector space}
+  Let $S$ be a set, and let $V$ be an arbitrary $k$-vector space. If $f : S \to V$ is any (set) map, there exists a unique linear map $T : k^{\oplus S} \to V$ that extends $f$, that is, $f = T \circ \iota$. 
+  \[ \begin{tikzcd}
+      S \arrow[hook]{d}[']{\iota} \arrow{r}{f} & V \\
+      k^{\oplus S} \arrow[dashed]{ur}[']{T}
+  \end{tikzcd} \]
+\end{proposition}
+
+The intuition is that once we choose where $\underline{s}$ are sent into $V$, it is also uniquely determined where their finite linear combinations $a_1 \underline{s_1} + \cdots + a_n \underline{s_n}$ are sent to $a_1 f(s_1) + \cdots + a_n f(s_n)$. 
+
+\begin{proof}
+  We first prove uniqueness. Recall that an element of $k^{\oplus S}$ is formally a map $S \to k$ that is $0$ except on a finite number of elements of $S$. Then we can write any element $\alpha \in k^{\oplus S}$ as
+  \[
+    \alpha = \sum_{s \in S}^{} \alpha(s) \underline{s},
+  \]
+  where $\alpha(s) \neq 0$ for finitely many $s$ ensures that the right hand side is a finite sum. Suppose that a linear map $T : k^{\oplus S} \to V$ satisfies the condition $f = T \circ \iota$. From this condition, we see that $f(s) = T(\iota(s)) = T(\underline{s})$. So by linearity of $T$, we get
+  \[
+    T(\alpha) = T\biggl(\sum_{s \in S}^{} \alpha(s) \underline{s}\biggr) = \sum_{s \in S}^{} \alpha(s) T(\underline{s}) = \sum_{s \in S}^{} \alpha(s) f(s).
+  \]
+  That is, $T$ is uniquely determined to be function. 
+
+  To show existence, we only need to check that the $T$ we defined above is indeed linear and satisfies the condition $f = T \circ \iota$. This can be easily checked. 
+\end{proof}
+
+Another way to state this proposition is that there is a natural correspondence
+\[
+  \Mor_{\mathsf{Set}}(S, V) = \{ \text{set maps } S \to V \} \quad \longleftrightarrow \quad \{ \text{linear maps } k^{\oplus S} \to V \},
+\]
+where one direction of the correspondence is given by composing with the map $\iota : S \to k^{\oplus S}$. 
+
+We have previously seen that a set map $\alpha : S_1 \to S_2$ induced a map
+\[
+  \alpha^\ast : k^{S_2} \to k^{S_1}; \quad (f : S_2 \to k) \mapsto (f \circ \alpha : S_1 \to k)
+\]
+in the other direction. Can this construction be done for $k^{\oplus S_2} \to k^{\oplus S_1}$ as well?
+
+\begin{exercise}
+  Show that the map
+  \[
+    \alpha^\ast : k^{\oplus S_2} \to k^{\oplus S_1}; \quad (f : S_2 \to k) \mapsto (f \circ \alpha : S_1 \to k)
+  \]
+  is \emph{not} a well-defined map. What is the problem here? 
+\end{exercise}
+
+But we can do the following. Consider the map
+\[
+  c = \iota_{S_2} \circ \alpha : S_1 \to k^{\oplus S_2}; \quad s \mapsto \underline{\alpha(s)}.
+\]
+By Proposition~\ref{prop:2.4.freeuniv}, this uniquely induces a linear map \slogan{A map of sets induces a linear map on the free vector spaces}
+\[
+  \alpha_\ast : k^{\oplus S_1} \to k^{\oplus S_2}
+\]
+such that $c = \alpha_\ast \circ \iota_{S_1}$, i.e., $\alpha_\ast(\underline{s}) = \underline{\alpha(s)}$. This can also be drawn as
+\[ \begin{tikzcd}
+    S_1 \arrow{r}{\alpha} \arrow{d}{\iota_{S_1}} \arrow{rd}{c} & S_2 \arrow{d}{\iota_{S_2}} \\
+    k^{\oplus S_1} \arrow[dashed]{r}{\alpha_\ast} & k^{\oplus S_2}.
+\end{tikzcd} \]
+
+\begin{exercise}
+  Check that if $\alpha : S_1 \to S_2$ and $\beta : S_2 \to S_3$ are (set) maps, then $(\beta \circ \alpha)_\ast = \beta_\ast \circ \alpha_\ast$. 
+\end{exercise}
+
+\sectionline
+
+Let us now consider two $k$-vector spaces $V$ and $W$. We can look at their product
+\[
+  V \times W = \{ (v, w) : v \in V, w \in W \}
+\]
+as sets, but this set can naturally be given a structure of a $k$-vector space. 
+
+\begin{definition}
+  Given two vector spaces $V$ and $W$, we define their \textdef{product} as $V \times W$ with addition and multiplication
+  \[
+    (v_1, w_1) + (v_2, w_2) = (v_1 + v_2, w_1 + w_2), \quad c (v, w) = (c v, c w).
+  \]
+\end{definition}
+
+\begin{exercise}
+  Check that this satisfies all the axioms of a vector space. What is the $0$ vector? 
+\end{exercise}
+
+For instance, $k^2 \times k^3$ can naturally be identified with $k^5$ via the correspondence 
+\[
+  ((a_1, a_2), (b_1, b_2, b_3)) \; \leftrightarrow \; (a_1, a_2, b_1, b_2, b_3).
+\]
+As with sets, we can also define infinite products in the exact same way. 
+
+\begin{definition}
+  Let $\{ V_i \}_{i \in I}$ be a set of vector spaces, where $I$ is the indexing set. We define their \textdef{product}\index{product!of vector spaces}\index{vector space!product} as
+  \[
+    \prod_{i \in I}^{} V_i = \{ (v_i)_{i \in I} : v_i \in V_i \}
+  \]
+  with addition and multiplication
+  \[
+    (v_i)_{i \in I} + (w_i)_{i \in I} = (v_i + w_i)_{i \in I}, \quad c (v_i)_{i \in I} = (c v_i)_{i \in I}.
+  \]
+\end{definition}
+
+Again, it is straightforward to check that this satisfies all the axioms of a vector space, and is thus a vector space. 
+
+\begin{exercise}
+  For $S$ a set, show that $k^S$ is naturally isomorphic to $\prod_{s \in S}^{} k$. So this product is a generalization of the previous construction. 
+\end{exercise}
+
+For each $i_0 \in I$, there are (set) maps
+\[
+  \pi_{i_0} : \prod_{i \in I}^{} V_i \to V_{i_0}; \quad (v_i)_{i \in I} \mapsto v_{i_0},
+\]
+and furthermore they are also linear. This is because
+\begin{align*}
+  \pi_{i_0}((v_i) + (w_i)) &= \pi_{i_0}((v_i + w_i)) = v_{i_0} + w_{i_0} = \pi_{i_0}((v_i)) + \pi_{i_0}((w_i)), \\
+  \pi_{i_0}( c (v_i)) &= \pi_{i_0}((c v_i)) = c v_{i_0} = c \pi_{i_0}((v_i)).
+\end{align*}
+
+\begin{proposition}[Universal property for products] \label{prop:2.4.productuniv} \index{universal property!for products}
+  \slogan{Linear maps to vector spaces are the same as a linear map to their product}
+  Let $\{ V_i \}_{i \in I}$ be a set of $k$-vector spaces. For an arbitrary $k$-vector space $W$ and linear maps $f_i : W \to V_i$, there exists a unique linear map $f : W \to \prod_{i \in I}^{} V_i$ such that $f_{i_0} = \pi_{i_0} \circ f$ for each $i_0 \in I$. 
+  \[ \begin{tikzcd}
+      W \arrow[dashed]{r}{f} \arrow{dr}[']{f_{i_0}} & \prod_{i \in I}^{} V_i \arrow{d}{\pi_{i_0}} \\
+      & V_{i_0}
+  \end{tikzcd} \]
+\end{proposition}
+
+\begin{proof}
+  First we check that there exists a unique set map $f : W \to \prod_{i \in I}^{} V_i$ such that $f_{i_0} = \pi_{i_0} \circ f$. This is just a general version of Proposition~\ref{prop:1.3.productuniv}, which can be verified similarly. Here, the map $f$ is going to be defined as
+  \[
+    f : w \mapsto (f_i(w))_{i \in I}.
+  \]
+  Now it suffices to check that $w \mapsto (f_i(w))$ is indeed linear. This is also clear, because the maps $f_i$ are all linear. 
+\end{proof}
+
+\begin{exercise}
+  Fill in the gaps of the previous proof. 
+\end{exercise}
+
+This really is the vector space version of Proposition~\ref{prop:1.3.productuniv}. If $I = \{1, 2\}$, we can draw the diagram in the following way as well. 
+\[ \begin{tikzcd}
+    & W \arrow[dashed]{d}{f} \arrow{ldd}[']{f_1} \arrow{rdd}{f_2} \\
+    & V_1 \times V_2 \arrow{ld}{\pi_1} \arrow{rd}[']{\pi_2} \\
+    V_1 & & V_2
+\end{tikzcd} \]
+
+We can also consider the subspace of the product space consisting only of $(v_i)_{i \in I}$ such that $v_i \neq 0$ only for finitely many $I$. This will be analogue of $k^{\oplus S}$. 
+
+\begin{definition}
+  Let $\{ V_i \}_{i \in I}$ be a set of $k$-vector spaces. We define their \textdef{direct sum}\index{vector space!direct sum}
+  \[
+    \bigoplus_{i \in I} V_i = \{ (v_i)_{i \in I} : v_i \in V_i, v_i \neq 0 \text{ only for finitely many } i \in I \}
+  \]
+  with addition and scalar multiplication
+  \[
+    (v_i) + (w_i) = (v_i + w_i), \quad c (v_i) = (c v_i).
+  \]
+\end{definition}
+
+\begin{exercise}
+  Check again that this is a vector space. 
+\end{exercise}
+
+\begin{exercise}
+  For $S$ a set, show that $\bigoplus_{s \in S} k$ is naturally isomorphic to $k^{\oplus S}$. 
+\end{exercise}
+
+For each $i_0 \in I$, there is a map
+\[
+  \iota_{i_0} : V_{i_0} \to \bigoplus_{i \in I} V_i; \quad v \mapsto (v_i)_{i \in I} \text{ where } v_i = \begin{cases} v \in V_{i_0} & i = i_0 \\ 0 \in V_i & i \neq i_0. \end{cases}
+\]
+This map is clearly linear, because it is linear in each component. 
+
+\begin{proposition}[Universal property for direct sums] \label{prop:2.4.directsumuniv} \index{universal property!for coproducts}\index{universal property!for direct sums}
+  \slogan{Linear maps from vector spaces are the same as a linear map from their direct sum}
+  Let $\{V_i\}_{i \in I}$ be a set of $k$-vector spaces. For an arbitrary $k$-vector space $W$ and linear maps $f_i : V_i \to W$, there exists a unique linear map $f : \bigoplus_{i \in I} V_i \to W$ such that $f_{i_0} = f \circ \iota_{i_0}$ for each $i_0 \in I$. 
+  \[ \begin{tikzcd}
+      V_{i_0} \arrow{d}[']{\iota_{i_0}} \arrow{dr}{f_{i_0}} \\
+      \bigoplus_{i \in I} V_i \arrow[dashed]{r}[']{f} & W
+  \end{tikzcd} \]
+\end{proposition}
+
+\begin{proof}
+  For uniqueness, the condition $f_{i_0} = f \circ \iota_{i_0}$ forces
+  \[
+    f((v_i)) = f\biggl( \sum_{i \in I}^{} \iota_{i}(v_i) \biggr) = \sum_{i \in I}^{} f(\iota_i(v_i)) = \sum_{i \in I}^{} f_i(v_i).
+  \]
+  Here, the sums are finite because $v_i \neq 0$ for only finitely many $i$. To show existence, it suffices to check that the above map is linear, but this is straightforward to check. 
+\end{proof}
+
+\begin{exercise}
+  Check the details in the above proof. 
+\end{exercise}
+
+Again, if $I = \{1, 2\}$ the diagram can be drawn as
+\[ \begin{tikzcd}
+    V_1 \arrow{dr}{\iota_1} \arrow{ddr}[']{f_1} & & V_2 \arrow{dl}[']{\iota_2} \arrow{ddl}{f_2} \\
+    & V_1 \oplus V_2 \arrow[dashed]{d}{f} \\
+    & W.
+\end{tikzcd} \]
+In view of Exercise~\ref{exer:1.3.coprod}, we see that direct sum $\oplus$ for vector spaces works precisely as disjoint union $\amalg$ for sets. Hence the direct sum is also be called the \textdef{coproduct}\index{coproduct!of vector spaces} of vector spaces. 
+
+\begin{exercise}
+  \slogan{Coproducts commute with taking free vector spaces}
+  Let $\{ S_i \}_{i \in I}$ be a set of sets. Show that there is a canonical isomorphism
+  \[ \begin{tikzcd}
+      \bigoplus_{i \in I} k^{\oplus S_i} \cong k^{\oplus (\coprod_{i \in I} S_i)}.
+  \end{tikzcd} \]
+  (Hint: Show that both satisfy the same universal property. In other words, using universal properties, construct maps in both directions.)
+\end{exercise}
+
+\begin{exercise}
+  Consider linear maps $T : k^n \to k^m$ and $S : k^n \to k^l$. From Proposition~\ref{prop:2.4.productuniv}, they induce a linear map $M : k^n \to k^m \times k^l \cong k^{m+l}$. When all these maps are considered as matrices, show that
+  \[
+    M = \begin{bmatrix} T \\ S \end{bmatrix}.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  Similarly, consider linear maps $T : k^n \to k^l$ and $S : k^m \to k^l$. According to Proposition~\ref{prop:2.4.directsumuniv}, they induce a linear map $M : k^{n+m} \cong k^n \oplus k^m \to k^{l}$. When all these maps are considered as matrices, show that
+  \[
+    M = \begin{bmatrix} T & S \end{bmatrix}.
+  \]
+\end{exercise}
+
+\section{Subspaces and quotients} \label{sec:2.subquot}
+
+When we defined $k^{\oplus S}$, we defined it as a subset of $k^S$, and then gave the exactly same structure. We can consider this procedure in a more general setting. 
+
+\begin{exercise}
+  Let $V$ be a $k$-vector space. Suppose that a subset $W \subseteq V$ satisfies
+  \begin{itemize}
+    \item[(SS1)] $0 \in W$, 
+    \item[(SS2)] $v_1, v_2 \in W$ implies $v_1 + v_2 \in W$,
+    \item[(SS3)] $v \in W$ implies $c v \in W$ for all $c \in k$. 
+  \end{itemize}
+  Then $W$ inherits a $k$-vector space structure from $V$, with exactly the same addition and scalar multiplication. 
+\end{exercise}
+
+\begin{definition}
+  In such a case, we say that $W$ is a \textdef{subspace}\index{subspace}\index{vector space!subspace} of $V$. 
+\end{definition}
+
+For instance, $k^{\oplus S}$ is a subspace of $k^S$ consisting of maps $f : S \to k$ such that $f(s) \neq 0$ for only finitely many $s$. 
+
+\begin{exercise}
+  \slogan{An injective linear map is an isomorphism onto a subspace}
+  Show that any injective linear map $T : W \hookrightarrow V$ gives an isomorphism between $W$ and the image $T(W)$ as a subspace of $V$. Conversely, if $W$ is a subspace of $V$, show that the natural inclusion map $i : W \to V$ is an injective linear map. 
+\end{exercise}
+
+If $W, U \subseteq V$ are subspaces, we can define
+\[
+  W + U = \{ w + u : w \in W, u \in U \} \subseteq V.
+\]
+
+\begin{exercise}
+  Show that if $W, U \subseteq V$ are subspaces, then $W + U$ and $W \cap U$ are also subspaces. 
+\end{exercise}
+
+\begin{exercise} \label{exer:2.5.sum_as_direct_sum}
+  \text{The subspace sum acts like a direct sum if the intersection is trivial}
+  Let $W, U \subseteq V$ be subspaces. The two inclusion maps $W, U \hookrightarrow W + U$ induce a linear map $W \oplus U \to W + U$ by the universal property of the direct sum. Show that this map is always surjective. If $W \cap U = \{0\}$ then show that this map is an isomorphism. In such a case, we shall abuse notation to sometimes write $W \oplus U \subseteq V$ instead of $W + U$. 
+\end{exercise}
+
+\begin{exercise}
+  Show that it is false that if $W, U, X \subseteq V$ are subspaces, then $(W + U) \cap X = (W \cap X) + (U \cap X)$. Give a counterexample, and show that one always includes the other. 
+\end{exercise}
+
+If $W \subseteq V$ is a subspace, we get the following equivalence relation on $V$:
+\[
+  v_1 \sim v_2 \quad \Leftrightarrow \quad v_1 - v_2 \in W.
+\]
+
+\begin{exercise}
+  Check that this is an equivalence relation. (You have to check three things.) 
+\end{exercise}
+
+\begin{definition}
+  For $W \subseteq V$ a subspace, we define the \textdef{quotient}\index{quotient}\index{vector space!quotient} of $V$ by $W$ as
+  \[
+    V / W = V / (v_1 \sim v_2 \Leftrightarrow v_1 - v_2 \in W),
+  \]
+  with addition and multiplication defined as
+  \slogan{Addition and multiplication on a quotient space is defined by picking representatives}
+  \[
+    [v_1] + [v_2] = [v_1 + v_2], \quad c [v] = [cv].
+  \]
+\end{definition}
+
+This definition of addition and multiplication requires some checking. We might worry that maybe $[v_1] = [v_3]$ and $[v_2] = [v_4]$ but $[v_1 + v_2] \neq [v_3 + v_4]$. If this happens, addition is not well-defined and we have a problem. But $[v_1] = [v_3]$ means that $v_1 \sim v_3$, which is equivalent to $v_1 - v_3 \in W$. Likewise $[v_2] = [v_4]$ means $v_2 - v_4 \in W$. Then $(v_1 + v_2) - (v_3 + v_4) = (v_1 - v_3) + (v_2 - v_4) \in W$ and so $[v_1 + v_2] = [v_3 + v_4]$. Likewise, if $[v] = [v_0]$ then $v - v_0 \in W$ and so $cv - cv_0 = c(v - v_0) \in W$ implies $[cv] = [cv_0]$. This shows that addition and scalar multiplication are well-defined operations on the quotient set $V/W$.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \draw (0.5,-1) -- (2,1) -- (-0.5,1) -- (-2,-1) -- cycle;
+    \draw[fill] (0,0) circle [radius=0.05];
+    \draw[thick] (-1.25,0) -- (1.25,0);
+    \foreach \x in {-0.4,-0.3,...,0.4} {
+      \draw (1.5*\x-1.25,2*\x) -- (1.5*\x+1.25,2*\x);
+    }
+    \draw[->] (2.5,0) -- (4,0);
+    \draw (4.75,-1) -- (6.25,1);
+    \draw[fill] (5.5,0) circle [radius=0.05];
+    \node at (0,-1.8) {$V$};
+    \node at (-1.7,0) {$W$};
+    \node at (5.5,-1.8) {$V/W$};
+    \draw[->] (2.5,-1.8) -- (4,-1.8);
+    \node[above] at (3.25,-1.8) {\small $\pi$};
+  \end{tikzpicture}
+  \caption{Quotienting $V$ by $W$}
+  \label{fig:2.5.quotient}
+\end{figure}
+
+The quotient can be thought of as ``killing off'' or ``ignoring'' or ``collapsing'' the $W$ part inside $V$. Anything that was in $W$ becomes $0$ in the quotient space $V / W$. There is a natural projection map
+\[
+  \pi : V \to V/W; \quad v \mapsto [v],
+\]
+and $\pi(v) = 0$ means that $[v] = [0] \in V / W$, and this means $v \in W$. 
+
+\begin{exercise}
+  \slogan{Any surjective linear map is a projection map up to an isomorphism}
+  Show that the map $\pi : V \to V/W$ is always surjective. Conversely, show that if $f : V \twoheadrightarrow U$ any surjective linear map, then $U \cong V / f^{-1}(0)$ so that $f : V \to V / f^{-1}(0) \to U$ is a quotient map composed with an isomorphism. 
+\end{exercise}
+
+Again, there is a universal property for quotients, which is the analogue of the universal property for quotienting out by equivalence relations. 
+
+\begin{exercise}[Universal property for quotients] \label{exer:2.5.quotientuniv} \index{universal property!for quotients}
+  \slogan{A linear map that vanishes on a subspace is the same as a linear map from the quotient}
+  Let $W \subseteq V$ be a subspace of a $k$-vector space. For an arbitrary $k$-vector space $U$ and a linear map $f : V \to U$ such that $f(w) = 0$ for all $w \in W$, prove that there exists a unique linear map $g : V/W \to U$ such that $f = g \circ \pi$. 
+  \[ \begin{tikzcd}
+      V \arrow{r}{f} \arrow{d}{\pi} & U \\
+      V / W \arrow[dashed]{ru}[']{g}
+  \end{tikzcd} \]
+\end{exercise}
+
+\begin{exercise}
+  For $W \subseteq V$ a subspace, show that $V / W \cong 0$ as vector spaces if and only if $W = V$. 
+\end{exercise}
+
+\begin{exercise}[2nd isomorphism theorem] \index{isomorphism theorem!second}
+  Let $W, U \subseteq V$ be subspaces. Show that there is a natural isomorphism
+  \[
+    (W + U) / U \to W / (W \cap U); \quad [w + u] \mapsto [w].
+  \]
+  Be careful about what each $[-]$ means!
+\end{exercise}
+
+\begin{exercise}[3rd isomorphism theorem] \index{isomorphism theorem!third}
+  \slogan{Quotients by the same vector space can be canceled out}
+  Let $U \subseteq W \subseteq V$ be subspaces. Then $W / U$ can be regarded as a subspace of $V / U$, via the injective linear map $W/U \hookrightarrow V/U$; $[w] \mapsto [w]$. Show that the natural map
+  \[
+    V / W \to (V/U) / (W/U); \quad [v] \mapsto [[v]]
+  \]
+  is well-defined and is an isomorphism. Again, be careful about $[-]$. 
+\end{exercise}
+
+\section{Vector spaces from linear maps} \label{sec:2.kercoker}
+
+In this section, we are going to construct vector spaces from linear maps. 
+
+\begin{definition}
+  Let $f : V \to W$ be a linear map between $k$-vector spaces. We define its \textdef{kernel}\index{kernel} $\ker f$ and \textdef{image}\index{image} $\im f$ as
+  \begin{align*}
+    \ker f &= f^{-1}(0_W) = \{ v \in V : f(v) = 0 \} \subseteq V, \\
+    \im f &= f(V) = \{ f(v) : v \in V \} \subseteq W.
+  \end{align*}
+\end{definition}
+
+\begin{exercise}
+  Show that $\ker f$ is a subspace of $V$ and that $\im f$ is a subspace of $W$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{A linear map canonically factors through the image}
+  Show that any linear map $f : V \to W$ factors as $f : V \to \im f \to W$, where $V \twoheadrightarrow \im f$ is surjective and $\im f \hookrightarrow W$ is injective. 
+\end{exercise}
+
+\begin{exercise}
+  For a linear map $f : V \to W$, show that $f$ is injective if and only if $\ker f = \{0\}$. 
+\end{exercise}
+
+\begin{exercise}[1st isomorphism theorem] \index{isomorphism theorem!first}
+  \slogan{Quotient by the kernel is isomorphic to the image}
+  Let $f : V \to W$ be a linear map, and consider the natural map
+  \[
+    V / \ker f \to \im f; \quad [v] \mapsto f(v).
+  \]
+  Show that this map is well-defined and is an isomorphism of vector spaces. 
+\end{exercise}
+
+\begin{exercise}[Universal property for kernels] \label{exer:2.6.keruniv} \index{universal property!for kernels}
+  \slogan{A linear map that becomes zero after composition is the same as a linear map to the kernel}
+  Let $f : V \to W$ be a linear map, and denote by $i : \ker f \to V$ the inclusion map. For an arbitrary vector space $U$ and a linear map $g : U \to V$ such that $f \circ g = 0$, show that there exists a unique map $h : U \to \ker f$ such that $g = i \circ h$. 
+  \[ \begin{tikzcd}
+      U \arrow[dashed]{d}[']{h} \arrow{dr}[']{g} \arrow{drr}{0} \\
+      \ker f \arrow{r}[']{i} & V \arrow{r}[']{f} & W
+  \end{tikzcd} \]
+\end{exercise}
+
+We are now going to make a definition that might seem very unmotivated. It will also be hard to visualize what it is supposed to mean. But my advice is not to try too hard to find geometric meaning in this object. This definition is going to be useful in a more formal, symbolic context. 
+
+\begin{definition}
+  Let $f : V \to W$ be a linear map. We define its \textdef{cokernel}\index{cokernel} as
+  \[
+    \coker f = W / \im f.
+  \]
+  This makes sense because $\im f$ is a subspace of $W$. 
+\end{definition}
+
+This is supposed to be the dual notion of the kernel, and you can see this from the universal property. Note that there is a natural projection map $\pi : W \to W / \im f = \coker f$. 
+
+\begin{exercise}[Universal property for cokernels] \label{exer:2.6.cokeruniv} \index{universal property!for cokernels}
+  \slogan{A linear map that becomes zero after composition is the same as a linear map from the cokernel}
+  Let $f : V \to W$ be a linear map, and denote by $\pi : W \to \coker f$ the projection map. For an arbitrary vector space $U$ and a linear map $g : W \to U$ such that $g \circ f = 0$, show that there exists a unique map $h : \coker f \to U$ such that $g = h \circ \pi$. 
+  \[ \begin{tikzcd}
+      V \arrow{r}{f} \arrow{rrd}[']{0} & W \arrow{r}{\pi} \arrow{rd}{g} & \coker f \arrow[dashed]{d}{h} \\
+      & & U
+  \end{tikzcd} \]
+\end{exercise}
+
+\begin{exercise}
+  Let $f : V \to W$ be a linear map. Show that there are natural isomorphisms $\ker(W \to \coker f) \cong \coker(\ker f \to V) \cong \im f$. 
+\end{exercise}
+
+All these constructions are ``functorial'', in the following sense. Suppose we have linear maps $f_i : V_i \to W_i$ and $\varphi_V : V_1 \to V_2$, $\varphi_W : W_1 \to W_2$ such that $\varphi_W \circ f_1 = f_2 \circ \varphi_V$. 
+\[ \begin{tikzcd}
+    V_1 \arrow{r}{f_1} \arrow{d}{\varphi_V} & W_1 \arrow{d}{\varphi_W} \\
+    V_2 \arrow{r}{f_2} & W_2
+\end{tikzcd} \]
+We can extend on the left and right by looking at the kernels and cokernels of $f_i$. But then, we note that 
+\[
+  f_2 \circ (\varphi_V \circ \iota_1) = \varphi_W \circ f_1 \circ \iota_1 = \varphi_W \circ 0 = 0,
+\]
+and therefore by the universal property of kernels, there exists a unique map $\ker f_1 \to \ker f_2$ that makes the diagram commute. Likewise,
+\[
+  (\pi_2 \circ \varphi_W) \circ f_1 = \pi_2 \circ f_2 \circ \varphi_V = 0 \circ \varphi_V = 0,
+\]
+and therefore there is a unique map $\coker f_1 \to \coker f_2$ that makes the diagram commute.
+\[ \begin{tikzcd}
+    \ker f_1 \arrow{r}{\iota_1} \arrow[dashed]{d} & V_1 \arrow{r}{f_1} \arrow{d}{\varphi_V} & W_1 \arrow{d}{\varphi_W} \arrow{r}{\pi_1} & \coker f_1 \arrow[dashed]{d} \\
+    \ker f_2 \arrow{r}{\iota_2} & V_2 \arrow{r}{f_2} & W_2 \arrow{r}{\pi_2} & \coker f_2
+\end{tikzcd} \]
+
+Let me also introduce the notion of exactness. This will probably not be helpful for us too much, but it is an extremely useful notion for keeping track of various data, once we start dealing with complicated situations. Also, wrapping your head around it will help you get familiar with all the notions we have been looking at so far. 
+
+\begin{definition}
+  A sequence of vector spaces and linear maps
+  \[ \begin{tikzcd}
+      V_1 \arrow{r}{f_1} & V_2 \arrow{r}{f_2} & V_3
+  \end{tikzcd} \]
+  is said to be \textdef{exact}\index{exact sequence} if $\ker f_2 = \im f_1$. More generally, a sequence 
+  \[ \begin{tikzcd}
+      V_0 \arrow{r}{f_0} & V_1 \arrow{r}{f_1} & \cdots \arrow{r}{f_{n-1}} & V_n
+  \end{tikzcd} \]
+  is said to be \textdef{exact} if $\ker f_{i} = \im f_{i-1}$ for all $1 \le i \le n-1$. 
+\end{definition}
+
+\begin{exercise}
+  For $f_1 : V_1 \to V_2$ and $f_2 : V_2 \to V_3$, show that $\im f_1 \subseteq \ker f_2$ if and only if $f_2 \circ f_1 = 0$. As a consequence, if $V_1 \to V_2 \to V_3$ is exact, then the composite of the two maps is zero. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Injectivity and surjectivity correspond to exactness conditions}
+  Show that a map $f : V \to W$ is injective if and only if the sequence $0 \to V \to W$ is exact. Likewise, show that $f$ is surjective if and only if the sequence $V \to W \to 0$ is exact. 
+\end{exercise}
+
+\begin{exercise}
+  An exact sequence that looks like $0 \to A \to B \to C \to 0$ is called a \textdef{short exact sequence}\index{exact sequence!short}. In this case, $A \to B$ is an injection, so $A$ can be identified with a subspace of $B$. Show that $C$ is naturally isomorphic to $B / A$. 
+\end{exercise}
+
+\begin{exercise}
+  Consider the sequence
+  \[ \begin{tikzcd}
+      0 \arrow{r} & k \arrow{r}{\bigl[\begin{smallmatrix} a \\ b \end{smallmatrix}\bigr]} & k^2 \arrow{r}{[c \; d]} & k \arrow{r} & 0.
+  \end{tikzcd} \]
+  Find the condition that this sequence is exact, in terms of $a$, $b$, $c$, and $d$. 
+\end{exercise}
+
+\begin{exercise}
+  Show that, for a linear map $f : V \to W$, the sequences
+  \[
+    0 \to \ker f \to V \to \im f \to 0, \quad 0 \to \im f \to W \to \coker f \to 0
+  \]
+  are exact. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Any linear map can be made into an exact sequence}
+  Show that, for a linear map $f : V \to W$, the sequence
+  \[
+    0 \to \ker f \to V \to W \to \coker f \to 0
+  \]
+  is always exact. (In general, if $\cdots \to A_{-1} \to A_{0} \to B \to 0$ and $0 \to B \to A_1 \to A_2 \to \cdots$ are exact sequences, you can string them together to get an exact sequence $\cdots \to A_{-1} \to A_0 \to A_1 \to A_2 \to \cdots$.)
+\end{exercise}
+
+\begin{exercise}[the four lemma and the five lemma]
+  Do this exercise only if you feel super energetic. Consider a commutative diagram
+  \[ \begin{tikzcd}
+      V_1 \arrow{r} \arrow{d}{\varphi_1} & V_2 \arrow{r} \arrow{d}{\varphi_2} & V_3 \arrow{r} \arrow{d}{\varphi_3} & V_4 \arrow{d}{\varphi_4} \\
+      W_1 \arrow{r} & W_2 \arrow{r} & W_3 \arrow{r} & W_4
+  \end{tikzcd} \]
+  such that the two rows are exact sequences.
+  \begin{itemize}
+    \item[(a)] If $\varphi_1$ and $\varphi_3$ are surjective, and $\varphi_4$ is injective, show that $\varphi_2$ is surjective. 
+    \item[(b)] If $\varphi_2$ and $\varphi_4$ are injective, and $\varphi_1$ is surjective, show that $\varphi_3$ is injective. 
+  \end{itemize}
+  Conclude that if
+  \[ \begin{tikzcd}
+      V_1 \arrow{r} \arrow{d}{\varphi_1} & V_2 \arrow{r} \arrow{d}{\varphi_2} & V_3 \arrow{r} \arrow{d}{\varphi_3} & V_4 \arrow{r} \arrow{d}{\varphi_4} & V_5 \arrow{d}{\varphi_5} \\
+      W_1 \arrow{r} & W_2 \arrow{r} & W_3 \arrow{r} & W_4 \arrow{r} & W_5
+  \end{tikzcd} \]
+  commutes and rows are exact, and $\varphi_1, \varphi_2, \varphi_4, \varphi_5$ are isomorphisms, then $\varphi_3$ is an isomorphism as well. 
+\end{exercise}
+
+\sectionline
+
+Before concluding this section, let me define another vector space. 
+
+\begin{definition}
+  Let $V$ and $W$ be two $k$-vector spaces. We define\index{morphism!of vector spaces}\index{homomorphism}
+  \[
+    \Hom_k(V, W) = \{ k\text{-linear maps } f : V \to W \}.
+  \]
+  This as a structure of a vector space, given by
+  \[
+    (f + g)(v) = f(v) + g(v), \quad (cf)(v) = c f(v).
+  \]
+\end{definition}
+
+So $\Hom_k(V, W)$ is not just a set, but a $k$-vector space again. It can be checked that the addition and scalar multiplication satisfy all the axioms, with $0$ being the zero map $0 : V \to 0 \to W$. 
+
+\begin{exercise}
+  For any $k$-vector space $V$, show that there is a natural isomorphism
+  \[
+    \Hom_k(k, V) \cong V; \quad f \mapsto f(1). 
+  \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Linear maps to vector spaces are the same as linear maps to the product}
+  Let $\{V_i\}_{i \in I}$ be a set of $k$-vector spaces. For any $k$-vector space $W$, show that the natural linear map
+  \[
+    \Hom_k(W, {\textstyle \prod_{i \in I}^{} V_i}) \to \prod_{i \in I}^{} \Hom_k(W, V_i); \quad f \mapsto (\pi_i \circ f)_{i \in I}
+  \]
+  is an isomorphism of vector spaces. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Linear maps from vector spaces are the same as linear maps from the direct sum}
+  Let $\{V_i\}_{i \in I}$ be a set of $k$-vector spaces. For any $k$-vector space $W$, show that the natural linear map
+  \[
+    \Hom_k({\textstyle \bigoplus_{i \in I}^{} V_i}, W) \to \prod_{i \in I}^{} \Hom_k(V_i, W); \quad f \mapsto (f \circ \iota_i)_{i \in I}
+  \]
+  is an isomorphism of vector spaces. As a consequence, there is a natural isomorphism $\Hom_k(k^{\oplus S}, V) \cong V^S$. 
+\end{exercise}
+
+If $f : V_1 \to V_2$ is a linear map, and $W$ is an arbitrary $k$-vector space, there are induced maps
+\begin{align*}
+  f_\ast : \Hom_k(W, V_1) &\to \Hom_k(W, V_2); \quad \alpha \mapsto f \circ \alpha, \\
+  f^\ast : \Hom_k(V_2, W) &\to \Hom_k(V_1, W); \quad \alpha \mapsto \alpha \circ f.
+\end{align*}
+(In case you're wondering what lower and upper stars mean, lower star usually means that the direction of the order did not change, e.g., $V_1 \to V_2$ inducing $\Hom_k(-, V_1) \to \Hom_k(-, V_2)$. Upper star means that the direction did change, e.g., $V_2 \to V_2$ inducing $\Hom_k(V_2, -) \to \Hom_k(V_1, -)$.)
+
+\begin{exercise} \label{exer:2.6.homcovexact}
+  \slogan{Covariant Hom is left exact}
+  If $0 \to V_1 \to V_2 \to V_3$ is an exact sequence, show that the induced sequence
+  \[
+    0 = \Hom_k(W, 0) \to \Hom_k(W, V_1) \to \Hom_k(W, V_2) \to \Hom_k(W, V_3)
+  \]
+  is exact as well. 
+\end{exercise}
+
+\begin{exercise} \label{exer:2.6.homcontexact}
+  \slogan{Contravariant Hom is left exact}
+  If $V_1 \to V_2 \to V_3 \to 0$ is an exact sequence, show that the induced sequence
+  \[
+    0 = \Hom_k(0, W) \to \Hom_k(V_3, W) \to \Hom_k(V_2, W) \to \Hom_k(V_1, W)
+  \]
+  is exact as well. 
+\end{exercise}
+
+\section{Bases and dimension}
+
+We are now more than ready to start classifying vector spaces. Recall that this was our goal for studying vector spaces: classifying vector spaces up to isomorphism. 
+
+\begin{definition}
+  Let $V$ be a $k$-vector space and let $S \subseteq V$ be a subset (not a subspace) of $V$. The inclusion map $i : S \hookrightarrow V$ induces a linear map $f : k^{\oplus S} \to V$ by Proposition~\ref{prop:2.4.freeuniv}. We say that the set $S$ is
+  \begin{itemize}
+    \item \textdef{linearly independent}\index{linear independence} if $f$ is injective, \textdef{linearly dependent} if $f$ is not injective, 
+    \item \textdef{generating}\index{generating} or \textdef{spanning}\index{span} if $f$ is surjective, and
+    \item a \textdef{basis}\index{basis} if $f$ is bijective. 
+  \end{itemize}
+\end{definition}
+
+Okay, this is some abstract definition. It would be helpful to know what they really mean in concrete terms. 
+
+\begin{exercise}
+  Show that a subset $S \subseteq V$ is linearly independent if and only if the following condition holds: for arbitrary distinct vectors $v_1, \ldots, v_n \in S$ and scalars $a_1, \ldots, a_n \in k$, the equation
+  \[
+    a_1 v_1 + a_2 v_2 + \cdots + a_n v_n = 0
+  \]
+  implies $a_1 = a_2 = \cdots = a_n = 0$. 
+\end{exercise}
+
+\begin{exercise}
+  Show that a subset $S \subseteq V$ is generating if and only if the following condition holds: for each $v \in V$, there exist elements $v_1, \ldots, v_n \in S$ and scalars $a_1, \ldots, a_n \in k$ such that
+  \[
+    a_1 v_1 + a_2 v_2 + \cdots + a_n v_n = v.
+  \]
+\end{exercise}
+
+Intuitively speaking, linear independence means that you cannot combine the vectors in $S$ in a nontrivial way to make $0$. For instance, if you have the vectors $\vec{v}_1 = (1, 0)$ and $\vec{v}_2 = (2, 3)$ in $\mathbb{R}^2$, they point in different directions, so you cannot make some linear combination and get $0$, unless you do something as meaningless as $0 \cdot \vec{v}_1 + 0 \cdot \vec{v}_2 = \vec{0}$. 
+
+A subset $S \subseteq V$ spans the vector space $V$ if every vector in $V$ can be written as a linear combination of vectors in $S$. I think it is quite clear what this means. For instance, $\{ (1, 0), (2, 3), (3, 5) \}$ spans $\mathbb{R}^2$, because we can, for instance, write $(x, y) = x (1, 0) - 3y (2, 3) + 2y (3, 5)$. But it is not linearly independent because, say, $(1, 0) - 5 (2, 3) + 3 (3, 5) = (0, 0)$. 
+
+\begin{definition}
+  Let $S \subseteq V$ be an arbitrary subset of a vector space. The inclusion map $i : S \hookrightarrow V$ induces a linear map $f : k^{\oplus S} \to V$. We define the \textdef{subspace spanned by}\index{span} $S$ as $\vspan(S) = \im f \subseteq V$. 
+\end{definition}
+
+It is clear that $\vspan(S)$ is the subspace consisting of vectors that can be expressed as a linear combination of elements of $S$. Also, $S$ is spanning if and only if $\vspan(S) = V$. The two conditions, linear independence and spanning, when put together, means something very nice.
+
+\begin{exercise}
+  Show that a subset $S \subseteq V$ is a basis if and only if the following condition holds: for each $v \in V$, there is a unique tuple $(a_s)_{s \in S}$ of elements in $k$ such that $a_s \neq 0$ only for finitely many $s$ and 
+  \[
+    \sum_{s \in S}^{} a_s s = v.
+  \]
+\end{exercise}
+
+One reason we care about bases is that a basis gives an isomorphism between $k^{\oplus S}$ and $V$, that is, an isomorphism between $V$ and a free vector space. We know exactly what a free vector space looks like, so such an isomorphism is going to be useful in studying properties of the vector space $V$. 
+
+\sectionline
+
+The surprising fact that actually every vector space has a basis! 
+
+\begin{theorem}[under Axiom of Choice] \label{thm:2.7.basis}
+  \slogan{Every vector space has a basis}
+  Every vector space has a basis. 
+\end{theorem}
+
+\begin{corollary}
+  Every vector space is isomorphic to $k^{\oplus S}$ for some set $S$. 
+\end{corollary}
+
+How would one prove such a theorem? We need to construct a basis, which is a set that is both linearly independent and generating. Let us start with $S_0 = \emptyset$. This is clearly linearly independent, because there is no vector to form a nontrivial linear relation. But also, unless $V = 0$, the set is not spanning. So take any nonzero vector $v_1 \in V$ and throw it into the set $S_0$. After this step, we have $S_1 = \{v_1\}$. As long as $v_1 \neq 0$, the set $\{ v_1 \}$ is linearly independent because $a_1 v_1 = 0$ implies $a_1 = 0$. If $V = \vspan(S_1) = \{ a_1 v_1 \}$ then this is spanning as well, and we are done. Otherwise, we need more vectors, so pick another vector $v_2 \notin \vspan(S_1)$ and throw it into $S_1$. Then we get a set $S_2 = \{ v_1, v_2 \}$ that is linearly independent, but not necessarily spanning. We are going to repeat this process, until we get a spanning set. One problem is that the process might continue on infinitely, and the Axiom of Choice is what will help us deal with this issue. 
+
+\begin{exercise} \label{exer:2.7.adding}
+  Let us make the above process formal. Let $S \subseteq V$ be a linearly independent subset. Suppose that $\vspan(S) \subsetneq V$, and pick a vector $v \in V$ with $v \notin \vspan(S)$. Show that $S \cup \{ v\}$ is linearly independent as well. 
+\end{exercise}
+
+One general tool for dealing with infinite processes is Zorn's lemma. We will only state and not prove the lemma. It is known that Zorn's lemma is equivalent to the Axiom of Choice. 
+
+\begin{lemma}[Zorn's lemma] \label{lem:2.7.Zorn} \index{Zorn's lemma}
+  Let $X$ be a set, and consider a relation $R \subseteq X \times X$. (We're going to write $(x, y) \in R$ as $x \preceq y$. As the notation suggests, this relation is supposed to represent an ordering.) Suppose this relation satisfies the following:
+  \begin{itemize}
+    \item[(1)] $x \preceq x$ for all $x \in X$,
+    \item[(2)] if $x \preceq y$ and $y \preceq x$ then $x = y$,
+    \item[(3)] if $x \preceq y$ and $y \preceq z$ then $x \preceq z$,
+    \item[(4)] if $S \subseteq X$ is a subset such that either $x \preceq y$ or $y \preceq x$ for every $x, y \in S$, then there exists a $z \in X$ such that $x \preceq z$ for all $x \in S$.
+  \end{itemize}
+  Then there exists an element $m \in X$ such that $m \preceq x$ is true only for $x = m$. 
+\end{lemma}
+
+The first three conditions capture a notion of ordering. A relation satisfying (1), (2), (3) is called a \textdef{partial order}\index{partial order}, with ``partial'' meaning that not every two elements can be compared. The last condition (4) is the interesting one. It roughly says that every ``chain'' of comparable elements has an ``upper bound''. The conclusion is that there is an element that is maximal in the sense that nothing is strictly bigger. If you are interested in learning the proof, the idea is the same as what we sketched for finding a basis. Pick an arbitrary element, which is probably not going to be maximal. If it is not maximal, you can find an element that is strictly bigger than it. If this is not maximal, then you can continue finding an element strictly bigger than that and so on. The condition (4) allows you to run the process transfinitely. 
+
+\begin{proof}[Proof of Theorem~\ref{thm:2.7.basis}]
+  Let $V$ be a vector space, and consider the collection
+  \[
+    \mathcal{A} = \{ S \subseteq V : S \text{ is linearly independent} \}
+  \]
+  of linearly independent sets. Consider the inclusion order $S_1 \preceq S_2 \Leftrightarrow S_1 \subseteq S_2$ given on $\mathcal{A}$. By properties of sets, this automatically satisfies (1), (2), and (3) of Lemma~\ref{lem:2.7.Zorn}. 
+  
+  We can also check the last condition (4). Suppose that $\mathcal{C} \subseteq \mathcal{A}$ is a collection of linearly independent sets, such that any two $S_1, S_2 \subseteq \mathcal{C}$ are ordered by inclusion. If we define
+  \[
+    S_M = \bigcup_{S \in \mathcal{C}} S,
+  \]
+  then it is clear that $S_M$ is a set that contains all elements of $\mathcal{C}$. We also can check that $S_M \in \mathcal{A}$, i.e., $S_M$ is linearly independent. If not, there exist distinct vectors $v_1, \ldots, v_n \in S_M$ and $a_1, \ldots, a_n \in k$, not all zero, such that $a_1 v_1 + \cdots + a_n v_n = 0$. But each $v_i$ is in the union of $S \in \mathcal{C}$, so there exist $S_i \in \mathcal{C}$ such that $v_i \in S_i$. If we look at the sets $S_1, \ldots, S_n \in \mathcal{C}$, every two of them are comparable by inclusion. This means that we can assume $S_1 \subseteq S_2 \subseteq \cdots \subseteq S_n$ without loss of generality. Then $v_i \in S_i$ implies that $v_1, \ldots, v_n \in S_n$. This and $a_1 v_1 + \cdots + a_n v_n = 0$ contradicts that $S_n \in \mathcal{A}$ is linearly independent. Therefore $S_M$ has to be linearly independent, and is larger than all elements of $\mathcal{C}$. This verifies (4). 
+
+  We now apply Lemma~\ref{lem:2.7.Zorn} to the collection $\mathcal{A}$ ordered by inclusion. There exists a maximal set $M \in \mathcal{A}$. (Maximality in this context means that $M \subseteq S$ and $S$ linearly independent implies $M = S$.) Because $M$ is already linearly independent, we are done if we can show that $M$ spans $V$. Suppose not, that $\vspan(M) \subsetneq V$. We can pick a vector $v \in V \setminus \vspan(M)$, and then by Exercise~\ref{exer:2.7.adding}, $M \cup \{v\}$ is a linearly independent set that is strictly larger than $M$. (The vector $v$ can't already be in $M$, because then $v$ would be in $\vspan(M)$.) This contradicts our assumption on $M$, and therefore $\vspan(M) = V$. That is, $M$ is both linearly independent and spanning, hence a basis. 
+\end{proof}
+
+This is a difficult proof, probably one of the hardest you will encounter in linear algebra. But the main idea is simple: if the set is not spanning, add in vectors while keeping it linearly independent. The rest is simply a standard technique of using Zorn's lemma, which you will get used to after seeing it three times. 
+
+\begin{exercise} \label{exer:2.7.free}
+  Let $B \subseteq V$ be a basis of a vector space $V$. For each vector space, show that the natural map
+  \[
+    \Hom_k(V, W) \to \prod_{b \in B}^{} W; \quad f \mapsto (f(b))_{b \in B}
+  \]
+  is an isomorphism of vector spaces. 
+\end{exercise}
+
+\begin{exercise} \label{exer:2.7.basisbyextension}
+  \slogan{Every linearly independent set can be extended to a basis}
+  Let us prove something slightly stronger than just the existence of a basis. Let $V$ be a $k$-vector space and consider an arbitrary linearly independent subset $S \subseteq V$. Prove that there exists a superset $S \subseteq T$ such that $T$ is a basis of $V$. (Hint: we need to start the process from $S$ instead of the empty set. Consider the family of linearly independent sets already containing $S$.)
+\end{exercise}
+
+\begin{exercise} \label{exer:2.7.basisbyrestriction}
+  \slogan{There is a basis between any linearly independent set and any spanning set containing it}
+  We can even put an upper bound in finding the basis. Let $V$ be a $k$-vector space and consider $S_1 \subseteq V$ a linearly independent set and $S_2 \subseteq V$ a spanning set. Suppose that $S_1 \subseteq S_2$. Prove that there exists a subset $T$ with $S_1 \subseteq T \subseteq S_2$ such that $T$ is a basis of $V$. (Hint: this time, we only add in elements of $S_2$ while running the process. Consider the linearly independent subsets containing $S_1$ and contained in $S_2$.) 
+\end{exercise}
+
+\sectionline
+
+So we have proven that all vector spaces are isomorphic to some $k^{\oplus S}$. But this does not finish the classification of vector spaces, because there certainly are multiplicities within this classification. For instance, it is possible that $k^{\oplus S} \cong k^{\oplus T}$ for distinct sets $S \neq T$. For instance, if $S$ and $T$ have the same number of elements, then probably $k^{\oplus S} \cong k^{\oplus T}$. 
+
+\begin{exercise} \label{exer:2.7.functor}
+  Suppose that $\alpha : S \to T$ is a map of sets. Show that the induced map $\alpha_\ast : k^{\oplus S} \to k^{\oplus T}$ is injective if and only if $\alpha$ is injective, and that $\alpha_\ast$ is surjective if and only if $\alpha$ is surjective. As a consequence, $\alpha_\ast$ is an isomorphism if $\alpha$ is bijective. 
+\end{exercise}
+
+It is reasonable to guess that $k^{\oplus S} \cong k^{\oplus T}$ if and only if there is a bijection between $S$ and $T$. This turns out to be a true statement, but we need some preparation before proving it. 
+
+\begin{proposition}
+  \slogan{Every short exact sequence splits}
+  Let $f : V \twoheadrightarrow W$ be a surjective linear map. Then there exists a linear map $g : W \to V$ such that $f \circ g = \id_W$ is the identity map. (Such $g$ necessarily has to be injective.)
+\end{proposition}
+
+\begin{proof}
+  Pick a basis $B \subseteq W$. From Exercise~\ref{exer:2.7.free}, we see that a map $g : W \to V$ is uniquely determined by the values $g(b)$ for $b \in B$. Because we want $f(g(b)) = b$ for each $b \in B$, we pick $g(b)$ as a vector in the inverse image $f^{-1}(b)$. Here, note that $f^{-1}(b)$ is nonempty because $f$ is surjective. But $f(g(b)) = b$ means that $f \circ g : W \to W$ and $\id_W : W \to W$ agree on all elements of $B$. Exercise~\ref{exer:2.7.free} immediately implies that $f \circ g = \id_W$ as linear maps. 
+\end{proof}
+
+\begin{example}
+  Note that the function $g$ is far from being unique. Let's try to see what we did in the previous proof with an example of $f : \mathbb{R}^2 \to \mathbb{R}$ given by $f(x, y) = y$. We first pick a basis $B = \{ 1 \}$ of $W = \mathbb{R}$. The proof tells us to pick $g(1)$ as any vector that is in $f^{-1}(1) = \{ (x, 1) \}$. In general, let us pick $g_c(1) = (c, 1)$, so that $g_c(x) = (cx, x)$. It is clear that all these linear maps $g_c$ satisfy $f \circ g_c = \id_W$. See Figure~\ref{fig:2.7.section}.
+\end{example}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \foreach \x in {0,0.75,1.5} {
+      \draw[help lines] (\x,1) -- (-\x,-1);
+    }
+    \draw (0.5,-1) -- (2,1) -- (-0.5,1) -- (-2,-1) -- cycle;
+    \draw[fill] (0,0) circle [radius=0.05];
+    \draw[thick] (-1.25,0) -- (1.25,0);
+    \foreach \x in {-0.4,-0.3,...,0.4} {
+      \draw (1.5*\x-1.25,2*\x) -- (1.5*\x+1.25,2*\x);
+    }
+    \draw[->] (2.5,0) -- (4,0);
+    \draw (4.75,-1) -- (6.25,1);
+    \draw[fill] (5.5,0) circle [radius=0.05];
+    \node at (0,-1.8) {$V$};
+    \node at (5.5,-1.8) {$W$};
+    \draw[->] (2.5,-1.7) -- (4,-1.7);
+    \draw[<-, dashed] (2.5,-1.9) -- (4,-1.9);
+    \node[above] at (3.25,-1.7) {\small $f$};
+    \node[below] at (3.25,-1.9) {\small $g$};
+  \end{tikzpicture}
+  \caption{Different sections (gray) of a projection map $f : V \to W$}
+  \label{fig:2.7.section}
+\end{figure}
+
+\begin{exercise}
+  Consider a short exact sequence
+  \[ \begin{tikzcd}
+      0 \arrow{r} & V_1 \arrow{r}{f_1} & V_2 \arrow{r}{f_2} & V_3 \arrow{r} & 0.
+  \end{tikzcd} \]
+  Then $f_2 : V_2 \to V_3$ is surjective, and hence there exists a linear map $g_2 : V_3 \to V_2$ such that $f_2 \circ g_2 = \id_{V_3}$. Show that every element $v_2 \in V_2$ can be uniquely presented as
+  \[
+    v_2 = f_1(v_1) + g_2(v_3)
+  \]
+  for $v_1 \in V_1$ and $v_3 \in V_3$. (Uniqueness means that if $v_2 = f_1(v_1^\prime) + g_2(v_3^\prime)$ then $v_1^\prime = v_1$ and $v_3^\prime = v_3$.) Also show that there exists a linear map $g_1 : V_2 \to V_1$ such that $g_1 \circ f_1 = \id_{V_1}$. 
+\end{exercise}
+
+\begin{exercise} \label{exer:2.7.injsurj}
+  \slogan{There is an injective map if and only if there is a surjective map in the other direction}
+  For two vector spaces $V$ and $W$, show that there exists a surjective linear map $V \twoheadrightarrow W$ if and only if there exists an injective linear map $W \hookrightarrow V$. (Hint: use the previous exercise.)
+\end{exercise}
+
+We are now ready to prove that $k^{\oplus S} \cong k^{\oplus T}$ implies that there exists a bijection between the two sets $S$ and $T$. In fact, we will prove a much stronger statement. This is again a hard theorem, but try to at least grasp the main idea. If you are not familiar with set theory regarding cardinality, feel free to skip the case when $T$ is infinite. 
+
+\begin{theorem} \label{thm:2.7.comparing}
+  For arbitrary sets $S$ and $T$, the following are equivalent:
+  \begin{itemize}
+    \item[(i)] There exists an injective linear map $k^{\oplus S} \hookrightarrow k^{\oplus T}$. 
+    \item[(ii)] There exists a surjective linear map $k^{\oplus T} \twoheadrightarrow k^{\oplus S}$.
+    \item[(iii)] There exists an injective (set) map $S \hookrightarrow T$.
+    \item[(iv)] Either there exists a surjective (set) map $T \twoheadrightarrow S$ or $S = \emptyset$.
+  \end{itemize}
+\end{theorem}
+
+\begin{proof}
+  Exercise~\ref{exer:2.7.injsurj} gives the equivalence between (i) and (ii). It follows from basic set theory that (iii) and (iv) are equivalent. (Actually (iv)~$\Rightarrow$~(iii) requires the Axiom of Choice, but we're already assuming this.) So now we need to prove equivalence between (i)~$\Leftrightarrow$~(ii) and (iii)~$\Leftrightarrow$~(iv). One direction is immediate: (iii)~$\Rightarrow$~(i) follows from Exercise~\ref{exer:2.7.functor}. It suffices to show the other direction. 
+
+  We are going to divide into two cases. First assume that $T$ is infinite, and consider a surjective linear map $f : k^{\oplus T} \twoheadrightarrow k^{\oplus S}$. We are going to prove (ii)~$\Rightarrow$~(iv). For each element $t_j \in T$, we look at $f(\underline{t_{j}}) \in k^{\oplus S}$. Write
+  \[
+    f(\underline{t_{j}}) = a_{j,1} \underline{s_{j,1}} + a_{j,2} \underline{s_{j,2}} + \cdots + a_{j,n_j} \underline{s_{j,n_j}}.
+  \]
+  Now we define a (set) map
+  \[
+    \alpha : \{ (t_j, m) \in T \times \mathbb{Z}_{\ge 0} : 1 \le m \le n_j \} \to S; \quad (t_j, m) \mapsto s_{j,m}.
+  \]
+  The point is that this map is a surjective map. If some $s \in S$ doesn't appear in the image of $\alpha$, this means that $s$ doesn't appear in any of the $f(\underline{t_j})$. Then the image of $f$ is contained in $k^{\oplus (S \setminus \{s\})}$, which contradicts that $f$ is surjective. So we get a surjective map from a subset of $T \times \mathbb{Z}_{\ge 0}$ to $S$. Because $T$ is infinite, there exists a bijection between $T$ and $T \times \mathbb{Z}_{\ge 0}$ (this is another set-theoretic fact), and hence there exists a surjection from a subset of $T$ to $S$. This gives (iv). 
+
+  Now let us deal with the case when $T = \{t_1, \ldots, t_n\}$ is finite. We are going to use the next lemma (Lemma~\ref{lem:2.7.basisexchange}) here to prove (ii)~$\Rightarrow$~(iii). Consider a surjective map $f : k^{\oplus T} \twoheadrightarrow k^{\oplus S}$. Then $A = \{ f(\underline{t_1}), \ldots, f(\underline{t_n}) \}$ is a spanning set for $k^{\oplus S}$, and on the other hand, $B = \{ \underline{s} : s \in S \} = \{ \underline{s_1}, \underline{s_2}, \ldots \} $ is a basis of $k^{\oplus S}$. By Lemma~\ref{lem:2.7.basisexchange}, we can remove one element in $B$ and replace it by an element of $A$ to get another basis. Let us remove $\underline{s_1}$ from $B$ and replace it with some element of $A$ to get a new basis
+  \[
+    B_1 = \{ f(\underline{t_{i_1}}), \underline{s_2}, \underline{s_3}, \ldots \}.
+  \]
+  Then we can remove $\underline{s_2}$ and replace it by some element of $A$ to get another basis
+  \[
+    B_2 = \{ f(\underline{t_{i_1}}), f(\underline{t_{i_2}}), \underline{s_3}, \ldots \}.
+  \]
+  Here, we must have $i_1 \neq i_2$, because otherwise $B_2$ is strictly a subset of $B_1$. This means that this process should not be allowed to continue for more than $n$ times, because $A$ has only $n$ elements and the same element cannot appear twice among $t_{i_1}, t_{i_2}, \ldots$. This shows that $B$ cannot have more than $n$ elements to start out with. Therefore $S$ has at most $n$ elements and there exists an injective (set) map $S \hookrightarrow T$. 
+\end{proof}
+
+\begin{lemma}[basis exchange] \label{lem:2.7.basisexchange}
+  \slogan{Given a basis minus one element, you can put in an element of a given spanning set to get another basis}
+  Let $V$ be a $k$-vector space. Let $B \subseteq V$ be a basis, and $A \subseteq V$ be a spanning set. Then for each $b \in B$, there exists an $a \in A$ such that $(B \setminus \{b\}) \cup \{a\}$ is again a basis. 
+\end{lemma}
+
+\begin{proof}
+  Because $A$ is spanning, there exists an $a \in A$ such that $a \notin \vspan(B \setminus \{b\})$. Otherwise, $A \subseteq \vspan(B \setminus \{b\})$ and so $V = \vspan A \subseteq \vspan(B \setminus \{b\})$ gives a contradiction. By Exercise~\ref{exer:2.7.adding}, the set $(B \setminus \{b\}) \cup \{a\}$ is linearly independent. Let us now show that it is spanning. Because $B$ is a basis, there is a way to write
+  \[
+    a = c b + c_1 b_1 + c_2 b_2 + \cdots + c_n b_n
+  \]
+  where $c, c_1, \ldots, c_n \in k$ and $b_1, \ldots, b_n \in B \setminus \{b\}$ are distinct. Because $a \notin \vspan(B \setminus \{b\})$, we have $c \neq 0$. Then we can also write
+  \[
+    b = c^{-1} a - c^{-1} c_1 b_1 - c^{-1} c_2 b_2 - \cdots - c^{-1} c_n b_n. 
+  \]
+  This shows that $b \in \vspan((B \setminus \{b\}) \cup \{a\})$ and so $V = \vspan(B) \subseteq \vspan((B \setminus \{b\}) \cup \{a\})$. Therefore $(B \setminus \{b\}) \cup \{a\}$ is a basis. 
+\end{proof}
+
+\begin{exercise}
+  Translate Theorem~\ref{thm:2.7.comparing} to the following statement. Let $V$ and $W$ be vector spaces, and let $B_V$ and $B_W$ be bases for $V$ and $W$ respectively. Then the following statements are equivalent:
+  \begin{itemize}
+    \item[(i)] There exists an injective linear map $V \hookrightarrow W$. 
+    \item[(ii)] There exists a surjective linear map $W \twoheadrightarrow V$.
+    \item[(iii)] There exists an injective map $B_V \hookrightarrow B_W$.
+    \item[(iv)] Either there exists a surjective map $B_W \twoheadrightarrow B_V$ or $B_V = \emptyset$. 
+  \end{itemize}
+\end{exercise}
+
+\begin{corollary}
+  \slogan{The size of a basis is an invariant of the vector space}
+  If $B_1$ and $B_2$ are two bases of a $k$-vector space $V$, then $\lvert B_1 \rvert = \lvert B_2 \rvert$, i.e., there exists a bijection between $B_1$ and $B_2$. 
+\end{corollary}
+
+\begin{proof}
+  Because $\id_V : V \to V$ is injective, there exists an injective map $B_1 \hookrightarrow B_2$. But $\id_V : V \to V$ is also surjective, so there exists an injective map $B_2 \hookrightarrow B_1$. By the \href{https://en.wikipedia.org/wiki/Schröder–Bernstein_theorem}{Schr\"{o}der--Bernstein theorem}, which we will not prove, there exists a bijection between the two sets $B_1$ and $B_2$. 
+\end{proof}
+
+So the number of elements of a basis of $V$ is an invariant of $V$, not depending on the choice of the basis. This allows us to define the dimension of $V$. 
+
+\begin{exercise}
+  Let $V$ be a $k$-vector space. Show that the following two statements are equivalent:
+  \begin{itemize}
+    \item[(i)] There exists a basis $B \subseteq V$ such that $B$ is finite.
+    \item[(ii)] Every basis $B \subseteq V$ is finite.
+  \end{itemize}
+\end{exercise}
+
+\begin{definition}
+  Let $V$ be a $k$-vector space. We say that $V$ is \textdef{finite-dimensional}\index{finite-dimensional} if there exists a finite basis (and hence all bases are finite by the previous exercise). In this case, define the \textdef{dimension}\index{dimension} of $V$ as 
+  \[
+    \dim_k V = \lvert B \rvert
+  \]
+  where $B$ is a basis of $V$. This cardinality is independent of the choice of the basis $B$, so the dimension is well-defined. 
+\end{definition}
+
+Even if $B$ is an infinite set, we can make sense of $\dim V$ by its ``cardinality''. We are going to say that $\lvert S_1 \rvert = \lvert S_2 \rvert$ if there exists a bijection between the two sets $S_1$ and $S_2$, and we are going to say that $\lvert S_1 \rvert \le \lvert S_2 \rvert$ if there exists an injective map $S_1 \hookrightarrow S_2$. What Schr\"{o}der--Bernstein says is that $\lvert S_1 \rvert \le \lvert S_2 \rvert$ and $\lvert S_2 \rvert \le \lvert S_1 \rvert$ implies $\lvert S_1 \rvert = \lvert S_2 \rvert$. But in most cases, we are only going to worry about finite-dimensional vector spaces when talking about dimension. 
+
+\begin{example}
+  For any nonnegative integer $n$, we have $\dim_k k^n = n$ because $e_1, \ldots, e_n$ forms a basis.
+\end{example}
+
+\begin{corollary} \label{cor:2.7.dimension_maps}
+  Let $V$ and $W$ be finite-dimensional $k$-vector spaces, and let $B_V$ and $B_W$ be bases for $V$ and $W$ respectively. Then the following statements are equivalent:
+  \begin{itemize}
+    \item[(i)] There exists an injective linear map $V \hookrightarrow W$. 
+    \item[(ii)] There exists a surjective linear map $W \twoheadrightarrow V$.
+    \item[(iii)] $\dim_k V \le \dim_k W$.
+  \end{itemize}
+\end{corollary}
+
+\begin{exercise}
+  \slogan{The dimension of the direct sum is the sum of the dimensions}
+  For finite-dimensional vector spaces $V_1, V_2, \ldots, V_n$, show that
+  \[
+    \dim_k (V_1 \oplus V_2 \oplus \cdots \oplus V_n)  = \dim_k V_1 + \dim_k V_2 + \cdots + \dim_k V_n.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  Let $W \subseteq V$ be a subspace of a finite-dimensional vector space $V$. Show that $W$ and $V/W$ are also finite-dimensional and 
+  \[
+    \dim_k V = \dim_k W + \dim_k (V/W).
+  \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The alternating sum of dimensions of an exact sequence vanishes}
+  Consider an exact sequence
+  \[
+    0 \to V_0 \to V_1 \to V_2 \to \cdots \to V_n \to 0,
+  \]
+  where each $V_i$ is a finite-dimensional vector space. Then show that
+  \[
+    \dim_k V_0 - \dim_k V_1 + \dim_k V_2 - \cdots + (-1)^n \dim_k V_n = 0.
+  \]
+  It is thanks to this fact that the \href{https://en.wikipedia.org/wiki/Euler_characteristic}{Euler characteristic} behaves very well. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ and $W$ be finite-dimensional vector spaces with $\dim_k V = \dim_k W$. Show that any injective linear $V \hookrightarrow W$ is an isomorphism. Similarly, show that any surjective linear $V \twoheadrightarrow W$ is an isomorphism. Find counterexamples to both statements when $V$ and $W$ are allowed to be infinite. (Hint: try shifting sequences around in $\mathbb{R}^{\oplus \mathbb{Z}_{\ge 0}}$.)
+\end{exercise}
+
+\begin{exercise}
+  \slogan{A one-sided inverse of a matrix is automatically a two-sided inverse}
+  Let $A$ and $B$ be $n \times n$ square matrices with entries in a field $k$. Show that $AB = I$ if and only if $BA = I$. (Here, $I$ denotes the identity matrix, corresponding to $\id : k^n \to k^n$.)
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ and $W$ be finite-dimensional vector spaces. We define the \textdef{rank}\index{rank} of a linear map $f : V \to W$ as $\rank f = \dim_k (\im f)$. Show that $\rank f \le \min \{ \dim_k V, \dim_k W \}$. 
+\end{exercise}
+
+Let us also do some computations with finite-dimensional vector spaces. 
+
+\begin{exercise}
+  Consider the linear map $T : \mathbb{R}^3 \to \mathbb{R}^3$ given by the matrix
+  \[
+    T = \begin{bmatrix} -2 & -1 & 0 \\ -1 & 0 & 1 \\ 0 & 1 & 2 \end{bmatrix}.
+  \]
+  \begin{itemize}
+    \item[(a)] Find a basis of $\ker T$. What is $\dim_\mathbb{R} (\ker T)$? 
+    \item[(b)] Find a basis of $\im T$. What is $\dim_\mathbb{R} (\im T)$?
+    \item[(c)] Find a basis of $\coker T$. What is $\dim_\mathbb{R} (\coker T)$?
+    \item[(d)] Recall that there are short exact-sequences $0 \to \ker T \to \mathbb{R}^3 \to \im T \to 0$ and $0 \to \im T \to \mathbb{R}^3 \to \coker T \to 0$. Verify that $\dim \ker T + \dim \im T = 3$ and $\dim \im T + \dim \coker T = 3$. 
+  \end{itemize}
+\end{exercise}
+
+\begin{exercise}
+  \slogan{There is a conic passing through any five points on the plane}
+  Let $A_1, \ldots, A_5 \in \mathbb{R}^2$ be five points on the plane. Consider
+  \[
+    V = \{ \text{polynomials in } x \text{ and } y \text{ with coefficients in } \mathbb{R} \text{ and total degree} \le 2 \}.
+  \]
+  (For instance, $x^2 + xy + y + 2 \in V$ while $x y^2 \notin V$, because total degree of $x y^2$ is $3$.)
+  \begin{itemize}
+    \item[(a)] Show that $V$ is a vector space over $\mathbb{R}$, and compute its dimension.
+    \item[(b)] Consider the map $\Phi : V \to \mathbb{R}^5$ given by $p(x, y) \mapsto (p(A_1), \ldots, p(A_5))$. Check that this map is linear. 
+    \item[(c)] Show that there exists a nonzero polynomial $p(x, y) \in V$ such that $\Phi(p) = 0$.
+    \item[(d)] Conclude that there exists a conic (or two lines) that passes through all five points $A_1, \ldots, A_5$. 
+  \end{itemize}
+\end{exercise}
+
+\begin{exercise}
+  \slogan{A polynomial is uniquely determined by values at its degree plus one numbers}
+  Let $a_0 < a_1 < \cdots < a_n$ be distinct real numbers. Consider the space
+  \[
+    V = \{ \text{polynomials in } x \text{ with coefficients in } \mathbb{R} \text{ and degree} \le n \}.
+  \]
+  Compute $\dim_\mathbb{R} V$. Consider the map
+  \[
+    V \to \mathbb{R}^{n+1}; \quad p(x) \mapsto (p(a_0), \ldots, p(a_n)).
+  \]
+  Show that this linear map is an isomorphism. (You only have to show either injectivity or surjectivity. You can go both ways: for injectivity, you can use polynomial division, and for surjectivity, you can use \href{https://en.wikipedia.org/wiki/Lagrange_polynomial}{Lagrange interpolation}.) 
+\end{exercise}
+
+ \sectionline
+
+\begin{exercise}
+  \slogan{Picking an ordered basis is picking an isomorphism with a standard vector space}
+  Let $V$ be a vector space with $\dim_k V = n$. Show that there is a bijection (of sets)
+  \begin{align*}
+    \{ \text{isomorphisms } k^n \to V \} &\leftrightarrow \{ (v_1, \ldots, v_n) \in V^n : \{ v_1, \ldots, v_n \} \text{ is a basis} \} \\
+    f &\mapsto (f(e_1), \ldots, f(e_n)).
+  \end{align*}
+  In other words, picking an isomorphism $k^n \cong V$ is equivalent to picking a basis and then ordering it. We shall say that $(v_1, \ldots, v_n) \in V^n$ is an \textdef{ordered basis}\index{ordered basis}\index{basis!ordered} if $\{v_1, \ldots, v_n\}$ is a basis. 
+\end{exercise}
+
+Let $V$ and $W$ be vector spaces with $\dim_k V = n$ and $\dim_k W = m$. Consider a linear map $T : V \to W$. We would like to say that $T$ corresponds to an $m \times n$ matrix, but we cannot immediately say this because a matrix is a linear map $k^n \to k^m$. (The reason we want to write down a map as a matrix is because matrices are computable.) So what we do is choose ordered bases $B$ of $V$ and $C$ of $W$, and consider the corresponding isomorphisms $\varphi_B : k^n \to V$ and $\varphi_C : k^m \to W$. Then the composition
+\[
+  {}_C[T]^B = \varphi_C^{-1} \circ T \circ \varphi_B : k^n \xrightarrow{\varphi_B} V \xrightarrow{T} W \xrightarrow{\varphi_C^{-1}} k^m
+\]
+is an $m \times n$ matrix. (This is not standard notation, by the way.) We can also write down vectors $v \in V$ as $n \times 1$ column matrices:
+\[
+  {}_B[v] = \varphi_B^{-1}(v) \in k^n.
+\]
+
+\begin{exercise}
+  Let $V, W$ be finite-dimensional vector spaces with ordered bases $B, C$. For a linear map $T : V \to W$, show that ${}_C[T v] = {}_C[T]^B {}_B[v]$ as matrices.
+\end{exercise}
+
+\begin{exercise}
+  Let $V, W, U$ be finite-dimensional vector spaces with ordered bases $B, C, D$. For linear maps $T : V \to W$ and $S : W \to U$, show that ${}_D[S \circ T]^B = {}_D[S]^C {}_C[T]^B$. 
+  \[ \begin{tikzcd}
+      V \arrow{r}{T} & W \arrow{r}{S} \arrow[shift left]{d}{\varphi_C^{-1}} & U \\
+      k^n \arrow{u}{\varphi_B} \arrow{r}[']{{}_C[T]^B} & k^m \arrow[shift left]{u}{\varphi_C} \arrow{r}[']{{}_D[S]^C} & k^l \arrow{u}{\varphi_D}
+  \end{tikzcd} \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Change of basis corresponds to multiplying appropriate matrices}
+  Let $V$ be a finite-dimensional vector space and consider two bases $B$ and $B^\prime$. Consider the matrix ${}_B[\id]^{B^\prime}$ representing the identify map $\id_V : V \to V$, where the two $V$ are considered using different bases. 
+  \begin{itemize}
+    \item[(a)] Show that ${}_B[\id]^B  = I$ is the identity matrix and ${}_{B^\prime}[\id]^B {}_B[\id]^{B^\prime} = {}_B[\id]^{B^\prime} {}_{B^\prime}[\id]^B = I$, that is, changing $B$ and $B^\prime$ gives the inverse matrix.
+    \item[(b)] If $W$ is another vector space with ordered bases $C, C^\prime$, and $T : V \to W$ is a linear map, show that ${}_{C^\prime}[T]^{B^\prime} = {}_{C^\prime}[\id]^C {}_C[T]^B {}_B[\id]^{B^\prime}$.
+    \item[(c)] If $T : V \to V$ is a linear map, show that ${}_{B^\prime}[T]^{B^\prime} = P {}_B[T]^B P^{-1}$ where $P = {}_{B^\prime}[\id]^B$. 
+  \end{itemize}
+\end{exercise}
+
+\begin{exercise}
+  Consider the linear map $T : \mathbb{R}^2 \to \mathbb{R}^2$ given by the matrix
+  \[
+    T = \begin{bmatrix} 1 & -3 \\ 2 & 0 \end{bmatrix}.
+  \]
+  Consider ordered bases $B = ((1, 2), (-1,-1))$ and $B^\prime = ((-1,0), (4,1))$ of $\mathbb{R}^2$. 
+  \begin{itemize}
+    \item[(a)] Compute the matrix ${}_B[T]^B$. 
+    \item[(b)] Compute the matrix ${}_{B^\prime}[T]^{B^\prime}$. 
+    \item[(c)] Compute the matrix $P = {}_{B^\prime}[\id]^B$. 
+    \item[(d)] Verify that ${}_{B^\prime}[T]^{B^\prime} = P {}_B[T]^B P^{-1}$. 
+  \end{itemize}
+\end{exercise}
+
+\section{Dual spaces}
+
+In this section, we are going to talk about linear maps $V \to k$. These are going to be ways to measure a vector in terms of a single number. Why are these interesting objects to study? First, it is a natural thing to try and measure an object. We might want to measure the length or area of some geometric object, and to do this, we need to know how to measure vectors, or maybe parallelograms formed by vectors. That is, we need some way of turning a vector into a number to measure. The second reason is formal. In mathematics, many objects or concepts appear with some form of duality and it is fundamental to understand what happens between them. The dual vector space is one such example. 
+
+\begin{definition}
+  Let $V$ be a $k$-vector space. We define its \textdef{dual}\index{dual}\index{vector space!dual} as
+  \[
+    V^\ast = \Hom_k(V, k).
+  \]
+  An element of $V^\ast$ is sometimes called a \textdef{linear functional}\index{linear functional} on $V$. 
+\end{definition}
+
+\begin{example}
+  What is $(k^n)^\ast$? This is the space of linear maps $k^n \to k$, in other words, the space of $1 \times n$ matrices. (Note that we have identified $k^n$ as $n \times 1$ column vectors.) So there is an isomorphism
+  \[
+    -^\ast : k^n \to (k^n)^\ast; \quad a = \begin{bmatrix} a_1 \\ \vdots \\ a_n \end{bmatrix} \mapsto a^\ast = \begin{bmatrix} a_1 & \cdots & a_n \end{bmatrix}.
+  \]
+\end{example}
+
+An interesting structure coming from this isomorphism is the \textdef{standard inner product}\index{inner product!standard} or \textdef{dot product} on $k^n$. Consider two vectors $a, b \in k^n$. Under the identification, $a^\ast \in (k^n)^\ast$ is a linear map $k^n \to k$, so we can evaluate $a^\ast(w)$. In terms of matrices, it will be
+\[
+  a^\ast(b) = \begin{bmatrix} a_1 & \cdots & a_n \end{bmatrix} \begin{bmatrix} b_1 \\ \vdots \\ b_n \end{bmatrix} = a_1 b_1 + \cdots + a_n b_n \in k.
+\]
+From this formula, we immediately note that $a^\ast(b) = b^\ast(a)$, and define
+\[
+  a \cdot b = b \cdot a = a^\ast(b) = b^\ast(a) \in k.
+\]
+Because $a^\ast : k^n \to k$ is linear, we immediately have some properties like
+\[
+  a \cdot (\beta b + \gamma c) = \beta (a \cdot b) + \gamma (a \cdot c)
+\]
+for $a, b, c \in k^n$ and $\beta, \gamma \in k$. 
+
+\begin{exercise} \label{exer:2.8.dualoffree}
+  \slogan{The dual of a free vector space is the function vector space}
+  For each set $S$, show that there is a natural isomorphism $(k^{\oplus S})^\ast \cong k^S$. This should be the map defined above when $S$ is finite. 
+\end{exercise}
+
+A note of caution, however, is that we have made a somewhat arbitrary choice here when identifying $k^n \cong (k^n)^\ast$. We could have defined $v^\ast = [a_n \; \cdots \; a_1]$, and the map would have still been an isomorphism. What this suggests is that given an abstract vector space $V$, there is no \emph{canonical} (i.e., free of arbitrary choices) isomorphism $V \to V^{\ast}$, even if $V$ is finite-dimensional. Of course, you can choose a basis, i.e., an isomorphism $V \cong k^n$ and then identify $V \cong k^n \cong (k^n)^\ast \cong V^\ast$ through $k^n$. But without choosing a basis, there is just no way to identify $V$ and $V^\ast$. 
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \draw[help lines] (1.5,1) -- (-1.5,-1);
+    \foreach \x in {0.6,1.2,1.8} {
+      \draw[help lines] (1.5-\x,1) -- (-2.5+\x,-1.6666+1.3333*\x);
+      \draw[help lines] (-1.5+\x,-1) -- (2.5-\x,1.6666-1.3333*\x);
+    }
+    \foreach \x in {1,2,3} {
+      \node[above] at (1.5-0.6*\x,1) {\scriptsize $\x$};
+      \node[right] at (2.5-0.6*\x,1.6666-0.8*\x) {\scriptsize $-\x$};
+    }
+    \node[above] at (1.5,1) {\scriptsize $0$};
+    \draw (0.5,-1) -- (2,1) -- (-0.5,1) -- (-2,-1) -- cycle;
+    \draw[fill] (0,0) circle [radius=0.05];
+    \draw[->] (0,0) -- (-0.5,0.46666);
+    \node[below left] at (-0.5,0.46666) {$v_1$};
+    \draw[->] (0,0) -- (1.35,0.5);
+    \node[above left] at (1.35,0.5) {$v_2$};
+    \node at (0,-1.5) {$V$};
+    \node[right] at (3.5,0.25) {$\alpha : v_1 \mapsto 2$};
+    \node[right] at (3.5,-0.25) {$\alpha : v_2 \mapsto -1$};
+  \end{tikzpicture}
+  \caption{Visualizing an element of $\alpha \in V^\ast$: the vectors on the gray line labeled $a$ are sent to $a$.}
+  \label{fig:2.8.dual}
+\end{figure}
+
+Let me spell out the map $V \cong V^\ast$ (after choosing a basis) more explicitly. Suppose $\dim_k V = n$ and choose an ordered basis $B = (v_1, v_2, \ldots, v_n)$. The assignment $\Phi(v_i) = e_i$ then gives an isomorphism
+\[
+  \Phi : V \to k^n; \quad \sum_{i=1}^{n} a_i v_i \mapsto \sum_{i=1}^{n} a_i e_i = (a_1, \ldots, a_n),
+\]
+where $e_i$ are the standard basis vectors. Using this isomorphism, we can construct a map
+\[ \begin{tikzcd}
+    -^\ast : V \arrow{r}{\Phi} & k^n \arrow{r}{\cong} & (k^n)^\ast \arrow{r}{f \mapsto f \circ \Phi} & V^\ast.
+\end{tikzcd} \]
+This is an isomorphism, because it is a composition of isomorphisms. At the least, we have the following. 
+
+\begin{proposition}
+  \slogan{A finite-dimensional vector space and its dual have the same dimension}
+  If $V$ is finite-dimensional, then $V^\ast$ is finite-dimensional as well and $\dim_k V = \dim_k V^\ast$. 
+\end{proposition}
+
+\begin{proof}
+  We constructed an (non-canonical) isomorphism between $V$ and $V^\ast$. (Check that $f \mapsto f \circ \Phi$ is an isomorphism.) 
+\end{proof}
+
+\begin{exercise}
+  Let $v_i^\ast \in V^\ast$ be the image of $v_i$ under the above isomorphism. Show that
+  \[
+    v_i^\ast(v_j) = \begin{cases} 1 & i = j \\ 0 & i \neq j. \end{cases}
+  \]
+\end{exercise}
+
+This can also be taken as the definition of $v_i^\ast$. One thing to be careful is that $v_i^\ast$ is not defined using only $v_i$. You need the entire basis $v_1, \ldots, v_n$ in order to define even a single $v_i^\ast$. The notation is highly misleading in this sense, but unfortunately it is used widely in mathematics. The following exercise will demonstrate to you how careful you need to be when doing computations with the dual vector space. 
+
+\begin{exercise}
+  \slogan{The identification with its dual requires the choice of an entire ordered basis}
+  Let us take $V = \mathbb{R}^2$ with $k = \mathbb{R}$.
+  \begin{enumerate}
+    \item[(a)] Consider the ordered basis $e_1 = (1, 0)$ and $e_2 = (0, 1)$. There is an isomorphism $-^{\ast e} : V \to V^\ast$ corresponding to this ordered basis. (We have put the superscript $e$ to denote that it comes from $e_1, e_2$.) Write $e_1^{\ast e}$ and $e_2^{\ast e}$ as $1 \times 2$ matrices. 
+    \item[(b)] Change one vector and take $v_1 = e_1 = (1, 0)$ and $v_2 = (1, 1)$. Consider the isomorphism $-^{\ast v} : V \to V^\ast$ corresponding to this ordered basis. Write $v_1^{\ast v}$ and $v_2^{\ast v}$ as $1 \times 2$ matrices. 
+    \item[(c)] Note that $v_1^{\ast v} \neq e_1^{\ast e}$ even though $e_1 = v_1$. Express $e_1^{\ast v}$ and $e_2^{\ast v}$ as $1 \times 2$ matrices. 
+  \end{enumerate}
+\end{exercise}
+
+\sectionline
+
+I hope the discussion above gives enough intuition about how dual spaces behave. Let us now discuss the more formal properties of the dual. Suppose we have a linear map $f : V \to W$ between vector spaces. This induces a map
+\[
+  f^\ast : W^\ast \to V^\ast; \quad \alpha \mapsto \alpha \circ f.
+\]
+We actually talked about this when discussing $\Hom_k$. In fact, dualizing is a special case of $\Hom_k$, so everything we have proven about $\Hom_k$ holds. 
+
+\begin{exercise}
+  For vector spaces $V$ and $W$, show that there is a natural isomorphism $(V \oplus W)^\ast \cong V^\ast \oplus W^\ast$. 
+\end{exercise}
+
+\begin{proposition}
+  \slogan{Dual of an injective map is surjective, dual of a surjective map is injective}
+  Consider a linear map $f : V \to W$ between vector spaces. If $f$ is injective, then $f^\ast$ is surjective. If $f$ is surjective, then $f^\ast$ is injective. 
+\end{proposition}
+
+\begin{proof}
+  Let us first show that if $f$ is surjective then $f^\ast$ is injective. To check that $f^\ast : W^\ast \to V^\ast$ is injective, we only need to show that $\ker f^\ast = 0$. Consider any $\alpha \in W^\ast$ such that $f^\ast(\alpha) = \alpha \circ f = 0$. Then $\alpha(f(v)) = 0$ for all $v \in V$. Because $f$ is surjective, $f(v)$ ranges over all vectors in $W$. This shows that $\alpha(w) = 0$ for all $w \in W$, and hence $\alpha = 0$. 
+
+  We now show that if $f$ is injective then $f^\ast$ is surjective. Given an arbitrary $\beta \in V^\ast$, we need to show that there exists an $\alpha \in W^\ast$ such that $f^\ast(\alpha) = \alpha \circ f = \beta$. By this condition $\alpha \circ f = \beta$, such a map $\alpha$ restricted to $f(V) \subseteq W$ is uniquely determined. That is, the map $\alpha_0 = \alpha \circ f^{-1} : f(V) \to k$ is well-defined, and $\alpha \circ f = \beta$ is equivalent to $\alpha \vert_{f(V)} = \alpha_0$. What we need to do is to extend this linear map $\alpha_0 : f(V) \to k$ to a linear map $\alpha : W \to k$. We do this by picking a basis. Let $B_1 \subseteq f(V)$ be a basis of $f(V)$. By Exercise~\ref{exer:2.7.basisbyextension}, there exists a $B_2 \subseteq W$, disjoint from $B_1$, such that $B_1 \cup B_2$ is a basis of $W$. Let define $\alpha : W \to k$ by
+  \[
+    \alpha(b) = \alpha_0(b) \text{ if } b \in B_1, \quad \alpha(b) = 0 \text{ if } b \in B_2.
+  \]
+  Because $\vspan B_1 = f(V)$ and $\alpha(b) = \alpha_0(b)$ for $b \in B_1$, we see that $\alpha \vert_{f(V)} = \alpha_0$. On the other hand, this clearly gives a linear map $W \to k$ because $B_1 \cup B_2$ is a basis of $W$. 
+\end{proof}
+
+\begin{exercise}
+  \slogan{Dualizing is exact}
+  Let $V_1 \to V_2 \to V_3$ be an exact sequence of vector spaces. Show that its dual $V_3^\ast \to V_2^\ast \to V_1^\ast$ is exact as well. 
+\end{exercise}
+
+This actually holds in greater generality. 
+
+\begin{exercise} \label{exer:2.8.contravariant_hom_exact}
+  \slogan{Contravariant Hom is exact}
+  Let $V_1 \to V_2 \to V_3$ be an exact sequence of vector spaces. For an arbitrary vector space $W$, show that the induced sequence
+  \[
+    \Hom(V_3, W) \to \Hom(V_2, W) \to \Hom(V_1, W)
+  \]
+  is exact.
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Covariant Hom is exact}
+  This is not really relevant, but I think it's worth mentioning. Let $V_1 \to V_2 \to V_3$ be an exact sequence of vector spaces. For an arbitrary vector space $W$, show that the induced sequence
+  \[
+    \Hom(W, V_1) \to \Hom(W, V_2) \to \Hom(W, V_3)
+  \]
+  is exact. 
+\end{exercise}
+
+\begin{exercise}
+  Consider a vector space $V$ and a vector $v \in V$. If $f(v) = 0$ for all linear maps $f : V \to k$, then show that $v = 0$. 
+\end{exercise}
+
+\begin{exercise}
+  Consider a vector space $V$ and a subset $S = \{ v_i \}_{i \in I}$. For every vector $v \in V$, show that the following are equivalent:
+  \begin{itemize}
+    \item[(i)] $v \notin \vspan(S)$.
+    \item[(ii)] There exists a $f \in V^\ast$ such that $f(v_i) = 0$ for all $v_i \in S$ but $f(v) \neq 0$. 
+  \end{itemize}
+\end{exercise}
+
+\begin{exercise}
+  \slogan{A linear equation has a solution if and only if there is no contradiction}
+  Let $V$ be a vector space and $S = \{ v_i \}_{i \in I} \subseteq V$ be a set of vectors. For $c_i \in k$, show that the following conditions are equivalent:
+  \begin{itemize}
+    \item[(i)] The equations $f(v_i) = c_i$ for $i \in I$ do not have a common solution $f \in V^\ast$. 
+    \item[(ii)] There exist $i_1, \ldots, i_n \in I$ and $a_1, \ldots, a_n \in k$ such that $a_1 v_{i_1} + a_2 v_{i_2} + \cdots + a_n v_{i_n} = 0$ but $a_1 c_{i_1} + \cdots + a_n c_{i_n} \neq 0$. 
+  \end{itemize}
+  (Hint: extend $v_i$ to $\tilde{v}_i = (v_i, c_i) \in V \oplus k$. Then (i) is equivalent to the nonexistence of $f \in (V \oplus k)^\ast$ such that $f(\tilde{v}_i) = 0$ for all $i \in I$ and $f(0_V, 1) = -1$. Now use the previous exercise.) 
+\end{exercise}
+
+\begin{exercise}
+  For a linear $f : V \to W$, recall that we have defined $\rank f = \dim_k \im f$. If $\rank f < \infty$, i.e., $\im f$ is finite-dimensional, show that $\rank f = \rank f^\ast$. (Hint: if $f$ is decomposed as $f : V \twoheadrightarrow U \hookrightarrow W$, then show that $\rank f = \dim U$.)
+\end{exercise}
+
+\begin{exercise} \label{exer:2.8.transpose}
+  \slogan{The dual map of a matrix is the transpose matrix}
+  Consider a linear map $T : k^n \to k^{m}$, corresponding to an $m \times n$ matrix with entries in $k$. Write
+  \[
+    T = \begin{bmatrix} t_{11} & \cdots & t_{1n} \\ \vdots & \ddots & \vdots \\ t_{m1} & \cdots & t_{mn} \end{bmatrix}.
+  \]
+  Its dual is going to be $T^\ast : (k^m)^\ast \to (k^n)^\ast$, and under the isomorphisms $k^m \cong (k^m)^\ast$ and $k^n \cong (k^n)^\ast$, we can regard it as a linear map $T^\ast : k^m \to k^n$. Show that the $n \times m$ matrix corresponding to $T^\ast$ is
+  \[
+    T^\ast = \begin{bmatrix} t_{11} & \cdots & t_{m1} \\ \vdots & \ddots & \vdots \\ t_{1n} & \cdots & t_{mn} \end{bmatrix}. 
+  \]
+  This is also called the \textdef{transpose matrix}\index{transpose} of $T$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Row rank equals column rank}
+  Consider a linear map $T : k^n \to k^m$, and consider it as an $m \times n$ matrix. Consider the columns of $T$ as elements of $k^m$, and denote them by $v_1, \ldots, v_n \in k^m$. We define the \textdef{column rank}\index{rank!column} as $\dim_k \vspan(v_1, \ldots, v_n)$. Show that the column rank of $T$ is simply $\rank T$, where $T$ is regarded as a linear map. Similarly, consider the rows of $T$ as $w_1, \ldots, w_m \in k^n$, and define the \textdef{row rank}\index{rank!row} as $\dim_k \vspan(w_1, \ldots, w_m)$. Show that the row rank of $T$ is $\rank T^\ast$. Conclude that
+  \[
+    \rank T = (\text{column rank of } T) = (\text{row rank of } T)
+  \]
+  for any matrix $T$. 
+\end{exercise}
+
+\sectionline
+
+An element $\alpha \in V^\ast$ is, by definition, a linear map $V \to k$, so there is a ``pairing'' between $V$ and $V^\ast$ given by
+\[
+  V^\ast \times V \to k; \quad (\alpha, v) \mapsto \alpha(v).
+\]
+This map is \emph{not} linear, because $(\alpha_1 + \alpha_2)(v_1 + v_2) \neq \alpha_1(v_1) + \alpha_2(v_2)$. Instead, it is linear when one component is fixed. This is called a ``bilinear map'', which we will look at in the next chapter. The point is that the map is linear on $\alpha$ when $v \in V$ is fixed. That is, for each $v \in V$, we get a linear map
+\[
+  -(v) : V^\ast \to k; \quad \alpha \mapsto \alpha(v).
+\]
+This then gives a canonical map
+\[
+  \Psi_V : V \to (V^\ast)^\ast; \quad v \mapsto -(v) = (\alpha \mapsto \alpha(v)).
+\]
+
+\begin{exercise}
+  Show that the map $\Psi_V$ is injective for every vector space $V$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{A finite-dimensional vector space is isomorphic to its double dual}
+  Show that if $V$ is finite-dimensional, then $\Psi_V$ is an isomorphism. (Hint: look at the dimension)
+\end{exercise}
+
+Unfortunately, if $V$ is infinite-dimensional, the map $\Psi_V$ is always injective but not surjective. From Exercise~\ref{exer:2.8.dualoffree}, we see that $(k^{\oplus S})^\ast$ can be identified with $k^S$. But if $S$ is infinite, there are many linear maps $k^{S} \to k$ that don't come from a pairing with an element of $k^{\oplus S}$. This is one reason we won't talk a lot about duals of infinite-dimensional vector spaces. 
+
+\begin{exercise}
+  Let $V$ and $W$ be finite-dimensional vector spaces, and let $f : V \to W$ be a linear map. The map $f$ induces a map $f^\ast : W^\ast \to V^\ast$, which then induces $f^{\ast\ast} : V^{\ast\ast} \to W^{\ast\ast}$. Show that $f^{\ast\ast}$ is equal to $f$ under the identifications $V \cong V^{\ast\ast}$ and $W \cong W^{\ast\ast}$. 
+  \[ \begin{tikzcd}
+      V \arrow{r}{f} \arrow{d}{\Psi_V} & W \arrow{d}{\Psi_W} \\ 
+      V^{\ast\ast} \arrow{r}{f^{\ast\ast}} & W^{\ast\ast}
+  \end{tikzcd} \]
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ and $W$ be finite-dimensional vector spaces. Show that the map
+  \[
+    \Hom_k(V, W) \to \Hom_k(W^\ast, V^\ast); \quad f \mapsto f^\ast
+  \]
+  is an isomorphism of vector spaces. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{In a finite-dimensional vector space, the annihilator of the annihilator is itself}
+  Let $V$ be a finite-dimensional vector space, and let $W \subseteq V$ be a subspace. We define the \textdef{annihilator}\index{annihilator} of $W$ as the subspace
+  \[
+    W^0 = \{ \alpha \in V^\ast : \alpha(W) = 0 \} \subseteq V^\ast.
+  \]
+  \begin{itemize}
+    \item[(a)] Show that $W^0 = \ker (i^\ast : V^\ast \to W^\ast)$, where $i : W \hookrightarrow V$ is the inclusion map. 
+    \item[(b)] Show that $\dim V = \dim W + \dim W^0$. 
+    \item[(c)] Show that $W^{00} \subseteq V^{\ast\ast}$ is equal to $W$ under the identification $V \cong V^{\ast\ast}$. 
+  \end{itemize}
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional vector space and $S = \{ f_i \}_{i \in I} \subseteq V^\ast$ be a set of linear functionals. For $c_i \in k$, show that the following conditions are equivalent:
+  \begin{itemize}
+    \item[(i)] The equations $f_i(v) = c_i$ for $i \in I$ do not have a common solution $v \in V$. 
+    \item[(ii)] There exist $i_1, \ldots, i_n \in I$ and $a_1, \ldots, a_n \in k$ such that $a_1 f_{i_1} + a_2 f_{i_2} + \cdots + a_n f_{i_n} = 0$ but $a_1 c_{i_1} + \cdots + a_n c_{i_n} \neq 0$. 
+  \end{itemize}
+\end{exercise}
+
+\section{Linear algebra in combinatorics}
+
+The theory of bases and dimension is difficult and delicate, as you have seen. This also means that it is a powerful tool that turns many difficult problems into trivialities. Linear algebra is fundamental to many areas of mathematics, such as algebraic geometry, differential geometry, real analysis, and so on. It is even used in combinatorics to solve seemingly unrelated problems. We will see some of those problems where linear algebra is a powerful tool. If you are not interested in such applications, you may skip this section entirely. Also, the exercises in this section are going to be hard, so feel free to move on without solving all of them. 
+
+\begin{exercise}
+  \slogan{If there are vectors more than the dimension, they are linearly dependent}
+  Let $V$ be a $k$-vector space with $\dim V = n$ finite. If $v_1, \ldots, v_{n+1} \in V$, there exist $a_1, \ldots, a_{n+1} \in k$, not all zero, such that
+  \[
+    a_1 v_1 + a_2 v_2 + \cdots + a_{n+1} v_{n+1} = 0.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{If there are more variables than homogeneous equations, there is a nontrivial solution}
+  Let $x_1, \ldots, x_n$ be $n$ variables, and consider $n-1$ equations
+  \[
+    a_{j,1} x_1 + a_{j,2} x_2 + \cdots + a_{j,n} x_n = 0
+  \]
+  for $1 \le j \le n-1$, where $a_{j,i} \in k$. Show that there always exists a nonzero solution $(x_1, \ldots, x_n) \in k^n$ satisfying all the $n-1$ equations. (Nonzero means that $(x_1, \ldots, x_n) \neq (0, \ldots, 0)$.)
+\end{exercise}
+
+A lot of the examples will rely on these two results, that $n+1$ elements in an $n$-dimensional vector space are always linearly dependent, and that any $n-1$ equations with $n$ variables have a nonzero solution. In each situation, a clever choice of the base field $k$ and the vectors $v_i$ will give us some useful information. The first example is called the ``Oddtown problem''. 
+
+\begin{theorem}[Oddtown problem]
+  Let $A_1, \ldots, A_m \subseteq \{ 1, 2, \ldots, n\}$ be subsets such that $\lvert A_i \rvert$ is odd for each $1 \le i \le m$ and $\lvert A_i \cap A_j \rvert$ is even for each $1 \le i < j \le m$. Then $m \le n$. 
+\end{theorem}
+
+\begin{proof}
+  Consider $k = \mathbb{F}_2$, the field with two elements with addition and multiplication modulo $2$. For each set $A_i$, consider the vector $v_i \in \mathbb{F}_2^{n}$ such that $(v_i)_j = 1$ if $j \in A_i$ and $(v_i)_j = 0$ if $j \notin A_i$. Using the standard inner product on $\mathbb{F}_2^n$, we can write the condition $\lvert A_i \rvert$ odd simply as $v_i \cdot v_i = 1 \in \mathbb{F}_2$, and the condition $\lvert A_i \cap A_j \rvert$ can be translated to $v_i \cdot v_j = 0 \in \mathbb{F}_2$. 
+
+  We are now going to prove that the vectors $v_1, \ldots, v_m$ are linearly independent in $\mathbb{F}_2^n$. This will immediately show that $m \le n$. Suppose that 
+  \[
+    a_1 v_1 + a_2 v_2 + \cdots + a_m v_m = 0
+  \]
+  in $\mathbb{F}_2^n$. Then taking the dot product with $v_i$, we get
+  \[
+    0 = v_i \cdot 0 = v_i \cdot (a_1 v_1 + \cdots + a_m v_m) = \sum_{j=1}^{m} a_j (v_i \cdot v_j) = a_i.
+  \]
+  Therefore $a_i = 0$ for all $i$, and this shows that $v_1, \ldots, v_m$ are indeed linearly independent. 
+\end{proof}
+
+\begin{exercise}[Eventown problem]
+  Let $A_1, \ldots, A_m \subseteq \{ 1, 2, \ldots, n\}$ be subsets such that $\lvert A_i \rvert$ is even for each $1 \le i \le m$ and $\lvert A_i \cap A_j \rvert$ is odd for each $1 \le i < j \le m$. Show that $m \le n$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $A_1, \ldots, A_m, B_1, \ldots, B_p \subseteq \{ 1, \ldots, n \}$ be subset such that $\lvert A_i \cap B_j \rvert$ is odd for all $1 \le i \le m$ and $1 \le j \le p$. Show that $mp \le 2^{n-1}$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $A_1, \ldots, A_{n+1} \subseteq \{1, 2, \ldots, n\}$ be arbitrary nonempty subsets. Show that there exist nonempty disjoint subsets $I, J \subseteq \{1, 2, \ldots, n\}$ such that
+  \[
+    \bigcup_{i \in I} A_i = \bigcup_{j \in J} A_j.
+  \]
+\end{exercise}
+
+\begin{theorem}[Graham--Pollak]
+  Suppose that the edges of a complete graph $K_n$ are partitioned into the edges of $m$ complete bipartite graphs. Then $m \ge n-1$. 
+\end{theorem}
+
+\begin{proof}
+  Label the vertices of $K_n$ by $1, 2, \ldots, n$, and let $A_i$ and $B_i$ be the set of vertices on each side of the $i$th complete bipartite graph. Then we have the identity 
+  \[
+    \sum_{1 \le i < j \le n}^{} x_i x_j = \sum_{t=1}^{m} \biggl( \sum_{j \in A_t}^{} x_j \biggr) \biggl( \sum_{j \in B_t}^{} x_j \biggr).
+  \]
+  If $m \le n-2$, then $m + 1 \le n-1$ and so there exists a nonzero solution to the $m+1$ equations
+  \[
+    \sum_{j \in A_t}^{} x_j = 0, \quad x_1 + x_2 + \cdots + x_n = 0,
+  \]
+  where we work over $k = \mathbb{R}$. Then we have
+  \begin{align*}
+    0 = (x_1 + \cdots + x_n)^2 &= \sum_{i=1}^{n} x_i^2 + 2 \sum_{1 \le i < j \le n}^{} x_i x_j \\
+    &= \sum_{i=1}^{n} x_i^2 + 2 \sum_{t=1}^{m} 0 \cdot \sum_{j \in B_t}^{} x_j = \sum_{i=1}^{n} x_i^2.
+  \end{align*}
+  But $x_i \in \mathbb{R}$, and so the only way this can be satisfied is $x_1 = \cdots = x_n = 0$. This contradicts that $(x_1, \ldots, x_n) \neq (0, \ldots, 0)$. Therefore $m \ge n-1$. 
+\end{proof}
+
+\begin{exercise}[Fisher's inequality]
+  Let $1 \le k \le n$ be positive integers. Suppose $A_1, \ldots, A_m \subseteq \{ 1, 2, \ldots, n\}$ are distinct subsets such that $\lvert A_i \cap A_j \rvert = k$ for each $1 \le i < j \le m$. Show that $m \le n$. 
+\end{exercise}
+
+Sometimes, it is very useful to set the base field as $\mathbb{Q}$, although the vector spaces become messy. 
+
+\begin{theorem}
+  Let $r > 0$ be a positive real number. It is possible to partition a $1 \times r$ rectangle into finitely many squares if and only if $r$ is a rational number. 
+\end{theorem}
+
+\begin{proof}
+  If $r$ is rational, it is clear that the $1 \times r$ rectangle can be cut into finitely many squares. Now suppose that $r$ is irrational and there is a partition of the rectangle into finitely many squares. Consider a $\mathbb{Q}$-linear function $f : \mathbb{R} \to \mathbb{R}$ such that $f(1) = 1$ and $f(r) = -1$. (Such a map exists because we can take a $\mathbb{Q}$-linear map $\vspan(1, r) \to \mathbb{R}$ with $f(1) = 1, f(r) = -1$ and then extend it to $\mathbb{R}$ by choosing a basis.) Now if a rectangle of side-length $a$ and $b$ is partitioned into rectangles with side-length $a_i$ and $b_i$, we have the equality
+  \[
+    f(a) f(b) = \sum_{i}^{} f(a_i) f(b_i)
+  \]
+  because dividing along a side splits $f(a)$ into $f(x) + f(a-x) = f(a)$. Now if the $1 \times r$ rectangle is partitioned into squares of side-length $a_i$, then
+  \[
+    -1 = f(1) f(r) = \sum_{i}^{} f(a_i) f(a_i) = \sum_{i}^{} f(a_i)^2 \ge 0.
+  \]
+  This is clearly a contradiction. 
+\end{proof}
+
+\begin{exercise}
+  Let $A$ be a finite set of real numbers strictly between $0$ and $1$, such that for each $x \in A$, there exist $a, b \in A \cup \{ 0, 1 \}$ such that $a, b \neq x$ and $x = \frac{1}{2}(a+b)$. Show that all elements of $A$ are rational numbers. 
+\end{exercise}
+
+\begin{exercise}[Iran 1998]
+  Let $S \subseteq [0, 1]$ be a finite subset containing $0$ and $1$. Suppose that every distance between elements of $S$ occurs in at least two different ways, except for the distance $1$. Prove that $S$ contains only rational numbers. 
+\end{exercise}
+
+We end the chapter by a recent result that was proved in an elegant way using linear algebra. 
+
+\begin{exercise} \label{exer:2.9.Fpfunc}
+  Let $p$ be a prime and $n$ be a positive integer. Consider the $\mathbb{F}_p$-vector space
+  \[
+    V = \{ \text{polynomials } P \text{ in } x_1, \ldots, x_n \text{ with coefficients in } \mathbb{F}_p \text{ and } \deg_{x_i} P \le p-1 \}.
+  \]
+  (For instance, $x_1^{p-1} x_2^{p-1} \in V$ because separately the degree are at most $p-1$, even though the total degree is $2(p-1)$.) Consider the linear map
+  \[
+    V \to \mathbb{F}_p^{(\mathbb{F}_p^n)}; \quad P \mapsto (P(A))_{A \in \mathbb{F}_p^n}.
+  \]
+  Show that this map is an isomorphism, by showing that it is a surjection between vector spaces of equal dimension. Conclude that if a polynomial $P \in V$ vanishes at all points in $\mathbb{F}_p^n$ then $P = 0$ as a polynomial. 
+\end{exercise}
+
+\begin{theorem}[Dvir, 2009]
+  Let $p$ be a prime and $n$ be a positive integer. Consider a subset $K \subseteq \mathbb{F}_p^n$ such that for each $x \in \mathbb{F}_p^n$, there exists a $y \in \mathbb{F}_p^n$ such that
+  \[
+    y, y + x, y + 2x, \ldots, y + (p-1) x \in K.
+  \]
+  Then $\lvert K \rvert \ge \binom{p+n-1}{n}$. 
+\end{theorem}
+
+\begin{proof}
+  Suppose that $\lvert K \rvert < \binom{p+n-1}{n}$. Consider the space
+  \[
+    V = \{ \text{polynomials in } x_1, \ldots, x_n \text{ with coefficients in } \mathbb{F}_p \text{ and total degree} \le p-1 \}.
+  \]
+  This is a vector space over $\mathbb{F}_p$, and $\dim_{\mathbb{F}_p} V = \binom{p+n-1}{n}$. Consider the linear map
+  \[
+    V \to \mathbb{F}_p^{K}; \quad P(x_1, \ldots, x_n) \mapsto (P(A))_{A \in K}.
+  \]
+  Because the dimension of the right hand side is smaller, it cannot be injective. Therefore there is a nonzero polynomial $P \in V$ such that $P(A) = 0$ for all $A \in K$. 
+
+  Now for each $x$, find a $y \in \mathbb{F}_p^n$ such that $y + ix \in K$ for all $0 \le i < p$. Consider the polynomial
+  \[
+    P_{x,y}(t) = P(y + tx),
+  \]
+  which is a polynomial with one variable and coefficients in $\mathbb{F}_p$. We have $\deg P_{x,y} \le p-1$ but $P_{x,y}(t) = 0$ for all $t \in \mathbb{F}_p$. This shows that $P_{x,y}$ must be the zero polynomial. Let $0 \le \deg P = d \le p-1$, and consider the homogeneous degree $d$ part of $P$, denoted by $\overline{P}$. If we look at the degree $d$ coefficient of $P_{x,y}$, it is going to be $\overline{P}(x)$. This shows that $\overline{P}(x) = 0$ for all $x \in \mathbb{F}_p^n$, and by Exercise~\ref{exer:2.9.Fpfunc}, we see that $\overline{P} = 0$ as a polynomial. This contradicts $\deg P = d$. 
+\end{proof}
+
+\begin{exercise}[German TST 2004]
+  Consider a simple graph $G$, and suppose that all the vertices are colored white. We are allowed to do the following operation: pick a vertex $v$ of $G$, change the color of $v$ from white to black or from black to white, and also change the color of all neighbors of $v$. Show that it is possible to make all the vertices black after a finite number of operations. 
+\end{exercise}
+
+\begin{exercise}[USAMO 2008 6]
+  At a certain mathematical conference, every pair of mathematicians is either friends or strangers. At mealtime, every participant eats in one of two large dining rooms. Each mathematician insists upon eating in a room which contains an even number of his or her friends. Prove that the number of ways that the mathematicians may be split between the two rooms is a power of two (i.e., is of the form $2^k$ for some positive integer $k$).
+\end{exercise}
+
+\begin{exercise}[Putnam 2017 A6]
+  The $30$ edges of a regular icosahedron are distinguished by labeling them $1, 2, \ldots, 30$. How many ways are there to paint each edge red, white, or blue, such that each of the $20$ triangular faces of the icosahedron has two edges of the same color and third edge of a different color?
+\end{exercise}
+

@@ -1,0 +1,112 @@
+%        File: LinAlg.tex
+%     Created: Sat Dec 23 11:41 AM 2017 EST
+% Last Change: Sat Apr 18 10:50 PM 2020 KST
+%
+\documentclass{book}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{tikz-cd}
+\usepackage{imakeidx}
+\makeindex
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={A rough guide to linear algebra},
+  pdfauthor={Dongryul Kim}
+}
+%\usepackage{showlabels}
+\usepackage[object=vectorian]{pgfornament}
+\usepackage{mparhack}
+\setlength{\marginparsep}{20pt}
+\setlength{\marginparwidth}{100pt}
+
+\usepackage{silence}
+\WarningsOff[latexfont]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{problem}{}[section]
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}{Exercise}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Mor}{Mor}
+\DeclareMathOperator{\vspan}{span}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+
+\newcommand{\extp}{\mathchoice{{\textstyle\bigwedge}}%
+{{\bigwedge}}%
+{{\textstyle\wedge}}%
+{{\scriptstyle\wedge}}}
+
+\renewcommand{\theexercise}{\arabic{chapter}.\arabic{section}.\Alph{exercise}}
+\newenvironment{solution}{\begin{proof}[Solution]}{\end{proof}}
+\newcommand{\textdef}{\textbf}
+
+\let\tempone\itemize
+\let\temptwo\enditemize
+\renewenvironment{itemize}{\tempone\itemsep 0em}{\temptwo}
+\let\tempthree\enumerate
+\let\tempfour\endenumerate
+\renewenvironment{enumerate}{\tempthree\itemsep 0em}{\tempfour}
+
+\newtheoremstyle{customname}{}{}{\itshape}{}{\bfseries}{.}{.5em}{\thmnote{#3}}
+\theoremstyle{customname}
+\newtheorem{custom}{abc}
+
+\newcommand{\sectionline}{%
+  \noindent
+  \begin{center}
+    {\color{black}
+    \resizebox{0.5\linewidth}{1ex}
+    {{%
+      {\begin{tikzpicture}
+	\node  (C) at (0,0) {};
+	\node (D) at (9,0) {};
+	\path (C) to [ornament=88] (D);
+      \end{tikzpicture}}}}
+    }%
+  \end{center}
+}
+
+\newcommand{\slogan}[1]{\marginpar{\footnotesize\textsf{#1}}}
+%\newcommand{\slogan}[1]{}
+
+\title{A rough guide to linear algebra}
+\author{\scshape Dongryul Kim}
+\date{Version of \today}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+
+\tableofcontents
+
+\include{00Preface}
+
+\mainmatter
+
+\input{01Sets}
+\input{02VecSp}
+\input{03Multi}
+\input{04Module}
+\input{05LinRC}
+
+\input{06Epilo}
+
+\printindex
+
+\end{document}

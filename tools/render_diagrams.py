@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Compile checked-in TikZ snippets to SVG assets.
 
-Requires `tectonic` and `pdftocairo`. Run this script explicitly when a TikZ
-source changes.
+Requires `tectonic` and `pdftocairo`. Generated SVGs are committed so this
+script is not part of a normal Zola build.
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ def require_tool(name: str) -> None:
 def render(source: Path) -> Path:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     destination = OUTPUT_DIR / f"{source.stem}.svg"
-    with tempfile.TemporaryDirectory(prefix="real-analysis-diagram-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="linalg-diagram-") as temporary:
         work = Path(temporary)
         tex = work / "diagram.tex"
         tex.write_text(PREAMBLE + source.read_text(encoding="utf-8") + POSTAMBLE, encoding="utf-8")

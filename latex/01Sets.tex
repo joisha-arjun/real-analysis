@@ -1,0 +1,584 @@
+\chapter{Sets} \label{cha:Sets}
+
+Most of mathematics is grounded on the notion of sets. In this chapter, we quickly review the basic set theory we use throughout the book, assuming that the reader is familiar with most of the material. 
+
+\section{Sets and maps}
+
+In standard mathematics, that is, Zermelo--Fraenkel set theory, literally every mathematical object is a set. Each of the numbers $0, 1, 2, \ldots$ is actually a set:
+\[
+  0 = \emptyset = \{ \}, \quad 1 = \{ \emptyset \} = \{ \{ \} \}, \quad 2 = \{ \emptyset, \{ \emptyset \} \} = \{ \{ \}, \{ \{ \} \} \}, \ldots.
+\]
+But because the notion of sets provides a foundation for mathematics, it does not make sense to mathematically define what a set is. Instead, people take the notion as granted and assume that sets satisfy certain axioms. But we are not going to worry to much about these issues and the following definition will be good for us. 
+
+\begin{definition}
+  A \textdef{set}\index{set} is a well-defined collection of objects. If an object $x$ is inside the set $X$, we say that $x$ is an \textdef{element of}\index{element} $X$ and write $x \in X$. 
+\end{definition}
+
+\begin{example}
+  The set of natural numbers $\mathbb{Z}_{\ge 0} = \{0, 1, 2, \ldots \}$ is a set. The set of integers $\mathbb{Z} = \{ \ldots, -1, 0, 1, \ldots \}$ is a set. The set of even integers
+  \[
+    2\mathbb{Z} = \{ \ldots, -2, 0, 2, 4, \ldots \} = \{ 2x : x \in \mathbb{Z} \}
+  \]
+  is a set. 
+\end{example}
+
+An issue arises when one tries to look at the set of all sets. In fact, in Zermelo--Fraenkel set theory, it is possible to prove that there is no set that contains all sets. But again, we are going to ignore such issues. 
+
+\begin{definition}
+  Given two sets $X$ and $Y$, if $x \in Y$ implies $x \in X$, we say that $Y$ is a \textdef{subset}\index{subset} of $X$ and write $Y \subseteq X$. Equivalently, we say that $X$ is a \textdef{superset}\index{superset} of $Y$ and write $X \supseteq Y$. For instance, $\{ 1, 3 \} \subseteq \{1, 2, 3 \}$. 
+\end{definition}
+
+\begin{definition}
+  Given two sets $X$ and $Y$, we define the \textdef{difference}\index{difference set} $X \setminus Y$ as the subset
+  \[
+    \{ x \in X : x \notin Y \} \subseteq X
+  \]
+  of $X$. 
+\end{definition}
+
+\begin{exercise}
+  \slogan{A subset of a subset is a subset}
+  Let $A, B, C$ be sets. Show that if $A \subseteq B$ and $B \subseteq C$, then $A \subseteq C$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Equality is inclusion in both directions}
+  Let $A$ and $B$ be sets. If $A \subseteq B$ and $B \subseteq A$, show that $A = B$. (Here, $A = B$ means that they have the same elements, i.e., $x \in A$ if and only if $x \in B$.) In the future, this will be a useful way to prove that two sets are equal. 
+\end{exercise}
+
+\begin{definition}
+  Given two sets $X$ and $Y$, their \textdef{intersection}\index{intersection} $X \cap Y$ is the set consisting of elements in both of the sets, and their \textdef{union}\index{union} $X \cup Y$ is the set consisting of elements in either one of the sets. For instance, $\{ 1, 3 \} \cap \{ 2, 3 \} = \{ 3 \}$ and $\{ 1, 3 \} \cup \{ 2, 3 \} = \{ 1, 2, 3 \}$. 
+\end{definition}
+
+\begin{exercise}
+  Let $A$ and $B$ be sets. Show that $A \cap B$ and $A \setminus B$ are disjoint, i.e., their intersection is $\emptyset$, and that their union is $A$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Intersection and union are associative}
+  For sets $A, B, C$, show that $(A \cap B) \cap C = A \cap (B \cap C)$ and $(A \cup B) \cup C = A \cup (B \cup C)$.
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Intersection distributes over union}
+  For sets $A, B, C$, show that $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$. 
+\end{exercise}
+
+We are now ready to define maps between sets. The right way to think about a map is as a machine that takes in an element of one set and spits out an element of another set. But this is not mathematically rigorous, and to make it rigorous, we need to complicate it a little bit. But be sure to keep the intuitive picture of a map while reading the formal definition.
+
+\begin{definition}
+  Given two sets $X$ and $Y$, define their \textdef{Cartesian product}\index{product!of sets}
+  \[
+    X \times Y = \{ (x, y) : x \in X, y \in Y \}
+  \]
+  as the set of (ordered) pairs $(x, y)$ where $x$ and $y$ are elements of $X$ and $Y$ respectively. 
+\end{definition}
+
+\begin{definition}
+  Let $X$ and $Y$ be sets. A \textdef{map}\index{map}\index{morphism!of sets} or \textdef{function}\index{function} $f : X \to Y$ is a subset $f \subseteq X \times Y$ such that for each element $x \in X$, there exists a unique $y \in Y$ such that $(x, y) \in f$. In such a case, we write $f(x) = y$ or $f : x \mapsto y$. We call the set $X$ the \textdef{domain}\index{domain} of $f$ and the set $Y$ the \textdef{target}\index{target} or \textdef{codomain}\index{codomain} of $f$. 
+\end{definition}
+
+\begin{example}
+  Consider the map $f : \mathbb{R} \to \mathbb{R}$ given by $f(x) = x^2$. According to this definition, this is actually a subset
+  \[
+    f = \{ (x, x^2) : x \in \mathbb{R} \} \subseteq \mathbb{R} \times \mathbb{R}.
+  \]
+  If you draw this subset out on the coordinate plane $\mathbb{R} \times \mathbb{R}$, you get the graph of the parabola $y = x^2$.
+\end{example}
+
+\begin{exercise}
+  For each set $X$, show that there is a unique map $\emptyset \to X$. (Note that this is true even for $X = \emptyset$.) Also show that there is a unique map $X \to \{0\}$. (This set $\{0\}$ can be replaced by any set with exactly one element.)
+\end{exercise}
+
+Given an arbitrary set $X$, there is a canonical map $X \to X$ we can define. 
+
+\begin{definition}
+  The \textdef{identity map on}\index{identity map} $X$ is defined as
+  \[
+    \id_X : X \to X; \quad x \mapsto x.
+  \]
+  Formally, it is the diagonal subset
+  \[
+    \id_X = \Delta = \{(x, x) : x \in X \} \subseteq X \times X.
+  \]
+\end{definition}
+
+We can also compose to maps to get another map. 
+
+\begin{definition}
+  Let $f : X \to Y$ and $g : Y \to Z$ be two maps. We define their \textdef{composite}\index{composite map} to be
+  \[
+    g \circ f : X \to Z; \quad x \mapsto g(f(x)).
+  \]
+\end{definition}
+
+It is rather unfortunate that $g \circ f$ means applying $f$ first and then applying $g$. But this notation is pretty set in mathematics, so just remember to switch the order every time you compose maps. From now on, I will no longer use the ``subset of $X \times Y$'' interpretation of a map. Nobody seriously thinks of maps as sets, and instead tries to distinguish maps and sets as different types of objects. If we really want to discuss that particular subset, we will refer to it as the \textdef{graph of}\index{graph} $f$. 
+
+\begin{exercise}
+  For $f : X \to Y$ a map, show that $f \circ \id_X = \id_Y \circ f = f$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Composition is associative}
+  Given maps $f : X \to Y$, $g : Y \to Z$, and $h : Z \to W$, show that $(h \circ g) \circ f = h \circ (g \circ f)$. This shows that we can just write this composite as $h \circ g \circ f$ without ambiguity. 
+\end{exercise}
+
+\begin{definition}
+  Let $f : X \to Y$ be a map. For a subset $T \subseteq Y$, we define its \textdef{inverse image}\index{inverse image} as
+  \[
+    f^{-1}(T) = \{ x \in X : f(x) \in T \}.
+  \]
+  For a subset $S \subseteq X$, we define its \textdef{image}\index{image} as
+  \[
+    f(S) = \{ f(x) : x \in S \}.
+  \]
+\end{definition}
+
+\begin{exercise}
+  \slogan{Inverse image distributes over unions and intersections}
+  Let $f : X \to Y$ be a map. If $A, B \subseteq Y$ are two subsets, show that $f^{-1}(A \cap B) = f^{-1}(A) \cap f^{-1}(B)$ and $f^{-1}(A \cup B) = f^{-1}(A) \cup f^{-1}(B)$. But the analogous statement does not hold for images. Find examples of maps $f$ and $C, D \subseteq X$ such that $f(C \cap D) \neq f(C) \cap f(D)$. 
+\end{exercise}
+
+\begin{definition}
+  A map $f : X \to Y$ is called \textdef{injective}\index{injective} if for every $y \in Y$ there exists at most one $x \in X$ such that $f(x) = y$. It is called \textdef{surjective}\index{surjective} if for every $y \in Y$ there exists at least one $x \in X$ such that $f(x) = y$. A map is called \textdef{bijective}\index{bijective} if it is both injective and surjective. 
+\end{definition}
+
+When a map is injective, we will sometimes draw the arrow as $X \hookrightarrow Y$ to indicate injectivity. When it is surjective, we will draw it as $X \twoheadrightarrow Y$. When it is bijective, we will draw $X \xrightarrow{\sim} Y$ or sometimes $X \cong Y$.
+
+\begin{exercise}
+  Show that a map $f : X \to Y$ is surjective if and only if $f(X) = Y$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Injectivity and surjectivity are closed under composition}
+  Let $f : X \to Y$ and $g : Y \to Z$ be maps. Show that if $f$ and $g$ are both injective, then $g \circ f$ is injective. Likewise, show that if $f$ and $g$ are surjective, then $g \circ f$ is surjective. 
+\end{exercise}
+
+\begin{exercise} \label{exer:1.1.inverse}
+  Let $f : X \to Y$ and $g : Y \to Z$ be maps. Show that if $g \circ f$ is injective, then $f$ is injective. Dually, show that if $g \circ f$ is surjective, then $g$ is surjective. Find counterexamples to the statement that the other map is injective/surjective. 
+\end{exercise}
+
+Note that $\id : X \to X$ is always bijective. From this exercise, we see that if $g \circ f = \id_X$, then $f$ is injective and $g$ is surjective. Hence if $g \circ f = \id_X$ and $f \circ g = \id_Y$ then both $f$ and $g$ are bijective. In this case, we say that $f$ is an \textdef{inverse map}\index{inverse map} of $g$ and vice versa. 
+
+\begin{exercise}
+  \slogan{Bijective maps have inverses}
+  Let $f : X \to Y$ be a bijective map. Show that there exists a map $g : Y \to X$ such that $g \circ f = \id_X$ and $f \circ g = \id_Y$. 
+\end{exercise}
+
+\begin{definition}
+  We say that a set $X$ is \textdef{finite}\index{finite set} if there is a bijection between $X$ and $\{1, 2, \ldots, n\}$ for some $n \in \mathbb{Z}_{\ge 0} = \{0, 1, \ldots \}$. In this case, we write $\lvert X \rvert = n$ or $\# X = n$, and call $n$ the \textdef{cardinality}\index{cardinality} of \textdef{size}\index{size of set} of the set $X$. 
+\end{definition}
+
+Let $X$ and $Y$ be finite sets. Then there exists an injection $X \hookrightarrow Y$ if and only if $\lvert X \rvert \le \lvert Y \rvert$. However, it is \emph{not} true that there exists a surjection $Y \twoheadrightarrow X$ if and only if $\lvert X \rvert \le \lvert Y \rvert$. Take $X = \emptyset$. 
+
+\section{Products, coproducts, and sets of maps}
+
+We have seen how to take the product $X \times Y$ of two sets $X$ and $Y$. We just take all possible pairs $(x, y)$ for $x \in X$ and $y \in Y$. This can be easily generalized to products of more sets. If we have sets $X_1, \ldots, X_n$, we should be able to take
+\[
+  \prod_{i=1}^{n} X_i = X_1 \times X_2 \times \cdots \times X_n = \{ (x_1, \ldots, x_n) : x_1 \in X_1, \ldots, x_n \in X_n \}.
+\]
+Note that if $X_1, \ldots, X_n$ are finite sets, then $X_1 \times \cdots \times X_n$ is also a finite set and
+\[
+  \lvert X_1 \times X_2 \times \cdots \times X_n \rvert = \lvert X_1 \rvert \lvert X_2 \rvert \cdots \lvert X_n \rvert.
+\]
+This explains why we call this a product set.
+
+\begin{exercise}
+  Show that the canonical map
+  \[
+    X \times Y \times Z \to (X \times Y) \times Z; \quad (x, y, z) \mapsto ((x, y), z)
+  \]
+  is a bijection. We can easily think of doing more complicated things by placing parentheses differently. 
+\end{exercise}
+
+We can also start taking infinite products in a similar way. Let $I$ be a set, which indexes sets. That is, for each element $i \in I$ there is going to be a set $X_i$, of which we will try to take a product. This indexing set $I$ can be infinite like $\mathbb{Z}_{\ge 0} = \{0, 1, \ldots\}$ or very infinite like $\mathbb{R}$. Given this data, we can define their product. 
+
+\begin{definition}
+  Let $I$ be an indexing set, and for each $i \in I$ let $X_i$ be a set. The \textdef{product of}\index{product!of sets} $X_i$ is defined as
+  \[
+    \prod_{i \in I}^{} X_i = \{ (x_i)_{i \in I} : x_i \in X_i \}
+  \]
+  where $(x_i)_{i \in I}$ is an infinite tuple indexed by $I$. If you want to be super rigorous, you can think of the infinite tuple as a map $\varphi : I \to \bigcup_{i \in I} X_i$ such that $\varphi(i) \in X_i$ for all $i \in I$. 
+\end{definition}
+
+\begin{exercise}
+  If $I = \emptyset$, what is $\prod_{i \in I}^{} X_i$? How many elements does it have?
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The product of the empty set with other sets is empty}
+  Show that if there exists an $i_0 \in I$ such that $X_{i_0} = \emptyset$, then the product is $\prod_{i \in I} X_i = \emptyset$. 
+\end{exercise}
+
+On the other hand, what if all the sets $X_i$ are nonempty? 
+
+\begin{proposition}[Axiom of Choice] \index{Axiom of Choice}
+\slogan{Products of nonempty sets are nonempty}
+  Let $I$ be an indexing set, and for each $i \in I$ let $X_i \neq \emptyset$ be a nonempty set. Then their product $\prod_{i \in I} X_i$ is also nonempty. 
+\end{proposition}
+
+A product of sets comes with canonical projections maps defined as, for each $i_0 \in I$, 
+\[
+  \pi_{i_0} : \prod_{i \in I}^{} X_i \to X_{i_0}; \quad (x_i)_{i \in I} \mapsto x_{i_0}.
+\]
+
+\begin{exercise}
+  Suppose $X_i$ are all nonempty. Assuming the Axiom of Choice, show that each projection map $\pi_{i_0}$ is surjective. 
+\end{exercise}
+
+There is a dual notion of products, called coproducts. A funny habit of mathematicians is that they put the prefix ``co-'' in front of a word to make another word that describes the notion that is dual to the original one. It might not seem very clear at this point why the coproduct is the dual notion of the product, but we will see it in the next section. It is amazing how a lot of mathematics comes in dual pairs. 
+
+\begin{definition}
+  Let $I$ be an indexing set, and for each $i \in I$ let $X_i$ be a set. The \textdef{coproduct of}\index{coproduct!of sets} $X_i$ or the \textdef{disjoint union of}\index{disjoint union} $X_i$ is defined as 
+  \[
+    \coprod_{i \in I}^{} X_i = \{ (i, x) : i \in I, \, x \in X_i \} \subseteq I \times \bigcup_{i \in I} X_i. 
+  \]
+\end{definition}
+
+The coproduct also comes with canonical maps, this time from the individual sets to the coproduct. For each $i_0 \in I$, define the inclusion map
+\[
+  \iota_{i_0} : X_{i_0} \to \coprod_{i \in I} X_i; \quad x \mapsto (i_0, x).
+\]
+
+\begin{exercise}
+  Convince yourself if $X_1, \ldots, X_n$ are finite sets, then $X_1 \amalg \cdots \amalg X_n$ is also a finite set and
+  \[
+    \lvert X_1 \amalg X_2 \amalg \cdots \amalg X_n \rvert = \lvert X_1 \rvert + \lvert X_2 \rvert + \cdots + \lvert X_n \rvert.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  If $I = \emptyset$, what is $\coprod_{i \in I} X_i$?
+\end{exercise}
+
+\begin{exercise}
+  Show that each $\iota_{i_0}$ is always injective, without any assumptions. 
+\end{exercise}
+
+Before moving on, let me introduce one more construction. Given two sets $X$ and $Y$, the maps from $X$ to $Y$ themselves form a set. 
+
+\begin{definition}
+  Let $X$ and $Y$ be sets. The \textdef{set of maps from $X$ to $Y$}\index{map}\index{morphism!of sets} is denoted by $Y^X$ or $\Mor_\mathsf{Set}(X, Y)$. 
+\end{definition}
+
+The sans-serif $\mathsf{Set}$ indicates that we are working with sets, not some other mathematical structure, and $\Mor$ stands for morphisms, which are just maps when we work with sets. In algebra, it is important to always be aware of what ``type'' of mathematical object we are working with, and this will be a sort of reminder. For the rationale behind the other notation, do the following exercise. 
+
+\begin{exercise}
+  Let $X$ and $Y$ be finite sets. Convince yourself that $Y^X$ is finite and $\lvert Y^X \rvert = \lvert Y \rvert^{\lvert X \rvert}$. 
+\end{exercise}
+
+The next exercise can be confusing at first, but it is a crucial idea in mathematics that you can sometimes play around with maps like this. We will see the same idea over and over in different contexts. 
+
+\begin{exercise}
+  \slogan{Maps between sets allow currying}
+  Let $X$, $Y$, and $Z$ be sets. Show that the map
+  \begin{align*}
+    \Mor_\mathsf{Set}(X, \Mor_\mathsf{Set}(Y, Z)) &\to \Mor_\mathsf{Set}(X \times Y, Z); \\
+    (x \mapsto (f_x : y \mapsto z)) &\mapsto ((x, y) \mapsto z = f_x(y))
+  \end{align*}
+  is a bijection. This map can be described alternatively as sending a map $f : X \to \Mor_\mathsf{Set}(Y, Z)$ to $(x, y) \mapsto (f(x))(y)$. 
+\end{exercise}
+
+\section{Fun with diagrams}
+
+So far we have not been looking at complicated situations with many functions and sets, but once we go into serious business, it will be hard to keep track of all the sets and maps. Diagrams will make this job considerably easier and more intuitive. For instance, if we have maps $f : A \to B$, $g : B \to D$ and $h : A \to C$, $k : C \to D$, we can draw this entire data as
+\[ \begin{tikzcd}
+    A \arrow{r}{f} \arrow{d}{h} & B \arrow{d}{g} \\
+    C \arrow{r}{k} & D.
+\end{tikzcd} \]
+There are two ways to get a map $A \to D$ from this diagram: $g \circ f$ and $k \circ h$. Oftentimes, these two maps will be equal, and in this case, we are going to say that this diagram \textdef{commutes}\index{commutative diagram}. In general, a diagram can be much more complicated, and we are going to say that it commutes when all possible ways of composing maps give the same map as long as they have the same domain and target. 
+
+For example, consider the following diagram:
+\[ \begin{tikzcd}
+    A \arrow{r}{a} \arrow{d}{b} & B \arrow{r}{c} \arrow{d}{d} & C \arrow{d}{e} \\
+    D \arrow{r}{f} & E \arrow{r}{g} & F.
+\end{tikzcd} \]
+This diagram commutes when $f \circ b = d \circ a$ and $g \circ d = e \circ c$ and $g \circ f \circ b = g \circ d \circ a = e \circ c \circ a$. But note that the last condition is unnecessary because $f \circ b = d \circ a$ already implies $g \circ f \circ b = g \circ d \circ a$ and $g \circ d = e \circ c$ implies $g \circ d \circ a = e \circ c \circ a$. Therefore the diagram commutes if and only if the two small squares commute. 
+
+Let me now prove an interesting proposition. 
+
+\begin{proposition}[Universal property for products] \label{prop:1.3.productuniv}
+  \slogan{Maps into two sets are the same as a map into their product}
+  Let $X$ and $Y$ be sets, and $\pi_1 : X \times Y \to X$ and $\pi_2 : X \times Y \to Y$ be the projection maps. Let $W$ be an arbitrary set and $f : W \to X$ and $g : W \to Y$ be arbitrary maps. Then there exists a unique map $h : W \to X \times Y$ such that $f = \pi_1 \circ h$ and $g = \pi_2 \circ h$, i.e., the following diagram commutes:
+  \[ \begin{tikzcd}
+      & W \arrow[dashed]{d}{h} \arrow{ddl}[']{f} \arrow{ddr}{g} \\
+      & X \times Y \arrow{dl}{\pi_1} \arrow{dr}[']{\pi_2} \\
+      X & & Y.
+  \end{tikzcd} \]
+\end{proposition}
+
+\begin{proof}
+  We first prove existence. Consider the map
+  \[
+    h : W \to X \times Y; \quad w \mapsto (f(w), g(w)).
+  \]
+  Then $\pi_1(h(w)) = \pi_1((f(w), g(w))) = f(w)$ means that $f = \pi_1 \circ h$ and $\pi_2(h(w)) = \pi_2((f(w), g(w))) = g(w)$ means that $g = \pi_2 \circ h$. That is, this $h$ satisfies the condition. 
+
+  On the other hand, for $h$ to satisfy this condition, $h$ has to be precisely this map. The condition $\pi_1 \circ h = f$ means that the first component of $h(w)$ is $f(w)$, and the other condition $\pi_2 \circ h = g$ means that the second component of $h(w)$ is $g(w)$. Therefore if $h$ satisfies the condition, it needs to send $w$ to $h(w) = (f(w), g(w))$. This shows uniqueness. 
+\end{proof}
+
+Such a property is called a \textdef{universal property}\index{universal property!for products}. It gives a universal characterization of this product $X \times Y$. Suppose there is another set $(X \times Y)^\prime$ with maps $\pi_1^\prime : (X \times Y)^\prime \to X$ and $\pi_2^\prime : (X \times Y)^\prime \to Y$ satisfying the same property: for each $f : W \to X$ and $g : W \to Y$ there exists a unique $h : W \to (X \times Y)^\prime$ such that $f = \pi_1^\prime \circ h$ and $g = \pi_2^\prime \circ h$. If we apply this property to $W = X \times Y$ and $f = \pi_1$, $g = \pi_2$, then we get a unique map $\psi : X \times Y \to (X \times Y)^\prime$ such that $\pi_1 = \pi_1^\prime \circ \psi$ and $\pi_2 = \pi_2^\prime \circ \psi$. But if we apply Proposition~\ref{prop:1.3.productuniv} to $W = (X \times Y)^\prime$ and $f = \pi_1^\prime$ and $g = \pi_2^\prime$ then we get a unique map $\varphi : (X \times Y)^\prime \to X \times Y$ such that $\pi_1^\prime = \pi_1 \circ \varphi$ and $\pi_2^\prime = \pi_2 \circ \varphi$. 
+\[ \begin{tikzcd}
+    & X \times Y \arrow{d}{\psi} \arrow{ddl}[']{\pi_1} \arrow{ddr}{\pi_2} \\
+    & (X \times Y)^\prime \arrow{dl}{\pi_1^\prime} \arrow{dr}[']{\pi_2^\prime} \\
+    X & & Y
+  \end{tikzcd} \quad
+  \begin{tikzcd}
+    & (X \times Y)^\prime \arrow{d}{\varphi} \arrow{ddl}[']{\pi_1^\prime} \arrow{ddr}{\pi_2^\prime} \\
+    & X \times Y \arrow{dl}{\pi_1} \arrow{dr}[']{\pi_2} \\
+    X & & Y
+\end{tikzcd} \]
+
+So we have canonically obtained maps $\varphi$ and $\psi$ between $X \times Y$ and $(X \times Y)^\prime$. But I further claim that these maps are inverses to each other, and hence bijections. In view of the remark after Exercise~\ref{exer:1.1.inverse}, we only need to show that $\psi \circ \varphi = \id_{X \times Y}$ and $\varphi \circ \psi = \id_{(X \times Y)^\prime}$. Here, we are going to use the uniqueness part of the property. Note that the two diagrams
+\[ \begin{tikzcd}[column sep=large]
+    & X \times Y \arrow{d}{\psi} \arrow{dddl}[']{\pi_1} \arrow{dddr}{\pi_2} \\
+    & (X \times Y)^\prime \arrow{d}{\varphi} \arrow{ddl}[description,']{\pi_1^\prime} \arrow{ddr}[description]{\pi_2^\prime} \\
+    & X \times Y \arrow{dl}{\pi_1} \arrow{dr}[']{\pi_2} \\
+    X & & Y
+  \end{tikzcd} \quad
+  \begin{tikzcd}[column sep=large]
+    & X \times Y \arrow{dd}[description]{\id_{X \times Y}} \arrow{dddl}[']{\pi_1} \arrow{dddr}{\pi_2} \\
+    & \phantom{(X \times Y)^\prime} \\
+    & X \times Y \arrow{dl}{\pi_1} \arrow{dr}[']{\pi_2} \\
+    X & & Y
+\end{tikzcd}\]
+are commutative. By the uniqueness part of Proposition~\ref{prop:1.3.productuniv}, applied to $W = X \times Y$ and $f = \pi_1$, $g = \pi_2$, we conclude that $\varphi \circ \psi = \id_{X \times Y}$. By a similar argument, but this time applying the property for $(X \times Y)^\prime$, we also see that $\psi \circ \varphi = \id_{(X \times Y)^\prime}$. So we have shown, by just playing around with diagrams, that the two sets $(X \times Y)^\prime$ and $X \times Y$ are related by a unique bijection that commutes with their projection maps. Maybe it seems rather foolish to make this complicated argument, but again, we will revisit this idea as we proceed. The power of the argument shines when there is too much structure in the objects we are studying, and so constructing invertible maps between the objects is too complicated. 
+
+It is now time for you to do something similar. The coproduct, or disjoint union, also has a universal property. Surprisingly, you just reverse all the arrows! 
+
+\begin{exercise}[Universal property for disjoint unions] \label{exer:1.3.coprod}
+  \slogan{Maps from two sets are the same as a map from their coproduct}
+  Show the following universal property\index{universal property!for coproducts} for the coproduct: for arbitrary maps $f : X \to W$ and $g : Y \to W$, there exists a unique map $h : X \amalg Y \to W$ such that $f = h \circ \iota_1$ and $g = h \circ \iota_2$. 
+  \[ \begin{tikzcd}
+      X \arrow{dr}{\iota_1} \arrow{ddr}[']{f} & & Y \arrow{dl}[']{\iota_2} \arrow{ddl}{g} \\
+      & X \amalg Y \arrow[dashed]{d}{h} \\
+      & W
+  \end{tikzcd} \]
+\end{exercise}
+
+Again, you can use the same argument to show that this property determines $X \amalg Y$ up to invertible maps. Products and coproducts can be generalized to limits and colimits, but we won't talk about this. Look them up if you're interested. 
+
+\begin{exercise} \label{exer:1.3.fiberprod}
+  Fix sets $A, B, C$ and maps $\alpha : A \to C$ and $\beta : B \to C$. Construct a set $P$ along with maps $\pi_1 : P \to A$ and $\pi_2 : P \to B$ that satisfy the following property: for arbitrary maps $f : W \to A$ and $g : W \to B$ satisfying $\alpha \circ f = \beta \circ g$, there exists a unique map $h : W \to P$ such that $f = \pi_1 \circ h$ and $g = \pi_2 \circ h$. 
+  \[ \begin{tikzcd}
+      W \arrow{drr}{g} \arrow{ddr}[']{f} \arrow[dashed]{dr}[description]{h} \\
+      & P \arrow{r}{\pi_2} \arrow{d}{\pi_1} & B \arrow{d}{\beta} \\
+      & A \arrow{r}{\alpha} & C
+  \end{tikzcd} \]
+  (This set $P$ is called the fiber product of $A$ and $B$ over $C$.)
+\end{exercise}
+
+\section{Equivalence classes}
+
+Equivalence classes provide us with a way of saying that two things are the ``same''. Consider the set $\{1, 2, 3, 4, 5\}$. If we care about these numbers as they are, we can just work with them. But if we only care about the parity of the numbers, whether they are even or odd, $1$ and $3$ make no difference at all. Then we may as well say that $1$ is the ``same'' as $3$, in this perspective. We want this notion of ``same'' to satisfy these properties:
+\begin{itemize}
+  \item[(i)] Always, $x$ is the same as $x$.
+  \item[(ii)] If $x$ is the same as $y$, then $y$ is the same as $x$. 
+  \item[(iii)] If $x$ is the same as $y$ and $y$ is the same as $z$, then $x$ is the same as $z$. 
+\end{itemize}
+These are reasonable requirements for what we would like to call the same. This motivates the definition of equivalence relations. 
+
+\begin{definition}
+  Let $X$ be a set. An \textdef{equivalence relation}\index{equivalence relation} $R$ is a subset $R \subseteq X \times X$ satisfying the following properties: (we are going to denote $(x, y) \in R$ as $x \sim_R y$, because this is indicative of it being a relation rather than a subset)
+  \begin{itemize}
+    \item[(EQ1)] For all $x \in X$, $x \sim_R x$.
+    \item[(EQ2)] For all $x, y \in X$, $x \sim_R y$ if and only if $y \sim_R x$.
+    \item[(EQ3)] For all $x, y, z \in X$, if $x \sim_R y$ and $y \sim_R z$ then $x \sim_R z$.
+  \end{itemize}
+\end{definition}
+
+Imagine that there is a point corresponding to each element of $X$, and the two dots corresponding to $x, y \in X$ are connected by an edge if $x \sim_R y$, as in Figure~\ref{fig:1.4.equivalence}. Then you could visualize the set of points forming groups, so that no two points in different groups are connected, while every two points in the same group are connected. 
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \begin{scope}[shift={(2,3)}]
+      \def\rot{40}
+      \def\rad{0.7}
+      \foreach \x in {0,\rot,...,359} {
+	\fill (\x:\rad) circle [radius=0.05];
+	\draw (\x:\rad) -- (\x+\rot:\rad);
+	\draw (\x:\rad) -- (\x+2*\rot:\rad);
+	\draw (\x:\rad) -- (\x+3*\rot:\rad);
+	\draw (\x:\rad) -- (\x+4*\rot:\rad);
+	\draw plot [smooth, tension=2] coordinates {(\x:\rad) (\x+0.1*\rot:\rad*1.3) (\x-0.1*\rot:\rad*1.3) (\x:\rad)};
+      }
+    \end{scope}
+
+    \begin{scope}[shift={(0,4)}, rotate=40]
+      \def\rot{180}
+      \def\rad{0.7}
+      \foreach \x in {0,\rot,...,359} {
+	\fill (\x:\rad) circle [radius=0.05];
+	\draw plot [smooth, tension=2] coordinates {(\x:\rad) (\x+0.04*\rot:\rad*1.5) (\x-0.04*\rot:\rad*1.5) (\x:\rad)};
+      }
+      \draw (0:\rad) -- (\rot:\rad);
+    \end{scope}
+
+    \begin{scope}[shift={(7.5,4)}, rotate=-35]
+      \def\rot{180}
+      \def\rad{0.6}
+      \foreach \x in {0,\rot,...,359} {
+	\fill (\x:\rad) circle [radius=0.05];
+	\draw plot [smooth, tension=2] coordinates {(\x:\rad) (\x+0.04*\rot:\rad*1.5) (\x-0.04*\rot:\rad*1.5) (\x:\rad)};
+      }
+      \draw (0:\rad) -- (\rot:\rad);
+    \end{scope}
+
+    \begin{scope}[shift={(5,4)}, rotate=40]
+      \def\rot{60}
+      \def\rad{0.5}
+      \foreach \x in {0,\rot,...,179} {
+	\draw (\x:\rad) -- (\x+3*\rot:\rad);
+      }
+      \foreach \x in {0,\rot,...,359} {
+	\fill (\x:\rad) circle [radius=0.05];
+	\draw (\x:\rad) -- (\x+\rot:\rad);
+	\draw (\x:\rad) -- (\x+2*\rot:\rad);
+	\draw plot [smooth, tension=2] coordinates {(\x:\rad) (\x+0.1*\rot:\rad*1.3) (\x-0.1*\rot:\rad*1.3) (\x:\rad)};
+      }
+    \end{scope}
+
+    \begin{scope}[shift={(7,2.5)}, rotate=70]
+      \def\rot{120}
+      \def\rad{0.5}
+      \foreach \x in {0,\rot,...,359} {
+	\fill (\x:\rad) circle [radius=0.05];
+        \draw (\x:\rad) -- (\x+\rot:\rad);
+	\draw plot [smooth, tension=2] coordinates {(\x:\rad) (\x+0.05*\rot:\rad*1.5) (\x-0.05*\rot:\rad*1.5) (\x:\rad)};
+      }
+    \end{scope}
+
+    \begin{scope}[shift={(5,2)}, rotate=60]
+      \def\rad{0.7}
+      \fill (0:0) circle [radius=0.05];
+      \draw plot [smooth, tension=2] coordinates {(0:0) (30:\rad*0.5) (-30:\rad*0.5) (0:0)};
+    \end{scope}
+
+    \begin{scope}[shift={(3,5)}, rotate=-30]
+      \def\rad{0.7}
+      \fill (0:0) circle [radius=0.05];
+      \draw plot [smooth, tension=2] coordinates {(0:0) (30:\rad*0.5) (-30:\rad*0.5) (0:0)};
+    \end{scope}
+
+    \begin{scope}[shift={(0,2)}, rotate=20]
+      \def\rad{0.7}
+      \fill (0:0) circle [radius=0.05];
+      \draw plot [smooth, tension=2] coordinates {(0:0) (30:\rad*0.5) (-30:\rad*0.5) (0:0)};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Visualizing an equivalence relation}
+  \label{fig:1.4.equivalence}
+\end{figure}
+
+\begin{definition}
+  For $x \in X$, we define its \textdef{equivalence class}\index{equivalence class} as
+  \[
+    [x] = \{ y \in X : x \sim_R y \} \subseteq X.
+  \]
+  This is going to be the group which contains $x$, or the set of things that are the ``same'' as $x$.
+\end{definition}
+
+\begin{exercise}
+  \slogan{Equivalence classes form a partition of the original set}
+  Show that if $x \sim_R y$, then $[x] = [y]$. (Hint: show $[x] \subseteq [y]$ and $[y] \subseteq [x]$.) Show that, on the other hand, if $x \not\sim_R y$, then $[x]$ and $[y]$ are disjoint, i.e., $[x] \cap [y] = \emptyset$.
+\end{exercise}
+
+We can now consider collapsing these sets like $[x]$ into a single point. 
+
+\begin{definition}
+  Let $X$ be a subset with an equivalence relation $R$. Given a subset $S \subseteq X$, if there exists an element $x \in X$ such that $S = [x]$, then we say that $S$ is an \textdef{equivalence class}\index{equivalence class}. We define the \textdef{quotient}\index{quotient!by equivalence relation} of $X$ by $R$ as
+  \[
+    X / R = \{ \text{equivalence classes of } X \text{ with respect to } R \}.
+  \]
+\end{definition}
+
+There is always a canonical projection map 
+\[
+  \pi : X \to X / R; \quad x \mapsto [x].
+\]
+
+\begin{exercise}[Universal property for quotients] \index{universal property!for quotients}
+  \slogan{A map that sends equivalent elements to the same element is the same as a map from the quotient}
+  Let $X$ be a set with an equivalence relation $R$, and let $f : X \to Y$ be a function satisfying $f(x_1) = f(x_2)$ if $x_1 \sim_R x_2$. Show that $f$ factors uniquely through $\pi$, i.e., there exists a unique function $g : X / R \to Y$ such that $f = g \circ \pi$. 
+  \[ \begin{tikzcd}
+      X \arrow{d}[']{\pi} \arrow{r}{f} & Y \\
+      X / R \arrow[dashed]{ru}[']{g}
+  \end{tikzcd} \]
+\end{exercise}
+
+Sometimes, we would want to force some elements to be equal, but the elements we want to collapse might not be an equivalence relation. Consider the set $\{1, 3, 5\}$, and suppose that for some reason we want to identify $1 = 3$ and also $3 = 5$. The solution is easy. We collapse all $1, 3, 5$ into a single element. 
+
+\begin{definition}
+  Take an arbitrary subset $S \subseteq X \times X$. The \textdef{equivalence relation generated by $S$} is the following equivalence relation: $x \sim_R y$ if and only if there exists an $n \ge 0$ and a sequence $x = x_0, x_1, \ldots, x_n = y$ of elements in $X$ such that for each $0 \le j \le n-1$, either $(x_j, x_{j+1}) \in S$ or $(x_{j+1}, x_j) \in S$. (Here, if $n = 0$ we get $x \sim_R x$.)
+\end{definition}
+
+\begin{example}
+  If $X = \{1, 2, 3, 4, 5\}$ and $S = \{ (1, 3), (3, 5) \}$, then 
+  \[
+    R = \{ (1, 1), \ldots, (5, 5), (1, 3), (3, 1), (1, 5), (5, 1), (3, 5), (5, 3) \}.
+  \]
+\end{example}
+
+\begin{exercise}
+  Check that the $R$ constructed as above is indeed an equivalence relation on $X$. (That is, verify the three axioms EQ1, EQ2, and EQ3.) 
+\end{exercise}
+
+\begin{exercise}
+  If $R^\prime$ is another equivalence relation on $X$ such that $S \subseteq R^\prime$, show that $R \subseteq R^\prime$. This means that $R$ is the minimal (under inclusion) equivalence relation containing $S$. 
+\end{exercise}
+
+Because we are lazy, for an arbitrary $S \subseteq X \times X$ we will write 
+\[
+  X / S = X / R
+\]
+where $R$ is the equivalence relation generated by $S$. Because $X / S$ is a quotient, it comes with a map $\pi : X \to X / R = X / S$. 
+
+\begin{exercise}
+  Let $X$ be a set and let $S \subseteq X \times X$ be an arbitrary subset. Let $f : X \to Y$ be a function satisfying $f(x_1) = f(x_2)$ if $x_1 \sim_S x_2$. Show that $f$ factors uniquely through $\pi : X \to X/S$, i.e., there exists a unique function $g : X / S \to Y$ such that $f = g \circ \pi$. 
+  \[ \begin{tikzcd}
+      X \arrow{d}[']{\pi} \arrow{r}{f} & Y \\
+      X / S \arrow[dashed]{ru}[']{g}
+  \end{tikzcd} \]
+\end{exercise}
+
+Equivalence relations can be used to construct many different objects. Here is the dual version of Exercise~\ref{exer:1.3.fiberprod}. 
+
+\begin{exercise} \label{exer:1.4.pushout}
+  Fix sets $A, B, C$ and maps $\alpha : C \to A$ and $\beta : C \to B$. Recall that there are inclusion maps $\iota_1 : A \to A \amalg B$ and $\iota_2 : B \to A \amalg B$. Define the set
+  \[
+    P = A \amalg B / (\iota_1(\alpha(c)) \sim \iota_2(\beta(c)) \text{ for all } c \in C)
+  \]
+  which will come with maps
+  \[
+    j_1 : A \xrightarrow{\iota_1} A \amalg B \to P, \quad j_2 : B \xrightarrow{\iota_2} A \amalg B \to P.
+  \]
+  Show that for arbitrary maps $f : A \to W$ and $g : B \to W$ satisfying $f \circ \alpha = g \circ \beta$, there exists a unique map $h : P \to W$ such that $f = h \circ j_1$ and $g = h \circ j_2$. 
+  \[ \begin{tikzcd}
+      C \arrow{r}{\beta} \arrow{d}{\alpha} & B \arrow{d}{j_2} \arrow{ddr}{g} \\
+      A \arrow{r}{j_1} \arrow{drr}[']{f} & P \arrow[dashed]{dr}[description]{h} \\
+      & & W 
+  \end{tikzcd} \]
+  (This $P$ is called the fiber coproduct of $A$ and $B$ over $C$.)
+\end{exercise}
+
+\begin{exercise}
+  Let's try to construct the integers $\mathbb{Z}$ from the natural numbers $\mathbb{Z}_{\ge 0}$. Consider the relation
+  \[
+    (a, b) \sim (c, d) \quad \Leftrightarrow \quad a + d = b + c
+  \]
+  on $\mathbb{Z}_{\ge 0}^2$. Check that this is an equivalence relation. There is a map $s : \mathbb{Z}_{\ge 0}^2 \to \mathbb{Z}$ given by $(a, b) \mapsto a - b$, and check that $(a, b) \sim (c, d)$ implies $s(a, b) = s(c, d)$. This shows that the map $s$ factors as
+  \[
+    s : \mathbb{Z}_{\ge 0}^2 \xrightarrow{\pi} (\mathbb{Z}_{\ge 0}^2 / \sim) \xrightarrow{t} \mathbb{Z}.
+  \]
+  Show that this map $t$ is a bijection. This shows that we may construct the integers $\mathbb{Z}$ by taking the quotient of $\mathbb{Z}_{\ge 0}^2$ by this equivalence relation. 
+\end{exercise}
+
+\begin{exercise}
+  We can similarly construct $\mathbb{Q}$ from $\mathbb{Z}$. Consider the relation
+  \[
+    (a, b) \sim (c, d) \quad \Leftrightarrow \quad ad = bc
+  \]
+  on the set $\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$, and check that this is an equivalence relation. Show that we can identify $\mathbb{Q}$ with the quotient $(\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})) / \sim$. 
+\end{exercise}
+

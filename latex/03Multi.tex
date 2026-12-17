@@ -1,0 +1,1115 @@
+\chapter{Multilinear algebra} \label{cha:Multi}
+
+We now proceed into a new territory. So far, we have been looking at linear structure, called vector spaces, and linear maps between them. When working with these spaces, we are allowed to add vectors and multiply vectors by scalars. But there are times where we would like to multiply vectors together. The inner product
+\[
+  v \cdot w = v_1 w_1 + v_2 w_2 + \cdots + v_n w_n
+\]
+defined on $k^n$ is one example. Another interesting example is the cross product
+\[
+  v \times w = (v_2 w_3 - v_3 w_2, v_3 w_1 - v_1 w_3, v_1 w_2 - v_2 w_1)
+\]
+defined on $k^3$. More generally, notions such as ``area'' or ``volume'' necessarily involve multiplying vectors together in some way. All multiplications here satisfy the property that the map is linear if all but one component is fixed. 
+
+\section{Bilinear maps and tensor products}
+
+\begin{definition}
+  Let $V$, $W$, and $U$ be $k$-vector spaces. A (set) map $f : V \times W \to U$ is said to be \textdef{bilinear}\index{bilinear map} if
+  \begin{itemize}
+    \item[(BL1)] for each $v \in V$, the map $f(v, -) : W \to U$ is linear, and
+    \item[(BL2)] for each $w \in W$, the map $f(-, w) : V \to U$ is linear. 
+  \end{itemize}
+\end{definition}
+
+Here, $V \times W$ is not supposed to thought of as a vector space. If you regard $V \times W$ as a vector space, the bilinear map $f$ isn't going to be linear in general. For example,
+\[
+  f(c v, c w) = c f(v, c w) = c^2 f(v, w)
+\]
+for $c \in k$. 
+
+\begin{exercise}
+  \slogan{Bilinear maps form a vector space}
+  Show that the set $\{ \text{bilinear } f : V \times W \to U \}$ is a $k$-vector space under the usual operations
+  \[
+    (f + g)(v, w) = f(v, w) + g(v, w), \quad (cf)(v, w) = c f(v, w).
+  \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{A bilinear map is a linear map to the Hom space}
+  Consider the natural map
+  \begin{align*}
+    \Hom_k(V, \Hom_k(W, U)) &\to \{ \text{bilinear } f : V \times W \to U \}; \\
+    f &\mapsto ((v, w) \mapsto f(v)(w)).
+  \end{align*}
+  Show that this map is an isomorphism of vector spaces. Likewise, show that the map
+  \begin{align*}
+    \Hom_k(W, \Hom_k(V, U)) &\to \{ \text{bilinear } f : V \times W \to U \}; \\
+    f &\mapsto ((v, w) \mapsto f(w)(v))
+  \end{align*}
+  is an isomorphism. In particular, we have a natural isomorphism 
+  \[
+    \Hom_k(W, \Hom_k(V, U)) \cong \Hom_k(V, \Hom_k(W, U)). 
+  \]
+\end{exercise}
+
+\begin{exercise}
+  For a vector space $V$, show that the map $V^\ast \times V \to k$ given by $(\alpha, v) \mapsto \alpha(v)$ is bilinear. For vector spaces $V, W$ and $\alpha \in V^\ast$, $\beta \in W^\ast$, show that the map
+  \[
+    V \times W \to k; \quad (v, w) \mapsto \alpha(v) \beta(w)
+  \]
+  is bilinear. 
+\end{exercise}
+
+Let us now try to classify bilinear maps. For instance, how is a bilinear map $f : k^2 \times k^2 \to V$ classified? We have
+\begin{align*}
+  f(a e_1 + b e_2, c e_1 + d e_2) &= a f(e_1, c e_1 + d e_2) + b f(e_2, c e_1 + d e_2) \\
+  &= ac f(e_1, e_1) + ad f(e_1, e_2) + bc f(e_2, e_1) + cd f(e_2, e_2),
+\end{align*}
+and thus $f$ is completely determined by the four values $f(e_i, e_j) \in V$. Conversely, for arbitrary choices of $f(e_i, e_j)$, the above map is bilinear, because every coefficient has exactly one of $a, b$ and exactly one of $c, d$. This shows that there is a correspondence
+\[
+  \{ \text{bilinear } k^2 \times k^2 \to V \} \to V^4; \quad f \mapsto (f(e_i, e_j))_{1 \le i, j \le 2}.
+\]
+Another way to think about this is that
+\[
+  \Hom_k(k^2, \Hom_k(k^2, V)) \cong \Hom_k(k^2, V^2) \cong (V^2)^2 \cong V^4.
+\]
+
+\begin{exercise}
+  Show that the map
+  \[
+    \{ \text{bilinear } k^m \times k^n \to V \} \to V^{mn}; \quad f \mapsto (f(e_i, e_j))_{1 \le i \le m, 1 \le j \le n}
+  \]
+  is an isomorphism of vector spaces. 
+\end{exercise}
+
+These facts can also be stated as there being an isomorphism
+\[
+  \{ \text{bilinear } k^m \times k^n \to V \} \cong \{ \text{linear } k^{mn} \to V \}.
+\]
+This motivates the definition of tensor products. 
+
+\sectionline
+
+\begin{definition} \index{tensor product}\index{vector space!tensor product}\index{universal property!for tensor products}
+  \slogan{Tensor products are defined so that a bilinear map is the same as a linear map from the tensor product}
+  Let $V$ and $W$ be vector spaces. If $\otimes : V \times W \to T$ is a bilinear map and satisfies the following property, we say that $T$ (along with the data of the bilinear map $\otimes : V \times W \to T$) is a \textdef{tensor product}\index{tensor product}: for any vector space $U$ and a bilinear map $b : V \times W \to U$, there exists a unique linear map $f : V \otimes W \to U$ such that $b = f \circ \otimes$. 
+  \[ \begin{tikzcd}
+      V \times W \arrow{r}{b} \arrow{d}{\otimes} & U \\
+      T \arrow[dashed]{ru}[']{f}
+  \end{tikzcd} \]
+  As with all universal properties, such a $T$, if it exists, is unique up to isomorphism. So we call $T$ \emph{the} \textdef{tensor product} of $V$ and $W$, and write $T = V \otimes W$. We also write $\otimes(v, w) = v \otimes w$. An element of $V \otimes W$ is called a \textdef{simple tensor} if it is of the form $v \otimes w$ for some $v \in V$ and $w \in W$. (Simple tensors generally don't form a subspace of $T$.)
+\end{definition}
+
+This is a weird definition, because we have characterized the tensor product as something satisfying a property. Such a definition is possible because any two objects satisfying the same universal property are canonically isomorphic. But the problem is that we do not know if there exists such a vector space $T$. If there is no such $T$ that satisfies the universal property, we would always have to worry about existence when writing $V \otimes W$. 
+
+\begin{proposition} \label{prop:3.1.tensorconst}
+  \slogan{The tensor product always exists}
+  For arbitrary vector space $V$ and $W$, their tensor product $V \otimes W$ always exists. 
+\end{proposition}
+
+\begin{proof}
+  We are going to do something crazy. Note that a (set) map $b : V \times W \to U$ is the same as a linear map
+  \[
+    \Phi : k^{\oplus (V \times W)} \to U,
+  \]
+  where $V \times W$ is regarded as a set in $k^{\oplus (V \times W)}$. (This is a super large vector space.) Here, $\Phi(\underline{v, w}) = b(v, w)$ by definition. We have the condition that $b$ is bilinear, which means that
+  \begin{align*}
+    b(v + v^\prime, w) &= b(v, w) + b(v^\prime, w), \quad b(cv, w) = c b(v, w), \\
+    b(v, w + w^\prime) &= b(v, w) + b(v, w^\prime), \quad b(v, cw) = c b(v, w).
+  \end{align*}
+  In terms of $\Phi$, this can be translated to
+  \begin{align*}
+    \Phi(\underline{v + v^\prime, w}) &= \Phi(\underline{v, w}) + \Phi(\underline{v^\prime, w}), \quad \Phi(\underline{cv, w}) = c \Phi(\underline{v, w}), \\
+    \Phi(\underline{v, w + w^\prime}) &= \Phi(\underline{v, w}) + \Phi(\underline{v, w^\prime}), \quad \Phi(\underline{v, cw}) = c \Phi(\underline{v, w}).
+  \end{align*}
+  So if we consider the subspace spanned by all such relations,
+  \[
+    X = \vspan \begin{Bmatrix} \underline{v + v^\prime, w} - \underline{v, w} - \underline{v^\prime, w}, \quad \underline{cv, w} - c \underline{v, w}, \\ \underline{v, w + w^\prime} - \underline{v, w} - \underline{v, w^\prime}, \quad \underline{v, cw} - c \underline{v, w} \end{Bmatrix} \subseteq k^{\oplus (V \times W)},
+  \]
+  the condition $b$ bilinear is equivalent to $\Phi(X) = 0$. That is, a bilinear map corresponds to a linear map $k^{\oplus (V \times W)} / X \to U$. 
+
+  Now define $T = k^{\oplus (V \times W)} / X$, with $v \otimes w = [\underline{(v, w)}] \in T$. Then any bilinear map $b : V \times W \to U$ factors uniquely through $\otimes : V \times W \to T$, by the discussion above. That is, $T$ is the tensor product of $V$ and $W$. 
+\end{proof}
+
+This gives an explicit construction of $V \otimes W$, and it can be taken as the definition of $V \otimes W$. But we had to quotient a very large vector space by a very large subspace, so the definition by universal properties is more intuitive to understand. In fact, we are going to derive all properties of the tensor product from this universal property. But on the other hand, if you want a concrete idea, the above description can be useful. For instance, if
+\[
+  v_1 \otimes w_1 + v_2 \otimes w_2 = v_3 \otimes w_3,
+\]
+this means that $\underline{(v_1, w_1)} + \underline{(v_2, w_2)} - \underline{(v_3, w_3)} \in X$ and so the relation can be built out of basic bilinear operations like $v \otimes (w + w^\prime) = v \otimes w + v \otimes w^\prime$ or $(cv) \otimes w = c (v \otimes w)$. 
+
+\begin{exercise}
+  \slogan{A linear map to the Hom space is the same as a linear map from the tensor product}
+  Show that the natural map
+  \[
+    \Hom_k(V \otimes W, U) \to \Hom_k(V, \Hom_k(W, U)); \quad f \mapsto (v \mapsto (w \mapsto f(v \otimes w)))
+  \]
+  is an isomorphism of vector spaces. 
+\end{exercise}
+
+\begin{exercise}
+  For an arbitrary vector space, show that the natural map
+  \[
+    V \to k \otimes V; \quad v \mapsto 1 \otimes v
+  \]
+  is an isomorphism. 
+\end{exercise}
+
+\begin{exercise}
+  Show that $\dim (k^m \otimes k^n) = mn$. 
+\end{exercise}
+
+\begin{proposition} \label{prop:3.1.basis_of_tensor_product}
+  \slogan{The simple tensors formed by basis vectors form a basis for the tensor product}
+  Let $V$ and $W$ be two vector spaces, with bases $\{ v_i \}_{i \in I}$ and $\{ w_j \}_{j \in J}$. Then $\{ v_i \otimes w_j \}_{i \in I, j \in J}$ is a basis of $V \otimes W$. 
+\end{proposition}
+
+\begin{proof}
+  Let us first show that $v_i \otimes w_j$ generate $V \otimes W$. Because every $v \in V$ is a linear combination of $v_i$s and every $w \in W$ is a linear combination of $w_j$s, every $v \otimes w$ is a linear combinations of $v_i \otimes w_j$s. On the other hand, the construction in Proposition~\ref{prop:3.1.tensorconst} immediately implies that $V \otimes W$ is generated by the simple tensors $v \otimes w$ for $v \in V$ and $w \in W$. This shows that $V \otimes W$ is generated by $v_i \otimes w_j$. (Here is another way to see this. Any linear map $f : V \otimes W \to U$ such that $f(v \otimes w) = 0$ has to be $0$ because the corresponding bilinear map $V \times W \to U$ is $0$. This shows that $V \otimes W$ is generated by $v \otimes w$.) 
+
+  Now let us show that the vectors $v_i \otimes w_j$ are linearly independent. Suppose that
+  \[
+    \sum_{i \in I}^{} \sum_{j \in J}^{} a_{ij} (v_i \otimes w_j) = 0 \in V \otimes W,
+  \]
+  where $a_{ij} = 0$ except for finitely many $(i, j) \in I \times J$. For each $i \in I$ and $j \in J$, there are functionals $v_i^\ast \in V^\ast$ and $w_j^\ast \in W^\ast$. Thus the map
+  \[
+    V \times W \to k; \quad (v, w) \mapsto v_i^\ast(v) w_j^\ast(w)
+  \]
+  is bilinear, and corresponds to a linear map $f_{ij} : V \otimes W \to k$. This should satisfy $f_{ij}(v \otimes w) = v_i^\ast(v) w_j^\ast(w)$, and hence
+  \begin{align*}
+    0 &= f_{i_0 j_0}(0) = f_{i_0 j_0} \biggl( \sum_{i \in I}^{} \sum_{j \in J}^{} a_{ij} v_i \otimes w_j \biggr) \\
+    &= \sum_{i \in I}^{} \sum_{j \in J}^{} a_{ij} f_{i_0 j_0}(v_i \otimes w_j) = \sum_{i \in I}^{} \sum_{j \in J}^{} a_{ij} v_{i_0}^\ast(v_i) w_{j_0}^\ast(w_j) = a_{i_0 j_0}.
+  \end{align*}
+  Therefore all $a_{ij}$ are $0$, which means that $v_i \otimes w_j$ are linearly independent. 
+\end{proof}
+
+This also can be taken as a definition for the tensor product $V \otimes W$. But then the problem is that it depends on the choice of bases $\{ v_i \}$ and $\{ w_j \}$. One would have to check that a change of basis induces an isomorphism between the two tensor products, and this will not be fun. 
+
+\begin{corollary}
+  \slogan{The dimension of the tensor product is the product of the dimensions}
+  If $V$ and $W$ are finite-dimensional vector spaces, then $V \otimes W$ is finite-dimensional and
+  \[
+    \dim_k (V \otimes W) = \dim_k V \cdot \dim_k W.
+  \]
+\end{corollary}
+
+Let us now discuss some of the more formal properties of tensor products. Let $f : V \to W$ be a linear map and $U$ be an arbitrary vector space. We would like to say that $f$ induces a map
+\[
+  f \otimes \id_U : V \otimes U \to W \otimes U; \quad v \otimes u \mapsto f(v) \otimes u.
+\]
+How can we construct this map? The above is not really a definition because $v \otimes u$ covers only very special elements in $V \otimes U$. So we appeal to the universal property. Such a map should correspond to a bilinear map
+\[
+  V \times U \to W \otimes U; \quad (v, u) \mapsto f(v) \otimes u,
+\]
+and it is easy to check that this is indeed bilinear. By the universal property, it induces a linear map $f \otimes \id_U : V \otimes U \to W \otimes U$, and $f \otimes \id_U$ should satisfy $v \otimes u \mapsto f(v) \otimes u$ by definition. 
+\[ \begin{tikzcd}
+  V \times U \arrow{d}{\otimes} \arrow{r}{f \times \id_U} & W \times U \arrow{d}{\otimes} \\
+  V \otimes U \arrow[dashed]{r} & W \otimes U
+\end{tikzcd} \]
+
+This construction suggests that whenever I have an expression $E(v, w)$ that is bilinear in $v$ and $w$, the map
+\[
+  V \otimes W \to (\text{sth}); \quad v \otimes w \mapsto E(v, w)
+\]
+is always uniquely defined. Such a definition should be interpreted as the map $V \otimes W \to (\text{sth})$ induced from the bilinear map $V \times W \to (\text{sth})$ with $(v, w) \mapsto E(v, w)$. 
+
+For example, suppose I have $f : V_1 \to V_2$ and $g : W_1 \to W_2$. Then the map
+\[
+  f \otimes g : V_1 \otimes W_1 \to V_2 \otimes W_2; \quad v \otimes w \mapsto f(v) \otimes g(w)
+\]
+is a well-defined linear map. 
+
+\begin{exercise}
+  Let $f_1 : V_1 \to V_2$, $f_2 : V_2 \to V_3$, $g_1 : W_1 \to W_2$, $g_2 : W_2 \to W_3$ be linear maps. Show that $(f_2 \otimes g_2) \circ (f_1 \otimes g_1) = (f_2 \circ f_1) \otimes (g_2 \circ g_1)$. 
+\end{exercise}
+
+\begin{exercise}
+  For vector spaces $V$ and $W$, show that the map
+  \[
+    V \otimes W \to W \otimes V; \quad v \otimes w \mapsto w \otimes v
+  \]
+  is an isomorphism of vector spaces. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Tensor product is associative}
+  Let $V$, $W$, and $U$ be vector spaces. Rigorously define the linear map
+  \[
+    V \otimes (W \otimes U) \to (V \otimes W) \otimes U; \quad v \otimes (w \otimes u) \mapsto (v \otimes w) \otimes u
+  \]
+  and show that it is an isomorphism. Then we are allowed to write $V \otimes W \otimes U$ without ambiguity. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Tensor product distributes over direct sum}
+  Let $\{V_i\}_{i \in I}$ and $W$ be vector spaces. Show that the map
+  \[
+    \biggl( \bigoplus_{i \in I} V_i \biggr) \otimes W \to \bigoplus_{i \in I} (V_i \otimes W); \quad (v_i)_{i \in I} \otimes w \mapsto (v_i \otimes w)_{i \in I}
+  \]
+  is an isomorphism. (The chain of isomorphisms
+  \begin{align*}
+    \textstyle \Hom((\bigoplus_i V_i) \otimes W, X) &\cong \textstyle \Hom(\bigoplus_i V_i, \Hom(W, X)) \cong \prod_i \Hom(V_i, \Hom(W, X)) \\
+    &\cong \textstyle \prod_i \Hom(V_i \otimes W, X) \cong \Hom(\bigoplus_i (V_i \otimes W), X)
+  \end{align*}
+  suggests that the two should be isomorphic.) 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Tensor product is exact}
+  Let $f : V \to W$ be a linear map and $U$ be a vector space, so that we have an induced linear map $f \otimes \id_U : V \otimes U \to W \otimes U$. 
+  \begin{itemize}
+    \item[(a)] Show that if $f$ is surjective, then $f \otimes \id_U$ is surjective. 
+    \item[(b)] Show that if $f$ is injective, then $f \otimes \id_U$ is injective. (Hint: pick a basis of $U$.)
+    \item[(c)] Show that if $V \xrightarrow{f} W \xrightarrow{g} X$ is exact, then
+      \[ \begin{tikzcd}
+	  V \otimes U \arrow{r}{f \otimes \id_U} & W \otimes U \arrow{r}{g \otimes \id_U} & X \otimes U
+      \end{tikzcd} \]
+      is exact. In particular, statements like $\ker(f \otimes \id_U) = (\ker f) \otimes U$ are true. 
+  \end{itemize}
+\end{exercise}
+
+\sectionline
+
+Here is another interesting construction. For $V$ and $W$ vector spaces, we can define a linear map. 
+\[
+  V^\ast \otimes W \to \Hom_k(V, W); \quad \alpha \otimes w \mapsto (\alpha(-) w : v \mapsto \alpha(v) w).
+\]
+
+\begin{exercise}
+  \slogan{Tensoring with the dual of a finite-dimensional space is the same as taking Hom from that space}
+  Assume that $V$ and $W$ are both finite-dimensional. Show that the natural map $V^\ast \otimes W \to \Hom_k(V, W)$ defined above is an isomorphism. (Hint: after comparing dimension, it suffices to show either injectivity or surjectivity.) 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ and $W$ be finite-dimensional vector spaces. Show that the natural map
+  \[
+    V^\ast \otimes W^\ast \to (V \otimes W)^\ast; \quad \alpha \otimes \beta \mapsto (v \otimes w \mapsto \alpha(v) \beta(w))
+  \]
+  is an isomorphism. (This is the same as $V^\ast \otimes W^\ast \to \Hom(V, W^\ast) \cong \Hom(V, \Hom(W, k)) \cong \Hom(V \otimes W, k) = (V \otimes W)^\ast$.) 
+\end{exercise}
+
+Since we are working with finite-dimensional vector spaces, we can always write $\Hom_k$ out as tensor products. For instance, we can simplify a complicated expression like 
+\begin{align*}
+  \Hom(\Hom(V, W), &\Hom(U, X)) \cong \Hom(V, W)^\ast \otimes \Hom(U, X) \\
+  &\cong (V^\ast \otimes W)^\ast \otimes (U^\ast \otimes X) \cong V^{\ast\ast} \otimes W^\ast \otimes U^\ast \otimes X \\
+  &\cong V \otimes W^\ast \otimes U^\ast \otimes X.
+\end{align*}
+But for infinite-dimensional vector spaces, the situation becomes complicated. 
+
+\begin{exercise} \label{exer:3.1.tensor_with_dual}
+  \slogan{Tensor product with a dual of a vector space is the same as taking finite rank linear maps from the space}
+  Let $V$ and $W$ be arbitrary vector spaces. 
+  \begin{itemize}
+    \item[(a)] Show that the natural map $V^\ast \otimes W \to \Hom_k(V, W)$ is always injective. 
+    \item[(b)] Show that the image of $V^\ast \otimes W \to \Hom_k(V, W)$ is the subspace of $\Hom_k(V, W)$ consisting of finite rank linear maps $V \to W$. 
+  \end{itemize}
+\end{exercise}
+
+Here is another interesting thing you can do. For a vector space $V$, we have seen that $V^\ast \times V \to k$ given by $(\alpha, v) \mapsto \alpha(v)$ is a bilinear map. This defines a linear map
+\[
+  \tr_V : V^\ast \otimes V \to k; \quad \alpha \otimes v \mapsto \alpha(v).
+\]
+
+\begin{definition}
+  \slogan{The trace map is induced from bilinear pairing}
+  For a finite-dimensional vector space $V$ and a linear map $f : V \to V$, we define the \textdef{trace map}\index{trace}
+  \[
+    \tr_V : \Hom_k(V, V) \cong V^\ast \otimes V \to k.
+  \]
+  More generally, in view of Exercise~\ref{exer:3.1.tensor_with_dual}, we can define the trace map as
+  \[
+    \tr_V : \{ \text{linear } f : V \to V \text{ with finite rank} \} \cong V^\ast \otimes V \to k
+  \]
+  even if $V$ is infinite-dimensional.
+\end{definition}
+
+Because $\tr_V$ is linear, we have, in particular, $\tr(f + g) = \tr(f) + \tr(g)$ and $\tr(cf) = c \tr(f)$. 
+
+\begin{exercise}
+  \slogan{The trace of a matrix is the sum of the diagonal entries}
+  Consider a linear map $A : k^n \to k^n$ given by the matrix
+  \[
+    A = \begin{bmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & \ddots & \vdots \\ a_{n1} & \cdots & a_{nn} \end{bmatrix}.
+  \]
+  Show that $\tr(A) = a_{11} + \cdots + a_{nn}$. 
+\end{exercise}
+
+\begin{exercise}
+  For $V$ a finite-dimensional vector space and $f : V \to V$ a linear map, consider its dual map $f^\ast : V^\ast \to V^\ast$. Show that $\tr(f) = \tr(f^\ast)$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional vector space. Consider linear maps $f, g : V \to V$, corresponding to $f, g \in V^\ast \otimes V$. Then $g \circ f$ is a liner map $V \to V$, and hence corresponds to $g \circ f \in V^\ast \otimes V$. Show that $g \circ f \in V^\ast \otimes V$ is the image of $f \otimes g \in V^\ast \otimes V \otimes V^\ast \otimes V$ under the map
+  \[
+    \id \otimes \tr \otimes \id : V^\ast \otimes (V \otimes V^\ast) \otimes V \to V^\ast \otimes k \otimes V \cong V^\ast \otimes V.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Trace of a composition does not depend on the order of composition}
+  Let $V$ be a finite-dimensional vector space, and let $f, g : V \to V$ be linear maps. Show that $\tr(f \circ g) = \tr(g \circ f)$. (This can be done by picking a basis, but you can use the previous exercise to do it without picking bases.) This means that you can cyclically permute compositions, but not arbitrarily. For instance, $\tr(f \circ g \circ h) = \tr(g \circ h \circ f)$ but it is not equal to $\tr(f \circ h \circ g)$.
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ and $W$ be finite-dimensional vector spaces, and let $f : V \to V$ and $g : W \to W$ be linear maps. Show that $\tr(f \otimes g) = \tr(f) \tr(g)$. (Again, you are welcome to pick a basis, but you can do this without picking bases as well.) 
+\end{exercise}
+
+\begin{exercise}
+  Let $k$ have characteristic zero. For a finite-dimensional vector space $V$ and two maps $f, g : V \to V$, is it possible that $f \circ g - g \circ f = \id$? What if $k$ is allowed have positive characteristic? 
+\end{exercise}
+
+\section{Symmetric and exterior algebras}
+
+In this section, we look at variants of the tensor product. We have defined $V \otimes V$ to be the vector space that classifies bilinear maps mapping out of $V \times V$. But because the first and second components are both $V$, we can ask for additional properties for such bilinear maps, and try to come up with spaces classifying them. But first let us extend the notion of bilinearity to multilinearity. 
+
+\begin{definition}
+  Given vector spaces $V_1, \ldots, V_n$ and $W$, we say that a (set) map $f : V_1 \times V_2 \times \cdots \times V_n \to W$ is \textdef{multilinear}\index{multilinear map} if for every $v_1 \in V_1, \ldots, v_n \in V_n$, the map
+  \[
+    f(v_1, \ldots, v_{i-1}, -, v_{i+1}, \ldots, v_n) : V_i \to W
+  \]
+  is linear. 
+\end{definition}
+
+\begin{exercise}
+  Show that $V_1 \otimes \cdots \otimes V_n$ classifies multilinear maps out of $V_1 \times \cdots \times V_n$. More concretely, given any multilinear $m : V_1 \times \cdots \times V_n \to W$, show that there exists a unique linear map $f : V_1 \otimes \cdots \otimes V_n \to W$ such that $m(v_1, \ldots, v_n) = f(v_1 \otimes \cdots \otimes v_n)$. 
+  \[ \begin{tikzcd}
+      V_1 \times \cdots \times V_n \arrow{r}{m} \arrow{d}{\otimes} & W \\
+      V_1 \otimes \cdots \otimes V_n \arrow[dashed]{ru}[']{f}
+  \end{tikzcd} \]
+\end{exercise}
+
+As we have said earlier, if $V_1 = \cdots = V_n$, then there are additional properties we can impose. In particular, we shall consider symmetry and anti-symmetry. 
+
+\begin{definition}
+  Let $V$ and $W$ be vector spaces. A multilinear map $f : V^n \to W$ is said to be \textdef{symmetric}\index{symmetric map} if
+  \[
+    f(v_1, \ldots, v_n) = f(v_{\sigma(1)}, \ldots, v_{\sigma(n)})
+  \]
+  for all permutations $\sigma$ of $\{1, \ldots, n\}$ and $v_1, \ldots, v_n \in V$. 
+\end{definition}
+
+\begin{exercise}
+  Let $\alpha, \beta \in V^\ast$ be two linear functionals. Show that
+  \[
+    V \times V \to k; \quad (v, w) \mapsto \alpha(v) \beta(w)
+  \]
+  is symmetric if and only if $\alpha$ and $\beta$ are linearly dependent. 
+\end{exercise}
+
+In a similar way, let us define anti-symmetric, or alternating, maps. When $n = 2$, a map alternating should mean something like $f(v, w) = -f(w, v)$. For more variables, we need the notion of a signature of a permutation. 
+
+\begin{definition}
+  For $\sigma$ a permutation of the set $\{1, 2, \ldots, n\}$, we define its \textdef{signature}\index{signature} as
+  \[
+    \operatorname{sgn}(\sigma) = (-1)^{\# \{ (i, j) : 1 \le i < j \le n, \sigma(i) > \sigma(j) \}}.
+  \]
+\end{definition}
+
+\begin{exercise}
+  We say that a permutation $\tau$ of $\{1, \ldots, n\}$ is a \textdef{transposition}\index{transposition} if there exist $1 \le i < j \le n$ such that $\tau(i) = j$ and $\tau(j) = i$ and $\tau(k) = k$ for $k \neq i, j$. Show that every permutation can be written as a composition of transpositions.
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The signature is the parity of the number of transpositions needed to make a permutation}
+  If $\sigma$ is a permutation of $\{1, \ldots, n\}$ and $\tau$ is a transposition, show that $\operatorname{sgn}(\sigma \circ \tau) = -\operatorname{sgn}(\sigma)$. Deduce that if $\sigma$ is a composition of $m$ transpositions, then $\operatorname{sgn}(\sigma) = (-1)^m$. Show that $\operatorname{sgn}(\sigma_1 \circ \sigma_2) = \operatorname{sgn}(\sigma_1) \operatorname{sgn}(\sigma_2)$ for permutations $\sigma_1$ and $\sigma_2$ of $\{1, \ldots, n\}$. 
+\end{exercise}
+
+\begin{definition}
+  Let $V$ and $W$ be vector spaces. A multilinear map $f : V^n \to W$ is said to be \textdef{skew-symmetric}\index{skew-symmetric map} or \textdef{anti-symmetric}\index{anti-symmetric} or \textdef{alternating}\index{alternating} if
+  \[
+    f(v_1, \ldots, v_n) = 0
+  \]
+  for $v_1, \ldots, v_n \in V$ with $v_i = v_j$ for some $i < j$. 
+\end{definition}
+
+\begin{exercise}
+  Show that if $f : V^n \to W$ is an alternating map, then
+  \[
+    f(v_1, \ldots, v_i, \ldots, v_j, \ldots, v_n) = -f(v_1, \ldots, v_j, \ldots, v_i, \ldots, v_n).
+  \]
+  That is, switching two elements change the sign. (Hint: consider $f(\ldots, v_i + v_j, \ldots, v_i + v_j, \ldots)$.) Deduce that
+  \[
+    f(v_{\sigma(1)}, \ldots, v_{\sigma(n)}) = \operatorname{sgn}(\sigma) f(v_1, \ldots, v_n)
+  \]
+  for vectors $v_1, \ldots, v_n \in V$ and a permutation $\sigma$ of $\{1, \ldots, n\}$. 
+\end{exercise}
+
+But the condition $f(v_{\sigma(1)}, \ldots, v_{\sigma(n)}) = \operatorname{sgn}(\sigma) f(v_1, \ldots, v_n)$ does not imply that $f$ is alternating. If $k$ has characteristic $2$, that is if $2 = 0$ inside $k$, then $\operatorname{sgn}(\sigma) = 1$ for all $\sigma$ and thus there is no guarantee that $f(v, v) = 0$. On the other hand if $\operatorname{char} k \neq 2$, it is straightforward to see that the two conditions are equivalent. 
+
+\sectionline
+
+We are now ready to define the symmetric and exterior powers. 
+
+\begin{definition}
+  \slogan{A multilinear symmetric map is the same as a linear map from the symmetric power}
+  Let $V$ be a vector space. Suppose $S$ is a vector space along with a multilinear symmetric map $\cdot : V^d \to S$ such that for any other vector space $W$ and a multilinear symmetric map $s : V^d \to W$, there exists a unique linear map $f : S \to W$ such that $s = f \circ \cdot$. 
+  \[ \begin{tikzcd}
+      V^d \arrow{r}{s} \arrow{d}{\cdot} & W \\
+      S \arrow[dashed]{ru}[']{f}
+  \end{tikzcd} \]
+  Then we say that $S$ is the \textdef{symmetric power}\index{symmetric power}\index{vector space!symmetric power} of $V$, and write $S = \Sym^d V$. We also write $\cdot (v_1, \ldots, v_d) = v_1 \cdots v_d$, because permuting $v_1, \ldots, v_d$ does not change the product. 
+\end{definition}
+
+\begin{exercise}
+  Show that the symmetric power $\Sym^d V$ always exists. (Hint: Imitate the construction of the tensor product.) 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The monomials formed by a basis forms a basis of the symmetric power}
+  Let $\{v_i\}_{i \in I}$ be a basis of $V$, where we assume that there is a total ordering of $I$. (Feel free to assume that $I$ is finite.) Show that the set
+  \[
+    \{ v_{i_1} v_{i_2} \cdots v_{i_d} : i_1 \le \ldots \le i_d \}
+  \]
+  is a basis of $\Sym^d V$. (Hint: for linear independence, imitate the proof of Proposition~\ref{prop:3.1.basis_of_tensor_product}.)
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional vector space with dimension $\dim_k V = n$. Show that $\Sym^d V$ is finite-dimensional as well and that $\dim_k \Sym^d V = \binom{d+n-1}{d}$. 
+\end{exercise}
+
+The way to think about symmetric powers is as polynomials. For instance, let us consider $V = k^n$ with basis $\{e_1, \ldots, e_n\} \subseteq V$. The symmetric power $\Sym^d V$ will have basis
+\[
+  \{ e_1^{d_1} e_2^{d_2} \cdots e_n^{d_n} : d_i \ge 0 \text{ and } d_1 + d_2 + \cdots + d_n = d \} \subseteq \Sym^d V.
+\]
+That is, $\Sym^d V$ looks like the homogeneous total degree $d$ polynomials in the variables $e_1, \ldots, e_n$. This analogy can be pushed further. 
+
+\begin{definition}
+  Let $V$ be a vector space. We define the \textdef{symmetric algebra}\index{symmetric algebra} on $V$ as 
+  \[
+    \Sym^\bullet V = \bigoplus_{d = 0}^{\infty} \Sym^d V.
+  \]
+  (Here, $\Sym^0 V = k$ if you think over the definition carefully.)
+\end{definition}
+
+Then this is the direct sum of all the homogeneous polynomials, and therefore is like the space of all polynomials in the variables $e_1, \ldots, e_n$. A typical element in $\Sym^\bullet V$ will look like $1 + 2 e_2^2 + 3 e_1^2 e_3 - 2 e_1 e_4^2$. 
+
+We can even multiply elements in $\Sym^\bullet V$ together. Consider the linear map
+\[
+  \Sym^d V \otimes \Sym^e V \to \Sym^{d+e} V; \quad (v_{i_1} \cdots v_{i_d}, v_{j_1} \cdots v_{j_e}) \mapsto v_{i_1} \cdots v_{i_d} v_{j_1} \cdots v_{j_e}.
+\]
+This is well-defined, and is going to be the analogue of ``multiplication'' of polynomials. We then get an isomorphism
+\[
+  \{ \text{polynomials in the variables } e_1, \ldots, e_n \} \quad \longleftrightarrow \quad \Sym^\bullet k^n
+\]
+which not only is an isomorphism of vector spaces, but also preserves the ``multiplication'' structure. (A vector space with a multiplication structure is called an algebra, so this is an isomorphism of algebras.) 
+
+If $V$ is just a finite-dimensional vector space, without a canonical isomorphism to $k^n$, we can still talk about $\Sym^\bullet V$. But this symmetric algebra will not be identified with a polynomial algebra without choosing a basis for $V$. This can be a useful construction, for instance, in algebraic geometry. 
+
+\begin{exercise}
+  \slogan{The symmetric power is functorial}
+  Show that a linear map $f : V \to W$ induces linear maps $f^d : \Sym^d V \to \Sym^d W$ on each degree $d$. Also show that the map $f^\bullet : \Sym^\bullet V \to \Sym^\bullet W$ preserves multiplication. Show that this induced map behaves well with composition, i.e., if $g : W \to U$ is another linear map then $(g \circ f)^\bullet = g^\bullet \circ f^\bullet$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $0 \to V \to W \to U \to 0$ be an exact sequence. Is
+  \[
+    0 \to \Sym^d V \to \Sym^d W \to \Sym^d U \to 0
+  \]
+  necessarily exact? 
+\end{exercise}
+
+To us, the exterior power, classifying alternating maps, will be more important. The definition of the exterior power is almost identical to the definition of the symmetric power, except for that symmetric is replaced with alternating. 
+
+\begin{definition}
+  \slogan{A multilinear alternating map is the same as a linear map from the exterior power}
+  Let $V$ be a vector space. Suppose $E$ is a vector space along with a multilinear alternating map $\wedge : V^d \to E$ such that for any other vector space $W$ and a multilinear alternating map $a : V^d \to W$, there exists a unique linear map $f : E \to W$ such that $a = f \circ \wedge$. 
+  \[ \begin{tikzcd}
+      V^d \arrow{r}{a} \arrow{d}{\wedge} & W \\
+      E \arrow[dashed]{ru}[']{f}
+  \end{tikzcd} \]
+  Then we say that $E$ is the \textdef{exterior power}\index{exterior power}\index{vector space!exterior power} of $V$, and write $E = \extp^d V$. We also write $\wedge (v_1, \ldots, v_d) = v_1 \wedge \cdots \wedge v_d$. 
+\end{definition}
+
+\begin{exercise}
+  Show that the exterior power $\extp^d V$ always exists. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a vector space with basis $\{ v_i \}_{i \in I}$, and assume that $I$ is totally ordered. (Again, you can assume that $V$ is finite-dimensional.) Show that 
+  \[
+    \{ v_{i_1} \wedge v_{i_2} \wedge \cdots \wedge v_{i_d} : i_1 < i_2 < \cdots < i_d \}
+  \]
+  is a basis of $\extp^d V$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional vector space with $\dim_k V = n$. Show that $\extp^d V$ is finite-dimensional with dimension $\dim_k \extp^d V = \binom{n}{d}$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V = k^3$. The vector space $V$ has basis $\{e_1, e_2, e_3\}$, and the vector space $\extp^2 V$ has basis $\{e_1 \wedge e_2, e_2 \wedge e_3, e_3 \wedge e_1\}$. We then define a linear map, called the \textdef{Hodge star operator}\index{Hodge star operator}, as
+  \[
+    \star : \extp^2 V \to V; \quad e_1 \wedge e_2 \mapsto e_3, \quad e_2 \wedge e_3 \mapsto e_1, \quad e_3 \wedge e_1 \mapsto e_2.
+  \]
+  Show that for two vectors $v, w \in k^3$, their cross product $v \times w$ is equal to $\star(v \wedge w)$. (If you don't know what a cross product is, take this as a definition and compute the components of $v \times w$ in terms of $v_1, v_2, v_3$ and $w_1, w_2, w_3$.)
+\end{exercise}
+
+How should we think about the exterior power $\extp^d V$? The point of the exterior power is that there is some notion of orientation to it; if you switch two vectors, you flip the orientation and pick up a sign. The interpretation is that $\extp^d V$ is supposed to be a $d$-dimensional volume element in the vector space $V$. You can think of $v_1 \wedge \cdots \wedge v_d$ as the volume element corresponding to the $d$-dimensional parallelotope with $v_1, \ldots, v_d$ as sides. If two of these vectors are equal, the parallelotope becomes degenerate, and so the corresponding volume element becomes zero. If two vectors are switched, the orientation of the parallelotope is flipped and we get a minus sign. 
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \begin{scope}
+      \draw[fill=gray!30!white] (-1.5,-1) -- (1,-1) -- (1.5,1) -- (-1,1) -- cycle;
+      \fill (-1.5,-1) circle [radius=0.05];
+      \draw[thick,->] (-1.5,-1) -- (1,-1);
+      \draw[thick,->] (-1.5,-1) -- (-1,1);
+      \node[above] at (0,-1) {$v_1$};
+      \node[left] at (-1.25,0) {$v_2$};
+      \draw[->] (0,0) arc [radius=0.2, start angle=-150, end angle=150];
+      \node[below] at (0,-1.5) {$v_1 \wedge v_2$};
+    \end{scope}
+
+    \begin{scope}[shift={(6,-0.25)}]
+      \draw[fill=gray!40!white] (-1.5,-1) -- (-2.5,0) -- (-2,1.5) -- (-1,0.5) -- cycle;
+      \draw[fill=gray!20!white] (-1,0.5) -- (-2,1.5) -- (0.5,1.5) -- (1.5,0.5) -- cycle;
+      \draw[fill=gray!30!white] (-1.5,-1) -- (1,-1) -- (1.5,0.5) -- (-1,0.5) -- cycle;
+      \draw[dashed] (-2.5,0) -- (0,0) -- (0.5,1.5);
+      \draw[dashed] (0,0) -- (1,-1);
+      \fill (-1.5,-1) circle [radius=0.05];
+      \draw[thick,->] (-1.5,-1) -- (1,-1);
+      \draw[thick,->] (-1.5,-1) -- (-1,0.5);
+      \draw[thick,->] (-1.5,-1) -- (-2.5,0);
+      \node[above] at (0,-1) {$v_1$};
+      \node[left] at (-1.25,-0.25) {$v_2$};
+      \node[left] at (-2.25,-0.5) {$v_3$};
+      \node[below] at (-0.5,-1.5) {$v_1 \wedge v_2 \wedge v_3$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{Visualizing elements of $\extp^2 V$ and $\extp^3 V$. Orientation of a $3$-dimensional volume element is harder to describe geometrically.}
+  \label{fig:3.2.extp}
+\end{figure}
+
+Like with the symmetric powers, we can define multiplication between elements of exterior powers. Consider the linear map
+\[
+  \extp^d V \otimes \extp^e V \to \extp^{d+e} V; \quad (v_1 \wedge \cdots \wedge v_d, w_1 \wedge \cdots \wedge w_e) \mapsto v_1 \wedge \cdots \wedge v_d \wedge w_1 \wedge \cdots \wedge w_e.
+\]
+
+\begin{definition}
+  For a vector space $V$, we define its \textdef{exterior algebra}\index{exterior algebra} as the vector space
+  \[
+    \extp^\bullet V = \bigoplus_{d = 0}^\infty \extp^d V
+  \]
+  along with the multiplication maps defined above. (Here, $\extp^0 V = k$ if you go back to the definition.)
+\end{definition}
+
+For $\alpha \in \extp^d V$ and $\beta \in \extp^e V$, we shall simply denote by $\alpha \wedge \beta$ their product in $\extp^{d+e} V$. For instance, we can do computations like 
+\begin{align*}
+  (v_1 \wedge v_2 &- 2 v_2 \wedge v_3) \wedge (v_1 + v_3) \\
+  &= v_1 \wedge v_2 \wedge v_1 + v_1 \wedge v_2 \wedge v_3 - 2 v_2 \wedge v_3 \wedge v_1 - 2 v_2 \wedge v_3 \wedge v_3 \\
+  &= v_1 \wedge v_2 \wedge v_3 - 2 v_1 \wedge v_2 \wedge v_3 = -v_1 \wedge v_2 \wedge v_3. 
+\end{align*}
+for $d = 2$ and $e = 1$. 
+
+\begin{exercise}
+  \slogan{The exterior algebra is commutative up to a sign}
+  Let $\alpha \in \extp^d V$ and $\beta \in \extp^e V$. Show that $\alpha \wedge \beta = (-1)^{de} \beta \wedge \alpha$ as elements of $\extp^{d+e} V$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $d$ be an odd positive integer. Show that $\alpha \wedge \alpha = 0$ for every $\alpha \in \extp^d V$, even if $k$ has characteristic $2$ so that division by $2$ is not allowed.
+\end{exercise}
+
+\begin{exercise} \label{exer:3.2.linindepwedge}
+  Show that vectors $v_1, \ldots, v_d \in V$ are linearly independent if and only if $v_1 \wedge \cdots \wedge v_d \neq 0$ in $\extp^d V$. (Hint: Exercise~\ref{exer:2.7.basisbyextension}.) The geometric interpretation is that a parallelotope is degenerate if and only if the side vectors are linearly dependent. 
+\end{exercise}
+
+Of course, a linear map $f : V \to W$ induces a linear map
+\[
+  f^{\wedge d} : \extp^d V \to \extp^d W; \quad v_1 \wedge \cdots \wedge v_d \mapsto f(v_1) \wedge \cdots \wedge f(v_d).
+\]
+
+\begin{exercise}
+  \slogan{Exterior algebra is functorial}
+  Verify that if $f : V \to W$ and $g : W \to U$ are linear maps, then $g^{\wedge d} \circ f^{\wedge d} = (g \circ f)^{\wedge d}$. Also show that $f^{\wedge \bullet} : \extp^\bullet V \to \extp^\bullet W$ preserves multiplication. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Symmetric power and exterior power of a direct sum decomposes into bidegrees}
+  For vector spaces $V$ and $W$, find natural isomorphisms
+  \begin{align*}
+    \Sym^d (V \oplus W) &\cong \bigoplus_{i=0}^{d} \Sym^i V \otimes \Sym^{d-i} W, \\
+    \extp^d (V \oplus W) &\cong \bigoplus_{i=0}^{d} \extp^i V \otimes \extp^{d-i} W.
+  \end{align*}
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Exterior power of a dual is the dual of the exterior power}
+  For a finite-dimensional vector space $V$, show that the linear map
+  \begin{align*}
+    \extp^d V^\ast &\to (\extp^d V)^\ast; \\
+    \alpha_1 \wedge \cdots \wedge \alpha_d &\mapsto \biggl(v_1 \wedge \cdots \wedge v_d \mapsto \sum_{\sigma}^{} \operatorname{sgn}(\sigma) \alpha_1(v_{\sigma(1)}) \cdots \alpha_d(v_{\sigma(d)})\biggr)
+  \end{align*}
+  where $\sigma$ ranges over all permutations of $\{1, \ldots, d\}$, is well-defined and an isomorphism. Thus an element of $\extp^d V^\ast$ inputs a $d$-dimensional volume form and outputs a number. It can then be thought of as something that can measure volume. 
+\end{exercise}
+
+\section{The determinant}
+
+We finally get to define the determinant. Intuitively, the determinant measures the change of volume in the linear transformation. Let us look at an example. Consider the linear map $A : \mathbb{R}^2 \to \mathbb{R}^2$ defined by the matrix
+\[
+  A = \begin{bmatrix} 1 & -1 \\ -2 & 0 \end{bmatrix}.
+\]
+What this map does to the standard basis vectors is depicted in Figure~\ref{fig:3.3.determinant}. The area of the parallelogram defined by $e_1$ and $e_2$ gets orientation-reversed, and the area becomes twice. In fact, given any reasonable finite shape in $\mathbb{R}^2$, the map $A$ is going to reverse its orientation and double its volume. This suggests that the ``factor of volume change'' is some invariant of the map $A$ that does not depend on the choice of a basis. 
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \begin{scope}[scale=0.65]
+      \draw[help lines] (-3.5,-3.5) grid (3.5,3.5);     
+      \fill[gray!30!white] (0,0) rectangle (1,1);
+      \draw[->] (-4,0) -- (4,0);
+      \draw[->] (0,-4) -- (0,4);
+      \draw[thick, ->] (0,0) -- (1,0);
+      \draw[thick, ->] (0,0) -- (0,1);
+      \node[below] at (0.5,0) {$e_1$};
+      \node[left] at (0,0.5) {$e_2$};
+    \end{scope}
+
+    \begin{scope}[scale=0.65, shift={(10,0)}]
+      \begin{scope}
+	\clip (-3.5,-3.5) rectangle (3.5,3.5);
+	\foreach \t in {-4,-3,...,4} {
+	  \draw[help lines] (\t,-2*\t) ++(-10,0) -- ++(20,0);
+	}
+	\foreach \t in {-4,-3,...,4} {
+	  \draw[help lines] (-\t,0) ++(-4,8) -- ++(8,-16);
+	}
+      \end{scope}
+      \fill[gray!30!white] (0,0) -- (-1,0) -- (0,-2) -- (1,-2) -- cycle;
+      \draw[->] (-4,0) -- (4,0);
+      \draw[->] (0,-4) -- (0,4);
+      \draw[thick, ->] (0,0) -- (1,-2);
+      \draw[thick, ->] (0,0) -- (-1,0);
+      \node[right] at (0.5,-1) {$A e_1$};
+      \node[above] at (-0.5,0) {$A e_2$};
+    \end{scope}
+  \end{tikzpicture}
+  \caption{A linear map $\mathbb{R}^2 \to \mathbb{R}^2$: the map has determinant $-2$ because it doubles the volume and reverses orientation.}
+  \label{fig:3.3.determinant}
+\end{figure}
+
+\begin{definition}
+  \slogan{The determinant is the action on the top exterior power}
+  Consider a finite-dimensional vector space $V$ of dimension $\dim_k V = n$, and a linear map $f : V \to V$. Its $n$th exterior power $\extp^n V$ is a $1$-dimensional vector space, and
+  \[
+    f^{\wedge n} : \extp^n V \to \extp^n V
+  \]
+  is a linear map. Thus this map $f^{\wedge n}$ is just multiplication by some scalar in $k$. We define the \textdef{determinant}\index{determinant} of $f$ as the element $\det f \in k$ such that 
+  \[
+    f^{\wedge n}(\omega) = (\det f) \cdot \omega.
+  \]
+\end{definition}
+
+There are some obvious facts directly following from this definition. Let $f, g : V \to V$ be linear maps, where $V$ is a finite-dimensional vector space of dimension $n$. Then
+\[
+  \extp^n V \xrightarrow{f^{\wedge n} = \times (\det f)} \extp^n V \xrightarrow{g^{\wedge n} = \times (\det g)} \extp^n V
+\]
+and $g^{\wedge n} \circ f^{\wedge n} = (g \circ f)^{\wedge n}$ shows that
+\[
+  \det(g \circ f) = (\det g) (\det f).
+\]
+This should be intuitively clear, because $\det$ is supposed to tell you how volume changes under the linear map. 
+
+\begin{exercise} \label{exer:3.3.detfromcols}
+  \slogan{A linear map is invertible if and only if it has nonzero determinant}
+  Let $V$ be a finite-dimensional vector space with basis $v_1, \ldots, v_n$, and let $T : V \to V$ be a linear map.
+  \[
+    (T v_1) \wedge (T v_2) \wedge \cdots \wedge (T v_n) = (\det T) v_1 \wedge v_2 \wedge \cdots \wedge v_n.
+  \]
+  Using Exercise~\ref{exer:3.2.linindepwedge}, conclude that $T$ is an isomorphism (i.e., invertible) if and only if $\det T \neq 0$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $\sigma$ be a permutation of $\{1, 2, \ldots, n\}$, and consider the map $f : k^n \to k^n$ defined by $f(e_i) = e_{\sigma(i)}$. Show that $\det f = \operatorname{sgn}(\sigma)$. 
+\end{exercise}
+
+\begin{exercise} \label{exer:3.3.detofdual}
+  \slogan{The determinant of a map is the same as the determinant of its dual map}
+  Let $V$ be a finite-dimensional vector space, and let $f : V \to V$ be a linear map. Show that $\det(f) = \det(f^\ast)$. 
+\end{exercise}
+
+\begin{exercise}
+  Compute the determinant of the map $A : k^2 \to k^2$ given by the matrix
+  \[
+    A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}
+  \]
+  in terms of $a, b, c, d$. 
+\end{exercise}
+
+Now it would be nice to have a formula for the determinant of a general $n \times n$ matrix in terms of its entries. The purpose for looking for this formula is two-fold. Firstly, in terms of computations, it would be nice to have a general formula. If we ever get to do computations, such as checking that some identity holds, we could just write down the determinant, expand everything, and prove that the two sides are equal. Secondly, the mere existence of a formula is helpful from a theoretical perspective as well. If a formula that does not involve division exists, we could extend the definition to ``number systems without division''. If we find out that the formula is a polynomial, we find out that the set of matrices with nonzero determinant forms an algebraic variety, for instance. 
+
+Hence let us look for the formula. We write the $i$th column of an $n \times n$ matrix $A$ by $a_{\bullet i}$, so that $A$ looks like
+\[
+  A = \begin{bmatrix} \\ a_{\bullet 1} & \cdots & a_{\bullet n} \\ \, \end{bmatrix}.
+\]
+Another way to say this is $a_{\bullet i} = A e_i \in k^n$. But anyways, from Exercise~\ref{exer:3.3.detfromcols} applied to the standard basis vectors, we have
+\[
+  (\det A) e_1 \wedge \cdots \wedge e_n = (A e_1) \wedge \cdots \wedge (A e_n) = a_{\bullet 1} \wedge \cdots \wedge a_{\bullet n}. 
+\]
+Let us now expand the right hand side. We know, by definition, that $a_{\bullet j} = a_{1j} e_1 + \cdots + a_{nj} e_n$. So
+\begin{align*}
+  (\det A) (e_1 \wedge \cdots \wedge e_n) &= \biggl( \sum_{i_1=1}^{n} a_{i_1 1} e_{i_1} \biggr) \wedge \cdots \wedge \biggl( \sum_{i_n=1}^{n} a_{i_n n} e_{i_n} \biggr) \\
+  &= \sum_{i_1=1}^{n} \cdots \sum_{i_n=1}^{n} (a_{i_1 1} a_{i_2 2} \cdots a_{i_n n}) e_{i_1} \wedge \cdots \wedge e_{i_n}.
+\end{align*}
+We know that $e_{i_1} \wedge \cdots \wedge e_{i_n} = 0$ if any two of $i_1, \ldots, i_n$ are equal. Thus we may consider the sum as over $(i_1, i_2, \ldots, i_n)$ that is a permutation of $1, \ldots, n$. Then we can write
+\[
+  (\det A) (e_1 \wedge \cdots \wedge e_n) = \sum_{\sigma}^{} a_{\sigma(1) 1} a_{\sigma(2) 2} \cdots a_{\sigma(n) n} e_{\sigma(1)} \wedge e_{\sigma(2)} \wedge \cdots \wedge e_{\sigma(n)},
+\]
+where $\sigma$ runs over permutations of $\{1, \ldots, n\}$, i.e., bijective maps $\{1, \ldots, n\} \to \{1, \ldots, n\}$. But because taking $\wedge$ is alternating, we have $e_{\sigma(1)} \wedge \cdots \wedge e_{\sigma(n)} = \operatorname{sgn}(\sigma) e_1 \wedge \cdots \wedge e_n$. Therefore we get the following formula. 
+
+\begin{proposition}[Formula for the determinant] \index{determinant!formula}
+  For $A : k^n \to k^n$ a matrix, we have
+  \[
+    \det A = \sum_{\sigma}^{} \operatorname{sgn}(\sigma) a_{\sigma(1) 1} a_{\sigma(2) 2} \cdots a_{\sigma(n) n},
+  \]
+  where $\sigma$ runs over all permutations of $\{1, \ldots, n\}$. 
+\end{proposition}
+
+\begin{corollary}
+  The determinant of a matrix $A$ is an integer-coefficient polynomial in its entries $a_{ij}$. 
+\end{corollary}
+
+\begin{exercise}
+  Show that for any permutation $\sigma$, we have $a_{\sigma(1) 1} \cdots a_{\sigma(n) n} = a_{1 \sigma^{-1}(1)} \cdots a_{n \sigma^{-1}(n)}$. Deduce that the formula for the determinant can also be written as
+  \[
+    \det A = \sum_{\sigma}^{} \operatorname{sgn}(\sigma) a_{1 \sigma(1)} \cdots a_{n \sigma(n)}.
+  \]
+  Using the matrix interpretation of the dual (i.e., transpose, see Exercise~\ref{exer:2.8.transpose}), show that $\det A = \det A^\ast$. This is another proof of Exercise~\ref{exer:3.3.detofdual}.
+\end{exercise}
+
+\begin{exercise}
+  Try to prove $\det(g \circ f) = \det(g) \det(f)$ for linear maps $f, g : k^n \to k^n$, directly from the formula. This is going to be a nice combinatorial exercise.
+\end{exercise}
+
+\begin{exercise}
+  \slogan{In a map between short exact sequences, the determinant of the middle map is the product of the determinants of the side maps}
+  Let $V$ be a finite-dimensional vector space and let $f : V \to V$ be a linear map. Assume $W \subseteq V$ is a subspace satisfying $f(W) \subseteq W$. Let $g = f \vert_W : W \to W$ be the restriction of $f$ to $W$ and let $h : V/W \to V/W$ be the linear map defined by $[v] \mapsto [f(v)]$. (Check that this is well-defined.) Show that $\det(f) = \det(g) \det(h)$. (You can do this in two ways: abstractly, or by picking a basis and looking at the corresponding matrix.)
+
+  Here is another way to put the same statement: if $0 \to V \to W \to U \to 0$ is a short exact sequence of finite-dimensional vector spaces and $f_V : V \to V$, $f_W : W \to W$, $f_U : U \to U$ are linear maps making the following diagram commute, then $\det(f_W) = \det(f_V) \det(f_U)$. 
+  \[ \begin{tikzcd}
+      0 \arrow{r} & V \arrow{r} \arrow{d}{f_V} & W \arrow{r} \arrow{d}{f_W} & U \arrow{r} \arrow{d}{f_U} & 0 \\
+      0 \arrow{r} & V \arrow{r} & W \arrow{r} & U \arrow{r} & 0
+  \end{tikzcd} \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The coefficients of the characteristic polynomial are the traces of exterior powers}
+  Let $V$ be an $n$-dimensional vector space, and let $f : V \to V$ be a linear map. For any $c \in k$, show that
+  \[
+    \det(c \cdot \id + f) = \sum_{i=0}^{n} c^{n-i} \tr(f^{\wedge i} : \extp^i V \to \extp^i V).
+  \]
+  (Hint: picking a basis sometimes makes life much easier.)
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The determinant of a skew-symmetric matrix is the square of the Pfaffian}
+  Let $k$ be a field of characteristic $0$. Consider a matrix $A : k^{2n} \to k^{2n}$, and assume that the matrix $A$ satisfies $a_{ij} = -a_{ji}$, i.e., $A^\ast = -A$ as matrices. Define the \textdef{Pfaffian}\index{Pfaffian} as
+  \[
+    \operatorname{pf}(A) = \frac{1}{2^n n!} \sum_{\sigma}^{} \operatorname{sgn}(\sigma) a_{\sigma(1) \sigma(2)} a_{\sigma(3) \sigma(4)} \cdots a_{\sigma(2n-1) \sigma(2n)},
+  \]
+  where $\sigma$ runs over all permutations of $\{1, \ldots, 2n\}$. 
+  \begin{itemize}
+    \item[(a)] Show that if we define $\omega = \sum_{1 \le i < j \le 2n}^{} a_{ij} e_i \wedge e_j \in \extp^2 k^{2n}$, then
+      \[
+	\frac{1}{n!} \omega^{\wedge n} = \operatorname{pf}(A) e_1 \wedge e_2 \wedge \cdots \wedge e_{2n}.
+      \]
+    \item[(b)] Show that $\det(A) = \operatorname{pf}(A)^2$. 
+  \end{itemize}
+\end{exercise}
+
+\begin{exercise}
+  Let $A, B, C, D : k^n \times k^n$ be $n \times n$ matrices such that $CD = DC$. Show that either $\det D = 0$ or the determinant of the $2n \times 2n$ matrix
+  \[
+    M = \begin{bmatrix} A & B \\ C & D \end{bmatrix}
+  \]
+  is equal to $\det(AD - BC)$. (Hint: multiply and appropriate matrix $N$ on the right so that $\det N$ and $\det MN$ are easy to compute.) 
+\end{exercise}
+
+\begin{exercise}[Sylvester's determinant identity]
+  Let $V$ and $W$ be finite-dimensional vector spaces and $f : V \to W$ and $g : W \to V$ be matrices. Show that $\det(\id_V + g \circ f) = \det(\id_W + f \circ g)$. (Hint: pick bases so that $f$ and $g$ are represented by $n \times m$ and $m \times n$ matrices $F$ and $G$. We then want to show that $\det(I_m + GF) = \det(I_n + FG)$. Show that both sides are equal to the determinant of $[\begin{smallmatrix} I_n & F \\ -G & I_m \end{smallmatrix}]$.)
+\end{exercise}
+
+\begin{exercise}[J. R. Sylvester, 2000]
+  Let $A, B, C, D : k^n \times k^n$ be $n \times n$ matrices such that $CD = DC$. Show that the determinant of the $2n \times 2n$ matrix
+  \[
+    M = \begin{bmatrix} A & B \\ C & D \end{bmatrix}
+  \]
+  is equal to $\det(AD - BC)$. (Hint: Show that the identity for $M = [\begin{smallmatrix} A & B \\ C & (D + xI) \end{smallmatrix}]$ as a polynomial in $x$. Here, the determinant is a polynomial, so everything should be a polynomial in the variable $x$ and coefficients in $k$.)
+\end{exercise}
+
+\section{Computing the inverse matrix} \label{sec:3.4}
+
+With our discussion of the determinant, we can now devise a formula for the inverse matrix. For a finite-dimensional vector space $V$, we have shown in Exercise~\ref{exer:3.3.detfromcols} that a linear map $f : V \to V$ is an isomorphism (i.e., invertible) if $\det(f) \neq 0$. For $V = k^2$, this is reflected in the formula for the inverse matrix
+\[
+  A^{-1} = \frac{1}{ad-bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix} \quad \text{ where } A = \begin{bmatrix} a & b \\ c & d \end{bmatrix},
+\]
+because $\det(A) = ad - bc$ appears in the denominator. 
+
+\begin{definition}
+  Consider a set $S \subseteq \{1, 2, \ldots, n\}$ and write $S = \{s_1, \ldots, s_a\}$ where $a = \lvert S \rvert$ and $s_1 < \cdots < s_a$. We define the linear maps
+  \[
+    \iota_S : k^a \to k^n; \quad (x_1, \ldots, x_a) \mapsto x_1 e_{s_1} + \cdots + x_a e_{s_a} = (\ldots, 0, x_1, 0, \ldots)
+  \]
+  and
+  \[
+    \pi_S : k^n \to k^a; \quad (x_1, \ldots, x_n) \mapsto x_{s_1} e_1 + \cdots + x_{s_a} e_a = (x_{s_1}, \ldots, x_{s_a}).
+  \]
+\end{definition}
+
+\begin{definition}
+  For a matrix $M : k^n \to k^m$ and subsets $S \subseteq \{1, \ldots, m\}$ and $T \subseteq \{1, \ldots, n\}$, we define the \textdef{minor}\index{minor} of $A$ with respect to $S$ and $T$ by
+  \[
+    M_{ST} = \pi_S \circ M \circ \iota_T : k^{\lvert T \rvert} \to k^{\lvert S \rvert}.
+  \]
+  If $S = \{1, \ldots, m\} \setminus \{i\}$ and $T = \{1, \ldots, n\} \setminus \{j\}$, we will also write
+  \[
+    M_{ST} = M_{\hat{i} \hat{j}}.
+  \]
+  The hat means that that index is missing. 
+\end{definition}
+
+\begin{exercise}
+  If $S = \{s_1, \ldots, s_a\}$ and $T = \{t_1, \ldots, t_b\}$ with $s_1 < \cdots < s_a$ and $t_1 < \cdots < t_b$, show that
+  \[
+    M_{ST} = \begin{bmatrix} m_{s_1 t_1} & m_{s_1 t_2} & \cdots & m_{s_1 t_b} \\ m_{s_2 t_1} & m_{s_2 t_2} & \cdots & m_{s_2 t_b} \\ \vdots & \vdots & \ddots & \vdots \\ m_{s_a t_1} & m_{s_a t_2} & \cdots & m_{s_a t_b} \end{bmatrix}.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Rank of a matrix is the maximal size of an invertible minor}
+  Let $V$ be a finite-dimensional vector space of dimension $m$. 
+  \begin{itemize}
+    \item[(a)] For an injective linear map $f : V \hookrightarrow k^n$, show that there exists a subset $S \subseteq \{1, \ldots, n\}$ with $\lvert S \rvert = m$ such that $\pi_S \circ f : V \to k^m$ is an isomorphism. 
+    \item[(b)] For a surjective linear map $f : k^n \twoheadrightarrow V$, show that there exists a subset $S \subseteq \{1, \ldots, n\}$ with $\lvert S \rvert = m$ such that $f \circ \iota_S : k^m \to V$ is an isomorphism. 
+    \item[(c)] Consider a linear map $M : k^n \to k^m$. Show that the rank of $M$ is equal to the largest integer $r$ such that there exist subsets $S \subseteq \{1, \ldots, m\}$ and $T \subseteq \{1, \ldots, n\}$ with $\lvert S \rvert = \lvert T \rvert = r$ and $M_{ST}$ an isomorphism. 
+  \end{itemize}
+\end{exercise}
+
+Our goal is to find the inverse matrix, and let us think about what this means. Consider a matrix $A : k^n \to k^n$, and assume it is an isomorphism. Let us look at the rows of $A^{-1}$, which we will denote by $\alpha_i$. 
+\[
+  A^{-1} = \begin{bmatrix} & \alpha_{1} & \, \\ & \vdots \\ & \alpha_n \end{bmatrix}
+\]
+These rows $\alpha_i$ are elements in $(k^n)^\ast$, and if we plug in the columns $A e_i = a_{\bullet i}$ of $A$, from the identity $A^{-1} A = I$ it follows that
+\[
+  \alpha_i (a_{\bullet j}) = \begin{cases} 1 & j = i \\ 0 & j \neq i. \end{cases}
+\]
+That is, $\alpha_i$ is a linear functional on $k^n$ that sends $a_{\bullet i}$ to $1$ and all other $a_{\bullet j}$ to $0$. What function can this possibly be? It is immediate that
+\[
+  k^n \to \extp^n k^n; \quad v \mapsto a_{\bullet 1} \wedge \cdots \wedge a_{\bullet (i-1)} \wedge v \wedge a_{\bullet (i+1)} \wedge \cdots \wedge a_{\bullet n}
+\]
+sends $a_{\bullet j}$ to $0$ if $j \neq i$, and sends $a_{\bullet i}$ to $a_{\bullet 1} \wedge \cdots \wedge a_{\bullet n} = (A e_1) \wedge \cdots \wedge (A e_n) = \det(A) e_1 \wedge \cdots \wedge e_n$. So the functional $\alpha_i$ should satisfy
+\[
+  \det(A) \alpha_i(v) e_1 \wedge \cdots \wedge e_n = a_{\bullet 1} \wedge \cdots \wedge a_{\bullet (i-1)} \wedge v \wedge a_{\bullet (i+1)} \wedge \cdots \wedge a_{\bullet n}.
+\]
+
+Let's describe this in a more concrete way. In particular, let us plug in $v = e_j$ and see what happens. We have
+\begin{align*}
+  \alpha_i(e_j) e_1 \wedge \cdots \wedge e_n &= \frac{1}{\det(A)} a_{\bullet 1} \wedge \cdots \wedge a_{\bullet (i-1)} \wedge e_j \wedge a_{\bullet (i+1)} \cdots \wedge a_{\bullet n} \\
+  &= \frac{(-1)^{j-1}}{\det(A)} e_j \wedge a_{\bullet 1} \wedge \cdots \wedge a_{\bullet (i-1)} \wedge a_{\bullet (i+1)} \wedge \cdots \wedge a_{\bullet n}
+\end{align*}
+and so 
+\begin{align*}
+  \alpha_i(e_j) {}& e_j \wedge e_1 \wedge \cdots \wedge e_{j-1} \wedge e_{j+1} \wedge \cdots \wedge e_n \\
+  &= \frac{(-1)^{i+j}}{\det(A)} e_j \wedge a_{\bullet 1} \wedge \cdots \wedge a_{\bullet (i-1)} \wedge a_{\bullet (i+1)} \wedge \cdots \wedge a_{\bullet n}.
+\end{align*}
+But on the right hand side, there's an $e_j$ among the wedges, so we get to ignore all the $e_j$ components of $a_{\bullet l}$. This means that we are looking at $a_{\bullet l}$ as elements in $k^n / \vspan(e_j)$, under the projection map $\pi_{\hat{j}}$. This shows that
+\begin{align*}
+  e_j \wedge {}& a_{\bullet 1} \wedge \cdots \wedge a_{\bullet (i-1)} \wedge a_{\bullet (i+1)} \wedge \cdots \wedge a_{\bullet n} \\
+  &= (\det A_{\hat{j} \hat{i}}) e_j \wedge e_1 \wedge \cdots \wedge e_{j-1} \wedge e_{j+1} \wedge \cdots \wedge e_n.
+\end{align*}
+This immediately gives the formula for $A^{-1}$. By definition, the $i$th row $j$th column entry of $A^{-1}$ is $\alpha_i(e_j)$, which is
+\[
+  \alpha_i(e_j) = \frac{(-1)^{i+j}}{\det A} \det A_{\hat{j}\hat{i}}
+\]
+
+\begin{theorem}[Cramer's rule] \index{Cramer's rule} \index{inverse matrix}
+  \slogan{The inverse matrix is the matrix of determinants of minors, divided by the determinant}
+  The inverse matrix of $A : k^n \to k^n$ is given by
+  \[
+    A^{-1} = \frac{1}{\det A} \begin{bmatrix} \det A_{\hat{1}\hat{1}} & -\det A_{\hat{2}\hat{1}} & \cdots & (-1)^{n+1} \det A_{\hat{n}\hat{1}} \\ -\det A_{\hat{1}\hat{2}} & \det A_{\hat{2}\hat{2}} & \cdots & (-1)^{n+2} \det A_{\hat{n}\hat{2}} \\ \vdots & \vdots & \ddots & \vdots \\ (-1)^{n+1} \det A_{\hat{1}\hat{n}} & (-1)^{n+2} \det A_{\hat{2}\hat{n}} & \cdots & \det A_{\hat{n}\hat{n}} \end{bmatrix}.
+  \]
+\end{theorem}
+
+In particular, for $n = 2$ we immediately recover
+\[
+  \begin{bmatrix} a & b \\ c & d \end{bmatrix}^{-1} = \frac{1}{ad-bc} \begin{bmatrix} d & -b \\ -c & a \end{bmatrix}.
+\]
+
+\begin{corollary}
+  There is a matrix $\operatorname{adj}(A)$ whose entries are integer-coefficient polynomials in the entries of $A$, such that
+  \[
+    \operatorname{adj}(A) A = A \operatorname{adj}(A) = \det(A) I.
+  \]
+\end{corollary}
+
+This matrix $\operatorname{adj}(A)$ is called the \textdef{adjugate}\index{adjugate} of $A$. It is clear from the construction that if $A$ is $n \times n$, then all the entries of $\operatorname{adj}(A)$ are homogeneous of degree $n-1$ in the entries of $A$. 
+
+\begin{exercise}
+  From Cramer's rule deduce that
+  \[
+    \det A = \sum_{j=1}^{n} (-1)^{i+j} a_{ij} \det A_{\hat{i}\hat{j}}.
+  \]
+  for every fixed $i$. Give another proof of this formula by directly using the formula for the determinant. 
+\end{exercise}
+
+There is another way of computing the inverse matrix. Suppose you want to compute $A^{-1}$, or even $\det A$ for a given $n \times n$ matrix. If you decide to use the explicit formula for the determinant you would already need to add $n!$ terms together. If, say $n = 30$, we need to add $30! \approx 2.65 \times 10^{32}$ terms. This is clearly impractical. 
+
+\begin{definition}
+  Let $A$ be an $m \times n$ matrix, and consider the rows $a_{i \bullet}$ of $A$. The following operations are called \textdef{elementary row operations}\index{elementary row operation} on $A$:
+  \begin{itemize}
+    \item[(i)] Switching rows---switch $a_{i\bullet}$ and $a_{j\bullet}$ so that $a_{i\bullet}^\prime = a_{j\bullet}$ and $a_{j\bullet}^\prime = a_{i\bullet}$ for $i \neq j$. 
+    \item[(ii)] Multiplying rows---multiply $a_{i\bullet}$ by a nonzero constant $c \in k^\times$ so that $a_{i\bullet}^\prime = c a_{i\bullet}$.
+    \item[(iii)] Adding rows---add $a_{j\bullet}$ times a constant $c \in k$ to $a_{i\bullet}$ so that $a_{i\bullet}^\prime = a_{i\bullet} + c a_{j\bullet}$. 
+  \end{itemize}
+\end{definition}
+
+The definition of the elementary row operations is supposed to be that they are reversible operations. If we switch the $i$th and $j$th row, we can switch them back again. If we multiply a row by a nonzero constant $c$, multiplying it by $c^{-1}$ brings it back to the original row. If we add $c$ times the $j$th row to the $i$th row, adding $-c$ times the $j$th row to the $i$th row, we recover the original $i$th row. 
+
+\begin{definition}
+  We define the \textdef{elementary matrices}\index{elementary matrix} as 
+  \begin{itemize}
+    \item $\displaystyle E^{(1)}_{i,j} = \left[\begin{smallmatrix} 1 & & & & & & & \\ & \ddots & & & & & & \\ & & 0 & & 1 & & \\ & & & \ddots & & & & \\ & & 1 & & 0 & & \\ & & & & & & \ddots & \\ & & & & & & & 1\end{smallmatrix}\right]$,
+    \item $\displaystyle E^{(2)}_{i}(c) = \left[\begin{smallmatrix} 1 & & & & & & \\ & \ddots & & & & & \\ & & 1 & & & & \\ & & & c & & & \\ & & & & 1 & & \\ & & & & & \ddots & \\ & & & & & & 1\end{smallmatrix}\right]$,
+    \item $\displaystyle E^{(3)}_{i,j}(c) = \left[\begin{smallmatrix} 1 & & & & & & & \\ & \ddots & & & & & & \\ & & 1 & & c & & & \\ & & & \ddots & & & & \\ & & & & 1 & & \\ & & & & & & \ddots & \\ & & & & & & & 1 \end{smallmatrix}\right]$.
+  \end{itemize}
+\end{definition}
+
+\begin{exercise}
+  \slogan{Elementary row operation is multiplication on the left by an elementary matrix}
+  Show that the $m$th elementary row operation is the same as changing the matrix $A$ to some $E^{(m)} A$. That is, elementary row operations are just multiplying elementary matrices on the left. 
+\end{exercise}
+
+\begin{exercise}
+  Show that $\det E_{ij}^{(1)} = -1$, $\det E_{i}^{(2)}(c) = c$, and $\det E_{ij}^{(3)}(c) = 1$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Inverses of elementary matrices are elementary matrices}
+  Show that $(E_{ij}^{(1)})^{-1} = E_{ij}^{(1)}$, $(E_{i}^{(2)}(c))^{-1} = E_i^{(2)}(c^{-1})$, and $(E_{ij}^{(3)}(c))^{-1} = E_{ij}^{(3)}(-c)$. 
+\end{exercise}
+
+So elementary matrices have simple formulas for determinants and inverses. This means that finding the determinant or inverse of $EA$ is almost equally hard as finding the determinant or inverse of $A$, because
+\[
+  \det(EA) = \det(E) \det(A), \quad (EA)^{-1} = A^{-1} E^{-1}.
+\]
+The idea is that if we can make $A$ into a very simple form through elementary row operations, i.e., by multiplying elementary matrices on the left, then we would be able to backtrack the process and compute the determinant and inverse of $A$. 
+
+We are now going to describe two algorithms, together which is called \textdef{Gaussian elimination}\index{Gaussian elimination}. The idea is that we may simplify a matrix by using elementary row operations. Let us call the following algorithm $\mathsf{Alg1}$. 
+\begin{itemize}
+  \item[1.] Look at the first column $a_{\bullet 1}$. If this is a zero vector, no elementary row operation can change this column, so move to the next column.
+  \item[2.] If this column is not all zero, we would like to make sure that $a_{11}$ is nonzero. In order to do this, pick any $j$ such that $a_{j1} \neq 0$ and switch the $1$st and $j$th row. 
+  \item[3.] Divide the $1$st row by $a_{11}$ so that after this step $a_{11} = 1$. 
+  \item[4.] For each $j > 1$, subtract $a_{j1}$ times the $1$st row from the $j$th row. After this step, we will have $a_{j1} = 0$ for $j > 1$. Now we won't deal with the $1$st row anymore, so ignore it from now on, and move to the next column. 
+  \item[5.] Repeat the process until you get to the last column.
+\end{itemize}
+Maybe I have done a terrible job of explaining the algorithm, so I included an example of a matrix processed under $\mathsf{Alg1}$ in Figure~\ref{fig:3.4.Alg1}.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+    \def\x{5}
+    \def\y{-2.3}
+    \node at (0,0) {$\begin{bmatrix} 2 & -2 & 0 & 2 \\ -3 & 3 & 0 & -1 \\ 2 & -1 & 3 & 0 \end{bmatrix}$};
+    \node at (\x,0) {$\begin{bmatrix} 1 & -1 & 0 & 1 \\ -3 & 3 & 0 & -1 \\ 2 & -1 & 3 & 0 \end{bmatrix}$};
+    \node at (2*\x,0) {$\begin{bmatrix} 1 & -1 & 0 & 1 \\ 0 & 0 & 0 & 2 \\ 2 & -1 & 3 & 0 \end{bmatrix}$};
+    \node at (0,\y) {$\begin{bmatrix} 1 & -1 & 0 & 1 \\ 0 & 0 & 0 & 2 \\ 0 & 1 & 3 & -2 \end{bmatrix}$};
+    \node at (\x,\y) {$\begin{bmatrix} 1 & -1 & 0 & 1 \\ 0 & 1 & 3 & -2 \\ 0 & 0 & 0 & 2 \end{bmatrix}$};
+    \node at (2*\x,\y) {$\begin{bmatrix} 1 & -1 & 0 & 1 \\ 0 & 1 & 3 & -2 \\ 0 & 0 & 0 & 1 \end{bmatrix}$};
+    \foreach \t in {0,\y} {
+      \draw[->] (0.35*\x,\t) -- (0.65*\x,\t);
+      \draw[->] (1.35*\x,\t) -- (1.65*\x,\t);
+    }
+    \node[above] at (0.5*\x,0) {$E_{1}^{(2)}(\frac{1}{2})$};
+    \node[above] at (1.5*\x,0) {$E_{2,1}^{(3)}(3)$};
+    \node[above] at (1*\x,0.6*\y) {$E_{3,1}^{(3)}(-2)$};
+    \node[above] at (0.5*\x,\y) {$E_{2,3}^{(1)}$};
+    \node[above] at (1.5*\x,\y) {$E_{3}^{(2)}(\frac{1}{2})$};
+    \draw[->] (2*\x,0.3*\y) -- (2*\x,0.6*\y) -- (0,0.6*\y) -- (0,0.7*\y);
+  \end{tikzpicture}
+  \caption{Example of a $3 \times 4$ matrix going through $\mathsf{Alg1}$}
+  \label{fig:3.4.Alg1}
+\end{figure}
+
+\begin{exercise}
+  \slogan{Alg1 puts a matrix in row echelon form}
+  Let $A$ be an $m \times n$ matrix, and let $B = (b_{ij})$ be the result when $\mathsf{Alg1}$ is run on $A$. Show that there exist integers $1 \le n_1 < \cdots < n_k \le n$ with $k \le m$ such that 
+  \begin{itemize}
+    \item[(i)] $b_{i n_i} = 1$ for all $1 \le i \le k$, and 
+    \item[(ii)] $b_{i x} = 0$ when $x < n_i$ or $i > k$. 
+  \end{itemize}
+  A matrix in this form is sometimes said to be in \textdef{row echelon form}\index{row echelon form}. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Elementary row operations preserve the rank}
+  Let $A$ be an $m \times n$ matrix, and let $E$ be an $m \times m$ elementary matrix. Show that $\rank(EA) = \rank(A)$. Conclude that $\rank(A)$ is the number of nonzero rows when $A$ is made into a row echelon form by $\mathsf{Alg1}$. 
+\end{exercise}
+
+Actually, we can further simplify the matrix by using the $1$'s we have obtained to cancel out all the terms above it. Consider the following algorithm, which we call $\mathsf{Alg2}$. 
+
+\begin{enumerate}
+  \item[1.] Start from the second row, with first nonzero entry $a_{2j} = 1$. 
+  \item[2.] Cancel out the entry $a_{1j}$ by adding $-a_{1j}$ times the second row to the first row. 
+  \item[3.] Move to the next row, whose first nonzero entry is $a_{3j^\prime} = 1$. 
+  \item[4.] Again, cancel out the entries $a_{1j^\prime}$ and $a_{2j^\prime}$ by adding the third row times a constant to the first and second rows. 
+  \item[5.] Repeat the process until we get to the last nonzero row. 
+\end{enumerate}
+Again, as an example, I have run this algorithm on the result of Figure~\ref{fig:3.4.Alg1} in Figure~\ref{fig:3.4.Alg2}.
+
+\begin{figure}[ht]
+  \centering
+  \begin{tikzpicture}
+    \def\x{5}
+    \def\y{-2.3}
+    \node at (0,0) {$\begin{bmatrix} 1 & -1 & 0 & 1 \\ 0 & 1 & 3 & -2 \\ 0 & 0 & 0 & 1 \end{bmatrix}$};
+    \node at (\x,0) {$\begin{bmatrix} 1 & 0 & 3 & -1 \\ 0 & 1 & 3 & -2 \\ 0 & 0 & 0 & 1 \end{bmatrix}$};
+    \node at (0,\y) {$\begin{bmatrix} 1 & 0 & 3 & 0 \\ 0 & 1 & 3 & -2 \\ 0 & 0 & 0 & 1 \end{bmatrix}$};
+    \node at (\x,\y) {$\begin{bmatrix} 1 & 0 & 3 & 0 \\ 0 & 1 & 3 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix}$};
+    \foreach \t in {0,\y} {
+      \draw[->] (0.35*\x,\t) -- (0.65*\x,\t);
+    }
+    \node[above] at (0.5*\x,0) {$E_{1,2}^{(3)}(1)$};
+    \node[above] at (0.5*\x,0.6*\y) {$E_{1,3}^{(3)}(1)$};
+    \node[above] at (0.5*\x,\y) {$E_{2,3}^{(3)}(2)$};
+    \draw[->] (\x,0.3*\y) -- (\x,0.6*\y) -- (0,0.6*\y) -- (0,0.7*\y);
+  \end{tikzpicture}
+  \caption{Example of a $3 \times 4$ matrix going through $\mathsf{Alg2}$}
+  \label{fig:3.4.Alg2}
+\end{figure}
+
+By running $\mathsf{Alg1}$ and $\mathsf{Alg2}$ on the given matrix, I have shown that
+\begin{align*}
+  \begin{bmatrix} 1 & 0 & 3 & 0 \\ 0 & 1 & 3 & 0 \\ 0 & 0 & 0 & 1 \end{bmatrix} &= E_{2,3}^{(3)}(2) \cdot E_{1,3}^{(3)}(1) \cdot E_{1,2}^{(3)}(1) \cdot E_{3}^{(2)}(\tfrac{1}{2}) \\
+  &\qquad \cdot E_{2,3}^{(1)} \cdot E_{3,1}^{(3)}(-2) \cdot E_{2,1}^{(3)}(3) \cdot E_1^{(2)}(\tfrac{1}{2}) \cdot \begin{bmatrix} 2 & -2 & 0 & 2 \\ -3 & 3 & 0 & -1 \\ 2 & -1 & 3 & 0 \end{bmatrix}.
+\end{align*}
+If we run $\mathsf{Alg1}$ and $\mathsf{Alg2}$ on a square matrix, and the resulting matrix happens to be the identity matrix, then we would get $I = E_1 \cdots E_n \cdot A$, and then $E_1 \cdots E_n$ will be the inverse of $A$. 
+
+\begin{exercise}
+  \slogan{Gaussian elimination puts a matrix in row reduced echelon form}
+  Let $A$ be an $m \times n$ matrix, and let $B = (b_{ij})$ be the result when $\mathsf{Alg1}$ and then $\mathsf{Alg2}$ are run on $A$. Show that there exist integers $1 \le n_1 < \cdots < n_k \le n$ with $k \le m$ such that 
+  \begin{enumerate}
+    \item[(i)] $b_{i n_i} = 1$ for $1 \le i \le k$,
+    \item[(ii)] $b_{i x} = 0$ for $x < n_i$ or $i > k$, and
+    \item[(iii)] $b_{x n_i} = 0$ for $1 \le i \le k$ and $x \neq n_i$.
+  \end{enumerate}
+  A matrix in this form is said to be in \textdef{reduced row echelon form}\index{reduced row echelon form}. 
+\end{exercise}
+
+\begin{exercise}
+  Let $A$ be an invertible $n \times n$ matrix. Show that the result of $\mathsf{Alg1}$ and $\mathsf{Alg2}$ run on $A$ is the $n \times n$ identity matrix $I$. Use this to show that the following algorithm calculates the inverse matrix of $A$:
+  \begin{enumerate}
+    \item[1.] First consider the $n \times 2n$ matrix $\tilde{A} = \begin{bmatrix} A & I \end{bmatrix}$ defined by putting the $n \times n$ identity matrix on the right side of $A$.
+    \item[2.] Run $\mathsf{Alg1}$ and then $\mathsf{Alg2}$ on $\tilde{A}$. 
+    \item[3.] Discard the first $n$ columns to get an $n \times n$ matrix. 
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Doing Gaussian elimination on an augmented matrix solves a linear equation}
+  Let $A$ be an invertible $n \times n$ matrix, and let $b \in k^n$ be an $n \times 1$ column vector. Show that the following algorithm solves the equation $Ax = b$:
+  \begin{enumerate}
+    \item[1.] First consider the $n \times (n+1)$ matrix $\tilde{A} = \begin{bmatrix} A & b \end{bmatrix}$ defined by augmenting $A$ with the $n \times 1$ vector $b$ to the right. 
+    \item[2.] Run $\mathsf{Alg1}$ and then $\mathsf{Alg2}$ on $\tilde{A}$. 
+    \item[3.] Take the $(n+1)$th column. 
+  \end{enumerate}
+\end{exercise}
+

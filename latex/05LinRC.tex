@@ -1,0 +1,980 @@
+\chapter[Linear algebra over R and C]{Linear algebra over $\mathbb{R}$ and $\mathbb{C}$} \label{cha:LinRC}
+
+When the base field is $k = \mathbb{R}$ or $k = \mathbb{C}$, we can do analysis in the vector spaces. Well, not really hard analysis like differentiation or integration, but stuff like comparing sizes of numbers or taking the supremum. When we mix linear algebra with a bit of analysis, we get interesting consequences. 
+
+In this chapter, we will only deal with finite-dimensional vector spaces. There is a theory of infinite-dimensional topological vector spaces, and many of the things we shall discuss will be generalizable to that case. But we will not worry about such spaces. If you are interested in the infinite-dimensional case, go and study functional analysis. You will deal with spaces like the vector space of continuous functions $[0, 1] \to \mathbb{R}$. 
+
+\section{A bit of analysis}
+
+Given two real numbers, we can compare them, and so there is a notion of smallness. 
+
+\begin{definition}
+  Let $\{a_n\}_{n \ge 0}$ be an infinite sequence of real numbers. We say that its \textdef{limit}\index{limit} is $L$ if for every $\epsilon > 0$, there exists a sufficiently large $N_\epsilon > 0$ such that
+  \[
+    \lvert a_n - L \rvert < \epsilon
+  \]
+  for all $n \ge N_\epsilon$. In this case, we write
+  \[
+    \lim_{n \to \infty} a_n = L.
+  \]
+\end{definition}
+
+Of course, some sequences do not have limits. For instance, $a_n = (-1)^n$ does not have a limit. But if a limit exists, it is unique. 
+
+\begin{exercise}
+  \slogan{Limits commute with termwise sums}
+  Show that if $\lim_{n \to \infty} a_n = a$ and $\lim_{n \to \infty} b_n = b$, then $\lim_{n \to \infty} (a_n + b_n) = a + b$. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Limits commute with termwise products}
+  Show that if $\lim_{n \to \infty} a_n = a$ and $\lim_{n \to \infty} b_n = b$, then $\lim_{n \to \infty} (a_n b_n) = a b$. 
+\end{exercise}
+
+It is a sort of definition that the real numbers are complete. 
+
+\begin{definition}
+  A \textdef{Cauchy sequence}\index{Cauchy sequence} is a sequence of real numbers $\{a_n\}_{n \ge 0}$ such that for any $\epsilon > 0$, there exists a sufficiently large $N_\epsilon > 0$ such that
+  \[
+    \lvert a_n - a_m \rvert < \epsilon
+  \]
+  for all $n, m \ge N_\epsilon$. 
+\end{definition}
+
+\begin{theorem}[Completeness of $\mathbb{R}$]
+  \slogan{Cauchy sequences converge}
+  Every Cauchy sequence in $\mathbb{R}$ has a limit. 
+\end{theorem}
+
+\begin{exercise}
+  \slogan{Bounded monotone sequences have limits}
+  Let $a_0, a_1, \ldots$ be a bounded nondecreasing sequence of real numbers. In other words, $a_i \le a_{i+1}$ for all $i \ge 0$, and there exists a universal constant $C$ such that $a_i \le C$ for all $i \ge 0$. Show that the limit $\lim_{n \to \infty} a_n$ exists. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Bounded sets have supremums}
+  Let $S \subseteq \mathbb{R}$ be a nonempty subset such that there exists a constant $C$ such that $x < C$ for all $x \in S$. Show that there exists a real number $M$ such that
+  \begin{enumerate}
+    \item[(i)] $x \le M$ for all $x \in S$,
+    \item[(ii)] for any $M^\prime < M$, there exists an $x \in S$ such that $x > M^\prime$. 
+  \end{enumerate}
+  Such $M$ is called the \textdef{supremum}\index{supremum} of $S$ and we write $M = \sup S$. 
+\end{exercise}
+
+\sectionline
+
+We have thus defined the limit of a sequence of real numbers. Let us now define a limit of vectors. 
+
+\begin{definition}
+  Let $\{v_k\}_{k \ge 0}$ be a sequence of vectors in $\mathbb{R}^n$. Write $v_k = (v_{k,1}, \ldots, v_{k,n}) \in \mathbb{R}^n$. We say that the \textdef{limit}\index{limit} of the sequence is $x = (x_1, \ldots, x_n) \in \mathbb{R}^n$ if
+  \[
+    x_i = \lim_{k \to \infty} v_{k,i}
+  \]
+  and all the limits exist. In this case, we write
+  \[
+    x = \lim_{k \to \infty} v_k.
+  \]
+\end{definition}
+
+\begin{exercise}
+  Consider $\{z_k\}_{k \ge 0}$ be a sequence of complex numbers. Show that the following are equivalent:
+  \begin{enumerate}
+    \item[(1)] When $\mathbb{C}$ is considered as a real vector space, $\lim_{k \to \infty} z_k = z$.
+    \item[(2)] For every $\epsilon > 0$, there exists a sufficiently large $N_\epsilon > 0$ such that $\lvert z_n - z \rvert < \epsilon$ for all $n > N_\epsilon$. 
+  \end{enumerate}
+\end{exercise}
+
+But what about in general vector spaces that are not canonically isomorphic to $\mathbb{R}^n$? 
+
+\begin{proposition} \label{prop:5.1.linear_continuous}
+  \slogan{Limits commute with linear maps}
+  Let $T : \mathbb{R}^n \to \mathbb{R}^m$ be an $\mathbb{R}$-linear map. If $\{v_k\}_{k \ge 0}$ is a sequence with $x = \lim_{k \to \infty} v_k$, then
+  \[
+    Tx = \lim_{k \to \infty} Tv_k.
+  \]
+\end{proposition}
+
+\begin{proof}
+  Write $T$ as a matrix $T = (t_{ij})$, and let $v_k = (v_{k,1}, \ldots, v_{k,n})$. Then the $i$th component of $T v_k$ is given by
+  \[
+    (T v_k)_i = \sum_{j}^{} t_{ij} v_{k,j}.
+  \]
+  Because $\lim_{k \to \infty} v_{k,j} = x_j$, we have
+  \[
+    \lim_{k \to \infty} (T v_k)_i = \sum_{j}^{} t_{ij} \lim_{k \to \infty} v_{k,j} = \sum_{j}^{} t_{ij} x_j = (Tx)_i
+  \]
+  by the commutation of limits with addition and multiplication. This shows that $Tx = \lim_{k \to \infty} T v_k$. 
+\end{proof}
+
+\begin{definition}
+  Let $V$ be a finite-dimensional vector space over $\mathbb{R}$. For a sequence $\{v_k\}_{k \ge 0}$ of vectors in $V$, we say that 
+  \[
+    v = \lim_{k \to \infty} v_k
+  \]
+  if $Tv = \lim_{k \to \infty} Tv_k$ for a choice of isomorphism $T : V \to \mathbb{R}^n$. 
+\end{definition}
+
+What if we choose another isomorphism $S : V \to \mathbb{R}^n$? Because $S T^{-1} : \mathbb{R}^n \to \mathbb{R}^n$ is a linear map, applying $ST^{-1}$ shows that $Tv = \lim_{k \to \infty} Tv_k$ implies $Sv = \lim_{k \to \infty} Sv_k$. Also, applying $TS^{-1}$ implies the other direction. Therefore $Tv = \lim_{k \to \infty} Tv_k$ if and only if $Sv = \lim_{k \to \infty} Sv_k$. This means that the limit does not depend on the choice of isomorphism $T : V \to \mathbb{R}^n$. 
+
+\begin{definition}
+  Let $V$ and $W$ be finite-dimensional vector spaces over $\mathbb{R}$. We say that a function $f : V \to W$ (not necessarily a linear map) is \textdef{continuous}\index{continuous} if $v = \lim_{k \to \infty} v_k$ implies $f(v) = \lim_{k \to \infty} f(v_k)$. 
+\end{definition}
+
+What we proved in Proposition~\ref{prop:5.1.linear_continuous} is that a linear map is always continuous. 
+
+\begin{exercise}
+  \slogan{The composition of continuous maps is continuous}
+  Let $V, W, U$ be finite-dimensional vector spaces over $\mathbb{R}$. Let $f : V \to W$ be a continuous map, and let $g : W \to U$ be a continuous map. Show that $g \circ f : V \to U$ is continuous as well. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The square root is continuous}
+  Show that the function $f : \mathbb{R} \to \mathbb{R}$ defined by $f(x) = \sqrt{\lvert x \rvert}$ is continuous. 
+\end{exercise}
+
+We end with a useful theorem. 
+
+\begin{theorem}[Heine--Borel] \label{thm:5.1.Heine--Borel} \index{Heine--Borel theorem}
+  \slogan{A continuous function on a closed bounded set has a maximum}
+  Let $V$ be a finite-dimensional vector space over $\mathbb{R}$, and let $S \subseteq V$ be a nonempty subset satisfying the following two properties:
+  \begin{enumerate}
+    \item[(a)] The set $S$ is bounded, i.e., there exists an isomorphism $T : V \to \mathbb{R}^n$ and a large real number $L$ such that $S \subseteq T^{-1}([-L, L]^n)$.
+    \item[(b)] The set $S$ is closed, i.e., for every sequence $\{v_k\}_{k \ge 0}$ with a limit, if $v_k \in S$ then $\lim_{k \to \infty} v_k \in S$. 
+  \end{enumerate}
+  Then for any continuous function $V \to \mathbb{R}$, the function has a maximal value on $S$. That is, there exists an $x \in S$ such that $f(x) \ge f(s)$ for all $s \in S$. 
+\end{theorem}
+
+\section{Inner products}
+
+We all know about inner products in $\mathbb{R}^3$, or maybe $\mathbb{R}^n$. Given two vectors $\vec{a} = (a_1, \ldots, a_n)$ and $\vec{b} = (b_1, \ldots, b_n)$, we define their inner product as
+\[
+  \langle \vec{a}, \vec{b} \rangle = a_1 b_1 + \cdots + a_n b_n.
+\]
+But given a general finite-dimensional vector space $V$ over $\mathbb{R}$, what is the inner product? One cannot define an inner product canonically, but we can try to think about what it means to be an inner product. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional vector space over a field $k$. A \textdef{symmetric bilinear form}\index{symmetric bilinear form} is an element of $\Sym^2 V^\ast \cong (\Sym^2 V)^\ast$. In other words, it is a bilinear map
+  \[
+    \langle -, - \rangle : V \times V \to k
+  \]
+  such that $\langle v, w \rangle = \langle w, v \rangle$ for all $v, w \in V$. 
+\end{definition}
+
+This can be defined over a general field $k$. But for $k = \mathbb{R}$, we can further impose a positivity condition. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional vector space over $\mathbb{R}$, and let $\langle -, - \rangle$ be a symmetric bilinear form. We say that $\langle -, - \rangle$ is \textdef{positive definite}\index{symmetric bilinear form!positive definite} or an \textdef{inner product}\index{inner product} if 
+  \[
+    \langle v, v \rangle > 0
+  \]
+  for all $v \neq 0$. 
+\end{definition}
+
+\begin{example}
+  The \textdef{standard inner product}\index{inner product!standard} on $\mathbb{R}^n$ defined by
+  \[
+    \langle v, w \rangle = v_1 w_1 + \cdots + v_n w_n
+  \]
+  is indeed an inner product on $\mathbb{R}^n$. This is because $v_i^2 \ge 0$ and equality holds if and only if $v_i = 0$. 
+\end{example}
+
+This is for real vector spaces $V$. For complex vector spaces, we could regard it as a real vector space and look at inner products. But then we forget the complex structure of $V$, and we do not want to do this. So we make a somewhat peculiar definition. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional vector space over $\mathbb{C}$. A \textdef{Hermitian sesquilinear form}\index{sesquilinear form} is a $\mathbb{R}$-bilinear map
+  \[
+    \langle -, - \rangle : V \times V \to \mathbb{C}
+  \]
+  such that 
+  \[
+    \langle w, v \rangle = \overline{\langle v, w \rangle}, \quad \langle c v, w \rangle = \bar{c} \langle v, w \rangle, \quad \langle v, cw \rangle = c \langle v, w \rangle
+  \]
+  for all $c \in \mathbb{C}$ and $v, w \in V$. 
+\end{definition}
+
+The reason we are putting in complex conjugation is because this is when it makes sense to put a positive-definite condition. If $\langle -, - \rangle$ was bilinear, we would always have $\langle iv, iv \rangle = i^2 \langle v, v \rangle = -\langle v, v \rangle$. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional vector space over $\mathbb{C}$, and let $\langle -, - \rangle$ be a sesquilinear form. We say that $\langle -, - \rangle$ is an \textdef{inner product}\index{inner product} (sometimes a \textdef{Hermitian inner product}\index{Hermitian inner product} to emphasize that we are working over $\mathbb{C}$) if
+  \[
+    \langle v, v \rangle > 0
+  \]
+  for all $v \neq 0$. (The condition $\langle v, v \rangle \ge 0$ includes the fact that $\langle v, v \rangle$ is a real number.)
+\end{definition}
+
+\begin{example}
+  The \textdef{standard inner product}\index{inner product!standard} on $\mathbb{C}^n$ defined by
+  \[
+    \langle v, w \rangle = \bar{v}_1 w_1 + \cdots + \bar{v}_n w_n
+  \]
+  is indeed an inner product on $\mathbb{C}^n$ as a complex vector space. This is because $\bar{v}_i v_i = \lvert v_i \rvert^2 \ge 0$ with equality holding if and only if $v_i = 0$. 
+\end{example}
+
+Technically speaking, the definitions of an inner product on a $\mathbb{R}$-vector space and of an inner product over a $\mathbb{C}$-vector space are different. We are giving them the same name because they express the same idea and share useful properties. 
+
+\begin{exercise}
+  \slogan{Inner products form a cone}
+  Let $V$ be a finite-dimensional vector space over $\mathbb{R}$ or $\mathbb{C}$. Show that the sum of any two inner products on $V$ is again an inner product of $V$. Here, the sum of $\langle -, - \rangle_a$ and $\langle -, - \rangle_b$ is given by $\langle v, w \rangle_{a+b} = \langle v, w \rangle_a + \langle v, w \rangle_b$. 
+\end{exercise}
+
+\sectionline
+
+In the rest of the section, we are going to fix a finite-dimensional vector space $V$ over $\mathbb{R}$ or $\mathbb{C}$, and an inner product $\langle -, - \rangle$ on $V$. This is called a finite-dimensional Hilbert space. 
+
+\begin{definition}
+  Fix $k = \mathbb{R}$ or $k = \mathbb{C}$. A \textdef{finite-dimensional Hilbert space}\index{Hilbert space!finite-dimensional} is a finite-dimensional vector space $V$ over $k$ along with a choice of an inner product $\langle -, - \rangle$. 
+\end{definition}
+
+In general, Hilbert spaces can be infinite-dimensional---this is why we are adding the cumbersome adjective ``finite-dimensional''. The true story is that a Hilbert space needs to satisfy more properties suitable for analysis, but they are automatically satisfied for finite-dimensional vector spaces. 
+
+Let $k = \mathbb{R}$ or $k = \mathbb{C}$. Given a finite-dimensional Hilbert space $V$ over $k$ (where the inner product is implicit) and a vector $v \in V$, we have a $k$-linear functional
+\[
+  \langle v, - \rangle : V \to k; \quad w \mapsto \langle v, w \rangle.
+\]
+Note that the functional $\langle -, v \rangle$ might not be $\mathbb{C}$-linear if $k = \mathbb{C}$, because we have $\langle cw, v \rangle = \bar{c} \langle w, v \rangle$. Functionals satisfying such identities are called \textdef{conjugate-linear}\index{conjugate-linear map} instead of linear. 
+
+\begin{theorem}[Riesz representation theorem] \label{thm:5.2.Riesz} \index{Riesz representation theorem}
+  \slogan{Every linear functional can be uniquely represented by a vector}
+  Let $k = \mathbb{R}$ or $k = \mathbb{C}$, and let $V$ be a finite-dimensional Hilbert space over $k$. The map
+  \[
+    \Phi : V \to V^\ast; \quad v \mapsto \langle v, - \rangle
+  \]
+  is a bijection. 
+\end{theorem}
+
+Note that $\Phi$ is not $k$-linear in general; rather, it is conjugate-linear. 
+
+\begin{proof}
+  Even if $\Phi$ is conjugate-linear over $k$, it is $\mathbb{R}$-linear because conjugation does nothing on $\mathbb{R}$. That is, when we regard both $V$ and $V^\ast$ as $\mathbb{R}$-vector spaces, $\Phi$ is a linear map. Now let us compare dimension over $\mathbb{R}$ on both sides. If $k = \mathbb{R}$, then $\dim_\mathbb{R} V = \dim_\mathbb{R} V^\ast$. If $k = \mathbb{C}$, we only have $\dim_\mathbb{C} V = \dim_\mathbb{C} V^\ast$, but when we take a $\mathbb{C}$-vector space of dimension $n$ and consider it as a $\mathbb{R}$-vector space, we have $\dim_\mathbb{R} V = 2 \dim_\mathbb{C} V$. Likewise we have $\dim_\mathbb{R} V^\ast = 2 \dim_\mathbb{C} V^\ast$, and this implies $\dim_\mathbb{R} V = \dim_\mathbb{R} V^\ast$. Therefore
+  \[
+    \dim_\mathbb{R} V = \dim_\mathbb{R} V^\ast
+  \]
+  in both cases. 
+
+  To show that the linear map $\Phi : V \to V^\ast$ is an isomorphism, it now suffices to show that $\ker \Phi = 0$. Suppose $\langle v, - \rangle = 0 = \langle 0, - \rangle$. Evaluating this functional on $v$ gives $\langle v, v \rangle = 0$, and this implies $v = 0$ because $\langle -, - \rangle$ is an inner product. This shows that $\ker \Phi = 0$, which immediately implies that $\Phi$ is an isomorphism. 
+\end{proof}
+
+The original Riesz representation theorem holds for all Hilbert spaces, not only finite-dimensional ones. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional Hilbert space over $k$, and let $W \subseteq V$ be a subspace over $k$. We define the \textdef{orthogonal complement}\index{orthogonal complement} of $W$ as
+  \[
+    W^\perp = \{ v \in V : \langle v, w \rangle = 0 \text{ for all } w \in W \}.
+  \]
+\end{definition}
+
+It is not hard to verify that $W^\perp$ again is a $k$-vector space. 
+
+\begin{exercise} \label{exer:5.2.orthogonal_complement}
+  In the above situation, prove the following statements. 
+  \begin{enumerate}
+    \item[(a)] $\dim V = \dim W + \dim W^\perp$.
+    \item[(b)] $(W^\perp)^\perp = W$.
+    \item[(c)] For any $v \in V$ there exist unique $w \in W$ and $w^\prime \in W^\perp$ such that $v = w + w^\prime$. 
+  \end{enumerate}
+\end{exercise}
+
+\sectionline
+
+In a Hilbert space, we can assign to each vector a length. Recall how Euclidean length was defined in $\mathbb{R}^n$. The length of $(a_1, \ldots, a_n)$ is given by $\sqrt{a_1^2 + \cdots + a_n^2}$. So maybe a good definition is to define length so that its square is equal to the inner product with itself. This makes sense, because one of our conditions stated that $\langle v, v \rangle \ge 0$ for all $v$. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional Hilbert space over $k = \mathbb{R}$ or $k = \mathbb{C}$. Then we define a \textdef{norm}\index{norm!of a vector} map
+  \[
+    \lVert - \rVert : V \to \mathbb{R}_{\ge 0}; \quad \lVert v \rVert = \sqrt{\langle v, v \rangle}.
+  \]
+\end{definition}
+
+The norm satisfies many of the properties we are used to from Euclidean geometry. 
+
+\begin{exercise}[Cauchy--Schwartz]
+  \slogan{Cauchy--Schwartz for Hilbert spaces}
+  Let $V$ be a finite-dimensional Hilbert space, and let $v, w \in V$. Show that
+  \[
+    \lvert \langle v, w \rangle \rvert \le \lVert v \rVert \lVert w \rVert.
+  \]
+  (Hint: the quadratic polynomial $P(\lambda) = \lVert v - \lambda w \rVert^2$ is nonnegative for all $\lambda$)
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Norm satisfies the triangle inequality}
+  Let $V$ be a finite-dimensional Hilbert space, and let $v, w \in V$. Show that
+  \[
+    \lVert v + w \rVert \le \lVert v \rVert + \lVert w \rVert.
+  \]
+\end{exercise}
+
+\begin{exercise} \label{exer:5.3.norm_continuous}
+  \slogan{Norm is a continuous function}
+  Show that the norm map on a finite-dimensional Hilbert space, as a map $V \to \mathbb{R}$, is continuous. 
+\end{exercise}
+
+Let $V$ be a finite-dimensional Hilbert space over $k$, and let $W \subseteq V$ be a subspace. We have shown in Exercise~\ref{exer:5.2.orthogonal_complement} that every $v \in V$ has a unique decomposition $v = \operatorname{proj}_W(v) + (v - \operatorname{proj}_W(v))$ such that $v - \operatorname{proj}_W(v) \in W^\perp$. We call $\operatorname{proj}_W(v)$ the \textdef{orthogonal projection}\index{orthogonal projection} of $v$ onto $W$. 
+
+\begin{exercise}
+  In the above setting, prove the following statements. 
+  \begin{enumerate}
+    \item[(a)] The projection map $\operatorname{proj}_W : V \to W$ is $k$-linear. 
+    \item[(b)] The vector $\operatorname{proj}_W$ is characterized by
+      \[
+	\lVert v - \operatorname{proj}_W(v) \rVert = \min_{w \in W} \lVert v - w \rVert.
+      \]
+  \end{enumerate}
+\end{exercise}
+
+\sectionline
+
+It is sometimes useful to choose and work with a basis. Because a Hilbert space has an additional structure of an inner product, we will impose a condition on the inner products between the basis vectors. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional vector space over $k = \mathbb{R}$ or $k = \mathbb{C}$. An \textdef{orthonormal basis}\index{orthonormal basis} is a basis $v_1, v_2, \ldots, v_n$ of $V$ such that
+  \[
+    \langle v_i, v_j \rangle = \delta_{ij} = \begin{cases} 1 & i = j \\ 0 & i \neq j. \end{cases}
+  \]
+\end{definition}
+
+Having an orthonormal basis is a useful thing, because once we write down the vector as a linear combination of the basis, we can easily compute the inner product. Let $v_1, \ldots, v_n$ be an orthonormal basis. Then
+\[
+  \langle a_1 v_1 + \cdots a_n v_n, b_1 v_1 + \cdots + b_n v_n \rangle = \sum_{i,j=1}^{n} \bar{a}_i b_j \langle v_i, v_j \rangle = \bar{a}_1 b_1 + \cdots + \bar{a}_n b_n.
+\]
+So the Hilbert space $V$ looks like the standard Hilbert space $\mathbb{R}^n$ or $\mathbb{C}^n$ when we choose an orthonormal basis. 
+
+The next question to ask is, does an orthonormal basis always exist? In fact, we can give a better answer. Given any basis, there is a procedure for producing an orthonormal basis. This is called the \textdef{Gram--Schmidt process}\index{Gram--Schmidt process}. 
+
+We start with an arbitrary basis $v_1, \ldots, v_n$ of $V$. Because $v_i$ might not be of length $1$, we first normalize this as
+\[
+  w_1 = \frac{v_1}{\lVert v_1 \rVert}
+\]
+so that $\lVert w_1 \rVert = 1$. Then, we want to make $v_2$ into a unit length vector orthogonal to $v_1$. This can be done by defining
+\[
+  w_2 = \frac{v_2 - \langle w_1, v_2 \rangle w_1}{\lVert v_2 - \langle w_1, v_2 \rangle w_1 \rVert}.
+\]
+Then clearly $w_2$ has length $1$, and its inner product against $w_1$ is
+\[
+  \langle w_1, w_2 \rangle = \frac{1}{\lVert v_2 - \langle w_1, v_2 \rangle w_1 \rVert} (\langle w_1, v_2 \rangle - \langle w_1, v_2 \rangle \langle w_1, w_1 \rangle) = 0.
+\]
+Moreover, we have the property that $\vspan(v_1, v_2) = \vspan(w_1, w_2)$. We can similarly inductively define the vectors
+\[
+  w_k = \frac{v_k - \langle w_1, v_k \rangle w_1 - \langle w_2, v_k \rangle w_2 - \cdots - \langle w_{k-1}, v_k \rangle w_{k-1}}{\lVert v_k - \langle w_1, v_k \rangle w_1 - \langle w_2, v_k \rangle w_2 - \cdots - \langle w_{k-1}, v_k \rangle w_{k-1} \rVert}.
+\]
+At the end, we get an orthonormal basis $w_1, \ldots, w_n$ of $V$ with the additional property $\vspan(v_1, \ldots, v_k) = \vspan(w_1, \ldots, w_k)$. 
+
+\begin{exercise}
+  Consider $\mathbb{R}^3$ equipped with the inner product given by
+  \[
+    \langle (a_1, a_2, a_3), (b_1, b_2, b_3) \rangle = \begin{bmatrix} a_1 & a_2 & a_3 \end{bmatrix} \begin{bmatrix} 1 & \frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & 1 & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} & 1 \end{bmatrix} \begin{bmatrix} b_1 \\ b_2 \\ b_3 \end{bmatrix}.
+  \]
+  Find an orthonormal basis for this Hilbert space. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space, and let $v_1, \ldots, v_n$ be a linear basis for $V$. Show that there uniquely exist one-dimensional subspaces $W_1, \ldots, W_n \subseteq V$ satisfying
+  \begin{enumerate}
+    \item[(i)] the subspaces $W_i$ are orthogonal to each other,
+    \item[(ii)] $\vspan(v_1, \ldots, v_k) = W_1 \oplus W_2 \oplus \cdots \oplus W_k$ as subspaces of $V$, for all $k$ (see Exercise~\ref{exer:2.5.sum_as_direct_sum}).
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+  \slogan{An orthonormal basis of a subspace can be extended to an orthonormal basis}
+  Let $V$ be a finite-dimensional Hilbert space, and $W \subseteq V$ a linear subspace. Show that any orthonormal basis of $W$ can be extended to an orthonormal basis of $V$. More precisely, if $v_1, \ldots, v_k$ is an orthonormal basis of $W$, then show that there exist vectors $v_{k+1}, \ldots, v_n$ such that $v_1, \ldots, v_n$ is an orthonormal basis of $V$. 
+\end{exercise}
+
+\sectionline
+
+Lastly, we define a notion of an isomorphism of Hilbert spaces. This should be a map that preserves all inner products while being an isomorphism of vector spaces. 
+
+\begin{definition}
+  Let $V, W$ be Hilbert spaces. A linear map $T : V \to W$ is called an \textdef{isometry}\index{isometry} if it is an isomorphism of vector spaces, and
+  \[
+    \langle T v_1, T v_2 \rangle_W = \langle v_1, v_2 \rangle_V
+  \]
+  for all $v_1, v_2 \in V$. 
+\end{definition}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space. Show that the linear map $T : k^{\oplus n} \to V$ induced by $n$ vectors $v_1, \ldots, v_n \in V$ is an isometry if and only if $v_1, \ldots, v_n$ form an orthonormal basis for $V$. 
+\end{exercise}
+
+Note that the condition $\langle Tv_1, Tv_2 \rangle_W = \langle v_1, v_2 \rangle_V$ is not enough to conclude that $T$ is an isometry. 
+
+\begin{exercise}
+  Let $V, W$ be Hilbert spaces and let $T : V \to W$ be a linear map satisfying $\langle T v_1, T v_2 \rangle = \langle v_1, v_2 \rangle$ for all $v_1, v_2 \in V$. Show that $T$ is injective. Find an example when $T$ is not surjective. In general, such $T$ is called an \textdef{isometric embedding}\index{isometric embedding}. 
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Inner products are determined by the norm}
+  Show that if $T : V \to W$ is an isometric embedding if and only if
+  \[
+    \lVert Tv \rVert_W = \lVert v \rVert_V
+  \]
+  for all $v \in V$. (Hint: express the real part $\Re \langle v, w \rangle$ in terms of $\lVert v \rVert$, $\lVert w \rVert$, and $\lVert v+w \rVert$.)
+\end{exercise}
+
+When the isometry is from $V$ to itself, we use several names. 
+
+\begin{definition}
+  Fix $k = \mathbb{R}$ or $k = \mathbb{C}$, and let $V$ be a finite-dimensional Hilbert space over $k$. An isometry $T : V \to V$ is called \textdef{orthogonal}\index{orthogonal} if $k = \mathbb{R}$ and \textdef{unitary}\index{unitary} if $k = \mathbb{C}$. 
+\end{definition}
+
+\begin{exercise}
+  Show that an $n \times n$ real matrix, considered as a linear map $\mathbb{R}^n \to \mathbb{R}^n$, is an isometry if and only if its columns form an orthonormal basis for $\mathbb{R}^n$. 
+\end{exercise}
+
+\begin{exercise}[QR decomposition] \index{QR decomposition}
+  \slogan{Every matrix has a QR decomposition}
+  Let $A$ be an $n \times n$ matrix with real entries. Show that there exists a decomposition
+  \[
+    A = QR
+  \]
+  where $Q$ is an orthogonal matrix (considered as $\mathbb{R}^n \to \mathbb{R}^n$) and $R$ is an upper triangular matrix (if $R = (r_{ij})$ then $r_{ij} = 0$ for $i > j$).
+\end{exercise}
+
+Similar statements to the previous two exercises hold also for $k = \mathbb{C}$. 
+
+\section{Operators on Hilbert spaces}
+
+We are now going to discuss linear maps between Hilbert spaces. In most contexts, Hilbert spaces are spaces of functions. So a linear map between Hilbert spaces is usually called a \textdef{linear operator}\index{linear operator} instead of a linear map. The map $f \mapsto \frac{df}{dx}$ being called a differential operator explains the terminology. 
+
+Given an operator between Hilbert spaces, we want to define how ``large'' that operator is. More precisely, this measures how large $Tv$ can be compared to $v$. 
+
+\begin{definition}
+  Let $V, W$ be finite-dimensional vector spaces over $k$, where $k = \mathbb{R}$ or $k = \mathbb{C}$. Assume that $\dim V \ge 1$. For a linear operator $T : V \to W$, we define its \textdef{norm}\index{norm!of an operator} as
+  \[
+    \lVert T \rVert = \max_{\lVert v \rVert_V \le 1} \lVert Tv \rVert_W = \max_{v \neq 0} \frac{\lVert Tv \rVert_W}{\lVert v \rVert_V}.
+  \]
+  (Here, $\lVert Tv \rVert_W$ is the norm of $Tv$ with respect to the inner product in $W$, and $\lVert v \rVert_V$ is the norm of $v$ with respect to the inner product in $V$.)
+\end{definition}
+
+But before we start using this definition, we need to ask if there really is a maximum. Why cannot $\lVert Tv \rVert_W$ be indefinitely large with $\lVert v \rVert_V \le 1$? What if $\lVert Tv \rVert_W$ can take every value smaller than $1$ but never $1$, for instance? This is where we need the Heine--Borel theorem (Theorem~\ref{thm:5.1.Heine--Borel}). The unit ball
+\[
+  B = \{ v \in V : \lVert v \rVert_V \le 1 \}
+\]
+is clearly bounded. To see that $B$ is closed, we use the fact that the norm is continuous. (See Exercise~\ref{exer:5.3.norm_continuous}.) If $b_1, b_2, \ldots \in B$ and $\lim_{k \to \infty} b_k = b$ then $\lVert b \rVert_V = \lim_{k \to \infty} \lVert b_k \rVert_V \le 1$ because $\lvert b_k \rvert_V \le 1$ for all $k$. Therefore $B$ is bounded and closed, and Heine--Borel implies that our definition makes sense. This means that $\lVert Tv \rVert_W \le \lVert T \rVert \lVert v \rVert_V$ for all $v \in V$, and there exists a $v \neq 0$ such that $\lVert Tv \rVert_W = \lVert T \rVert \lVert v \rVert_V$. 
+
+\begin{exercise}
+  Consider the Hilbert space $\mathbb{R}^2$, with the standard inner product. Compute the norm of the linear operator
+  \[
+    \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  Let $V, W, U$ be finite-dimensional Hilbert spaces, and let $T : V \to W$ and $S : W \to U$ be linear operators. Show that
+  \[
+    \lVert ST \rVert \le \lVert S \rVert \lVert T \rVert,
+  \]
+  and find examples of $S$ and $T$ such that $\lVert ST \rVert < \lVert S \rVert \lVert T \rVert$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V, W$ be finite-dimensional Hilbert spaces, and let $T, S : V \to W$ be linear operators. Show that
+  \[
+    \lVert T+S \rVert \le \lVert T \rVert + \lVert S \rVert.
+  \]
+\end{exercise}
+
+\sectionline
+
+Let $V, W$ be finite-dimensional Hilbert spaces, and fix $T : W \to V$ a linear operator. For each vector $v \in V$, there is a linear functional
+\[
+  \langle v, T(-) \rangle_V : W \to k; \quad w \mapsto \langle v, Tw \rangle_V.
+\]
+By the Riesz representation theorem (Theorem~\ref{thm:5.2.Riesz}), this linear functional is uniquely representable. 
+
+\begin{definition}
+  Let $V, W$ be finite-dimensional Hilbert spaces, and let $T : W \to V$ be a linear operator. The \textdef{adjoint operator}\index{adjoint operator} $T^\dagger$ of $T$ is defined to satisfy
+  \[
+    \langle v, Tw \rangle_V = \langle T^\dagger v, w \rangle_W
+  \]
+  for all $v \in V$ and $w \in W$. 
+\end{definition}
+
+\begin{exercise}
+  Show that the adjoint operator $T^\dagger : V \to W$ is linear. (The above definition is at the level of sets.)
+\end{exercise}
+
+\begin{exercise}
+  \slogan{The adjoint of the adjoint is itself}
+  In the above setting, show that $(T^\dagger)^\dagger = T$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V, W, U$ be finite-dimensional Hilbert spaces, and let $T : V \to W$ and $S : W \to U$ be linear operators. Show that
+  \[
+    (ST)^\dagger = T^\dagger S^\dagger.
+  \]
+\end{exercise}
+
+Take $V = \mathbb{C}^n$ and $W = \mathbb{C}^m$ (with standard inner products), and write $T : W \to V$ as an $n \times m$ matrix $T = (t_{ij})$ with complex entries. Its adjoint will be a linear map $T^\dagger : V \to W$, which will be an $m \times n$ matrix. What matrix is this going to be? The equation $\langle v, Tw \rangle_V = \langle T^\dagger v, w \rangle_W$ can be written as
+\[
+  \sum_{i=1}^{n} \bar{v}_i \sum_{j=1}^{m} t_{ij} w_j = \sum_{j=1}^{m} \overline{(T^\dagger v)}_j w_j,
+\]
+and this shows that $(T^\dagger v)_j = \sum_{i=1}^{n} \bar{t}_{ij} v_i$. That is, $T^\dagger$ is the \textdef{conjugate transpose}\index{conjugate transpose} of $T$ defined so that the $i$th column $j$th row entry of $T^\dagger$ is the complex conjugate of the $j$th column $i$th row entry of $T$. We can also write $T^\dagger = \bar{T}^\ast$ if we wish, where $\ast$ means transpose and $\overline{\;\;}$ means taking complex conjugate of all the entries. 
+
+\begin{exercise}
+  Let $V, W$ be finite-dimensional Hilbert spaces over $k$. We can define an inner product structure on $V \oplus W$ by
+  \[
+    \langle (v_1, w_1), (v_2, w_2) \rangle = \langle v_1, v_2 \rangle + \langle w_1, w_2 \rangle,
+  \]
+  and $V \oplus W$ is a finite-dimensional Hilbert space with this inner product. Let $T : W \to V$ be a linear operator, and define subspaces $X, Y \subseteq V \oplus W$ as
+  \[
+    X = \{ (Tw, w) : w \in W \}, \quad Y = \{ (v, -T^\dagger v) : v \in V \}.
+  \]
+  Show that $X^\perp = Y$ in $V \oplus W$. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space and let $T : V \to V$ be a linear operator. Show that $T$ is unitary (or orthogonal) if and only if $T^{-1} = T^\dagger$. 
+\end{exercise}
+
+So a square matrix $Q$ with real entries is orthogonal if and only if $Q Q^\ast = Q^\ast Q = I$ and a square matrix $U$ with complex entries is unitary if and only if $U U^\dagger = U^\dagger U = I$. 
+
+\sectionline
+
+We now consider the case when $V = W$. In this case, we can compare the two linear operators $T, T^\dagger : V \to V$. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional Hilbert space over $k$ and let $T : V \to V$ be a linear operator. We say that $T$ is \textdef{self-adjoint}\index{self-adjoint operator} if $T = T^\dagger$. When $k = \mathbb{R}$, a synonym for self-adjoint is \textdef{symmetric}\index{symmetric operator} and when $k = \mathbb{C}$, a self-adjoint operator is also called a \textdef{Hermitian}\index{Hermitian operator} operator. 
+\end{definition}
+
+The condition $T = T^\dagger$ just means
+\[
+  \langle Tv, w \rangle = \langle v, Tw \rangle
+\]
+for all $v, w \in V$. If $V = \mathbb{C}^n$, the $n \times n$ matrix $T$ is Hermitian if and only if its conjugate transpose is itself. 
+
+Why are we interested in self-adjoint operators? The main reason is that the spectral theorem, which we will learn in the next section, applies to self-adjoint operators. Let us get a glimpse of the theorem. 
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space, and let $T : V \to V$ be a self-adjoint operator. Show that every eigenvalue of $T$ is real, i.e., if $Tv = \lambda v$ for $v \neq 0$ and $\lambda \in k$ then $\lambda \in \mathbb{R}$. (This statement is nontrivial only when $k = \mathbb{C}$.)
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space, and let $T : V \to V$ be a self-adjoint operator. If $v_1$ is an eigenvector with eigenvalue $\lambda_1$, $v_2$ is an eigenvector with eigenvalue $\lambda_2$, and $\lambda_1 \neq \lambda_2$, show that $v_1$ and $v_2$ are orthogonal, i.e., $\langle v_1, v_2 \rangle = 0$. 
+\end{exercise}
+
+This is what it means. When $V$ is a finite-dimensional Hilbert space with $T$ an operator on it, for each $\lambda \in \mathbb{R}$ we can define
+\[
+  V_\lambda = \ker(T - \lambda I) = \{ v \in V : Tv = \lambda v\}.
+\]
+Then $V_\lambda$ is nonzero only for finitely many $\lambda$, and all these vector spaces are orthogonal to each other. 
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space with $T$ an operator on it. For a vector $v \in V$, show that there exists at most one representation
+  \[
+    v = v_1 + v_2 + \cdots + v_n
+  \]
+  with each $v_i \neq 0$ an eigenvector with eigenvalue $\lambda_i$, and $\lambda_1 < \lambda_2 < \cdots < \lambda_n$. 
+\end{exercise}
+
+\section{The spectral theorem}
+
+Given an abstract vector space $V$ and a linear map $T : V \to V$, many of the important properties of $T$ are determined by the $k[x]$-module structure on $V$. The module structure is then almost characterized by the set of eigenvalues of $T$ (with multiplicity). 
+
+In the context of analysis, the set of eigenvalues is called the \textdef{spectrum}\index{spectrum} of a linear operator. Let us look at one example. Consider the space
+\begin{align*}
+  \mathcal{H} &= \{ \text{complex-valued } 1\text{-periodic functions on } \mathbb{R} \} \\
+  &= \{ (f : \mathbb{R} \to \mathbb{C}) : f(x) = f(x+1) \text{ for all } x \in \mathbb{R} \}.
+\end{align*}
+Well, this is only a vector space over $\mathbb{C}$ and we need to specify the inner product. We can define the inner product as
+\[
+  \langle f, g \rangle = \int_{0}^{1} \bar{f}(x) g(x) dx.
+\]
+
+Consider the differential operator
+\[
+  T = \tfrac{d^2}{dx^2} : \mathcal{H} \to \mathcal{H}; \quad f \mapsto \frac{d^2 f}{dx^2}.
+\]
+Technically, not all functions are differentiable, and hence the operator is not really defined. But let us overlook this issue. We have
+\[
+  \langle f^{\prime\prime}, g \rangle = \int_{0}^{1} \bar{f}^{\prime\prime} g dx = -\int_{0}^{1} \bar{f}^\prime g^\prime dx = \int_{0}^{1} \bar{f} g^{\prime\prime} dx = \langle f, g^{\prime\prime} \rangle.
+\]
+by integration by parts, and this shows that $T = \frac{d^2}{dx^2}$ is self-adjoint. What is the spectrum of this operator? To answer this question, we need to solve the differential equation
+\[
+  \frac{d^2 f}{dx^2} = \lambda f
+\]
+where $\lambda$ is a constant. It turns out that a solution exists only when $\lambda = -4 \pi^2 n^2$ and $f(x) = c e^{2 \pi i n x}$, with $n \in \mathbb{Z}$. This set $\{0, -4\pi^2, -4\pi^2, -16\pi^2, -16\pi^2, \ldots \}$ is then the spectrum of $T$. 
+
+Before stating the spectral theorem, we state and prove a lemma that will be used in its proof. 
+
+\begin{lemma} \label{lem:5.4.operator_norm}
+  Let $V$ be a finite-dimensional Hilbert space, and let $T : V \to V$ be a self-adjoint linear operator. If $\dim V \ge 1$, then there exists a nonzero $v \in V$ such that
+  \[
+    Tv = \pm \lVert T \rVert v.
+  \]
+\end{lemma}
+
+\begin{proof}
+  By the definition of $\lVert T \rVert$ (and Heine--Borel), there exists a $v \neq 0$ such that $\lVert Tv \rVert = \lVert T \rVert \lVert v \rVert$. Note that $T^2 v = (T^2 v - \lVert T \rVert^2 v) + \lVert T \rVert^2 v$. Observe that the inner product of the two summands is
+  \[
+    \langle T^2 v - \lVert T \rVert^2 v, \lVert T \rVert^2 v \rangle = \lVert T \rVert^2 \langle T^2 v, v \rangle - \lVert T \rVert^4 \langle v, v \rangle = \lVert T \rVert^2 \lVert Tv \rVert^2 - \lVert T \rVert^4 \lVert v \rVert^2 = 0
+  \]
+  because $\langle T^2 v, v \rangle = \langle Tv, Tv \rangle$. This implies that the length of $T^2 v$ can be expressed as
+  \[
+    \lVert T^2 v \rVert^2 = \lVert T^2 v - \lVert T \rVert^2 v \rVert^2 + \lVert T \rVert^4 \lVert v \rVert^2 \ge \lVert T \rVert^4 \lVert v \rVert^2.
+  \]
+  On the other hand, 
+  \[
+    \lVert T^2 v \rVert^2 \le \lVert T \rVert^2 \lVert Tv \rVert^2 \le \lVert T \rVert^4 \lVert v \rVert^2.
+  \]
+  Therefore all the inequalities are equalities. In particular, $T^2 v - \lVert T \rVert^2 v = 0$. 
+
+  If $Tv = -\lVert T \rVert v$, we are done. Hence assume that 
+  \[
+    w = Tv + \lVert T \rVert v \neq 0.
+  \]
+  Then
+  \[
+    Tw = T^2 v + \lVert T \rVert Tv = \lVert T \rVert Tv + \lVert T \rVert^2 v = \lVert T \rVert w
+  \]
+  finishes the proof. 
+\end{proof}
+
+\begin{exercise}
+  Without the self-adjointness assumption, find a counterexample to the above lemma. 
+\end{exercise}
+
+\begin{exercise} \label{exer:5.4.operator_norm_inner_prod}
+  Let $V$ be a nonzero finite-dimensional Hilbert space and $T : V \to V$ be a self-adjoint operator. Show that
+  \[
+    \lVert T \rVert = \max_{\lVert v \rVert \le 1} \lvert \langle Tv, v \rangle \rvert.
+  \]
+  Moreover, show that if $\lvert \langle Tv, v \rangle \rvert = \lVert T \rVert \lVert v \rVert^2$ then $Tv = \pm \lVert T \rVert v$. 
+\end{exercise}
+
+Let us now state and prove the spectral theorem. 
+
+\begin{theorem}[spectral theorem] \index{spectral theorem} \label{thm:5.4.spectral}
+\slogan{A self-adjont operator has an orthonormal set of eigenvectors}
+  Let $V$ be a finite-dimensional Hilbert space, and let $T : V \to V$ be a self-adjoint operator. Then there exist and orthonormal basis $v_1, v_2, \ldots, v_n \in V$ of eigenvectors, so that
+  \[
+    \langle v_i, v_j \rangle = \begin{cases} 1 & i = j \\ 0 & i \neq j, \end{cases} \qquad T v_i = \lambda_i v_i
+  \]
+  where $\lambda_i$ are (not necessarily distinct) real numbers. 
+\end{theorem}
+
+\begin{proof}
+  The idea is to find one eigenvector at a time. We induct on $\dim V$. If $\dim V = 0$, the statement is trivial. If $\dim V \ge 1$, Lemma~\ref{lem:5.4.operator_norm} finds a nonzero vector $v \in V$ such that $Tv = \lambda v$ where $\lambda = \pm \lVert T \rVert$. 
+
+  Take the orthogonal complement of $v$,
+  \[
+    W = v^\perp = \{ w \in V : \langle w, v \rangle = 0 \} \subseteq V.
+  \]
+  Then for an arbitrary $w \in W$, we have
+  \[
+    \langle Tw, v \rangle = \langle w, Tv \rangle = \langle w, \lambda v \rangle = \lambda \langle w, v \rangle = 0.
+  \]
+  This shows that $T$ sends a vector in $W$ to $W$. Hence we may restrict $T$ to a self-adjoint operator $T : W \to W$, where $\dim W = \dim V - 1$. By the induction hypothesis, we can find an orthonormal basis of $W$ consisting of eigenvectors. Together with $v / \lVert v \rVert$, they form an orthonormal basis of $V$ consisting of eigenvectors. 
+\end{proof}
+
+\begin{exercise}[spectral decomposition] \index{spectral decomposition}
+  Let $A$ be an $n \times n$ Hermitian (resp.~symmetric) matrix with complex (resp.~real) entries. Show that there exists a unitary (resp.~orthogonal) matrix $U$ (resp.~$Q$) and a diagonal matrix $\Lambda$ such that
+  \[
+    A = U \Lambda U^{-1} \text{ (resp.~} Q \Lambda Q^{-1} \text{).}
+  \]
+\end{exercise}
+
+\begin{exercise}
+  Consider the symmetric real matrix
+  \[
+    A = \begin{bmatrix} 1 & 2 & 3 \\ 2 & 3 & 4 \\ 3 & 4 & 5 \end{bmatrix}.
+  \]
+  Find an orthogonal matrix $Q$ and a diagonal matrix $\Lambda$ such $A = Q \Lambda Q^{-1}$.
+\end{exercise}
+
+There is another way to state the spectral theorem. Consider the eigenspace
+\[
+  V_\lambda = \ker(T - \lambda I) = \{ v \in V : Tv = \lambda v \} \subseteq V.
+\]
+Then $\dim V_\lambda > 0$ if and only if $\lambda$ is an eigenvalue of $T$. 
+
+\begin{exercise}
+  Show that
+  \[
+    V = \bigoplus_{\lambda \in \mathbb{R}} V_\lambda,
+  \]
+  where the spaces $V_\lambda$ are orthogonal to each other. (Translation: for each $v \in V$ there uniquely exist vectors $v_\lambda \in V_\lambda$, zero except for finitely many $\lambda$, such that $v = \sum_{\lambda}^{} v_\lambda$.)
+\end{exercise}
+
+\begin{exercise}[simultaneous diagonalization] \index{simultaneous diagonalization} \label{exer:5.4.simult_diag_self-adj}
+  \slogan{Commuting self-adjoint operators can be simultaneously diagonalized}
+  Let $V$ be a finite-dimensional Hilbert space, and let $X, Y : V \to V$ be self-adjoint operators. Suppose that $X$ and $Y$ commute, i.e., $XY = YX$. 
+  \begin{enumerate}
+    \item[(a)] Consider the eigenspaces $V_\lambda = \ker(X - \lambda I)$ with respect to $X$ so that $V = \bigoplus_\lambda V_\lambda$. Show that $Y$ sends everything in $V_\lambda$ into $V_\lambda$, i.e., $Y$ restricts to $Y : V_\lambda \to V_\lambda$ for each $\lambda \in \mathbb{R}$. 
+    \item[(b)] Consider the simultaneous eigenspaces
+      \[
+	V_{\lambda,\kappa} = \ker (X - \lambda I) \cap \ker (Y - \kappa I) = \{ v \in V : X v = \lambda v, Y v = \kappa v \}.
+      \]
+      Show that $V = \bigoplus_{\lambda, \kappa} V_{\lambda, \kappa}$ where the spaces $V_{\lambda, \kappa}$ are all orthogonal to each other. 
+    \item[(c)] Show that there exists an orthonormal basis $v_1, \ldots, v_n$ of $V$ such that each $v_k$ is an eigenvector of both $X$ and $Y$. 
+    \item[(d)] If $X, Y$ are $n \times n$ Hermitian matrices and $XY = YX$, show that there exists a unitary matrix $U$ such that both $U^{-1} X U$ and $U^{-1} Y U$ are diagonal. 
+  \end{enumerate}
+\end{exercise}
+
+\sectionline
+
+The spectral theorem applies only to self-adjoint operators. If the base field is $k = \mathbb{R}$, diagonalization by an orthogonal operator exists if and only if the operator is symmetric. 
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space over $k = \mathbb{R}$. Show that for a linear operator $T : V \to V$, the following are equivalent:
+  \begin{enumerate}
+    \item[(a)] The operator $T$ is symmetric.
+    \item[(b)] There exists an orthonormal basis $v_1, \ldots, v_n$ consisting of eigenvectors. 
+    \item[(c)] There exists an isometry $Q : \mathbb{R}^n \to V$ and a diagonal matrix $\Lambda : \mathbb{R}^n \to \mathbb{R}^n$ such that $T = Q \Lambda Q^{-1}$. 
+  \end{enumerate}
+\end{exercise}
+
+However for $k = \mathbb{C}$, there is a larger class of matrices that can be diagonalized by a unitary matrix. The reason is that self-adjoint operators can only have real eigenvalues. If we take a unitary matrix $U$, a diagonal matrix $\Lambda$ with non-real entries, and consider the linear operator $T = U \Lambda U^{-1}$, it will have an orthonormal set of eigenvectors but not necessarily self-adjoint. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional Hilbert space over $k = \mathbb{C}$. We say that a linear operator $T : V \to V$ is \textdef{normal}\index{normal operator} if $T^\dagger T = T T^\dagger$. 
+\end{definition}
+
+\begin{proposition}
+  Let $V$ be a finite-dimensional Hilbert space over $k = \mathbb{C}$, and let $T : V \to V$ be a linear operator. The following are equivalent:
+  \begin{enumerate}
+    \item[(i)] $T$ is normal.
+    \item[(ii)] The Hermitian part $X = \frac{1}{2}(T + T^\dagger)$ and skew-Hermitian part $Y = \frac{1}{2}(T - T^\dagger)$ commutes, i.e., $XY = YX$. 
+    \item[(iii)] $\lVert Tv \rVert = \lVert T^\dagger v \rVert$ for all $v \in V$.
+    \item[(iv)] $T$ is diagonalizable by a unitary matrix, i.e., there exists an isometry $U : k^n \to V$ and a diagonal matrix $\Lambda$ such that $T = U \Lambda U^{-1}$. 
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  (i)~$\Leftrightarrow$~(ii) We compute 
+  \[
+    XY - YX = \frac{1}{4} [ (T + T^\dagger) (T - T^\dagger) - (T - T^\dagger) (T + T^\dagger) ] = \frac{1}{2} (T^\dagger T - T T^\dagger).
+  \]
+  So $XY = YX$ if and only if $T^\dagger T = T T^\dagger$ if and only if $T$ is normal. 
+
+  (i)~$\Leftrightarrow$~(iii) Define $S = T^\dagger T - T T^\dagger$, which is easily seen to be a self-adjoint operator. Then
+  \[
+    \lVert Tv \rVert^2 - \lVert T^\dagger v \rVert^2 = \langle Tv, Tv \rangle - \langle T^\dagger v, T^\dagger v \rangle = \langle v, (T^\dagger T - T T^\dagger) v \rangle = \langle v, Sv \rangle.
+  \]
+  If $T$ is normal so that $S = 0$, then this is always zero. Conversely, suppose that $\langle v, Sv \rangle = 0$ for all $v \in V$. By Exercise~\ref{exer:5.4.operator_norm_inner_prod}, this implies that $\lVert S \rVert = 0$, that is, $S = 0$. 
+
+  (ii)~$\Rightarrow$~(iv) We note that $X^\dagger = \frac{1}{2} (T^\dagger + T) = X$, i.e., $X$ is Hermitian. On the other hand, $Y^\dagger = -Y$ shows that $iY$ is Hermitian. By Exercise~\ref{exer:5.4.simult_diag_self-adj}, there exists a unitary matrix $U$ such that $U^{-1} X U$ and $U^{-1} (iY) U$ are both diagonal matrices. Then
+  \[
+    T = X + Y = U [ U^{-1} X U + (-i) (U^{-1} (iY) U) ] U^{-1},
+  \]
+  where $U^{-1} X U + (-i) (U^{-1} (iY) U)$ is a sum of diagonal matrices, hence diagonal. 
+
+  (iv)~$\Rightarrow$~(i) This can be verified directly. If $T = U \Lambda U^{-1}$ then
+  \[
+    T T^\dagger = (U \Lambda U^{-1}) (U \Lambda^\dagger U^{-1}) = U (\Lambda \Lambda^\dagger) U^{-1} = U (\Lambda^\dagger \Lambda) U^{-1} = T^\dagger T.
+  \]
+  Here, $\Lambda^\dagger \Lambda = \Lambda \Lambda^\dagger$ because $\Lambda$ is a diagonal matrix. 
+\end{proof}
+
+\begin{exercise}[simultaneous diagonalization]
+  \slogan{Commuting normal matrices can be simultaneously diagonalized}
+  Let $V$ be a finite-dimensional Hilbert space over $k = \mathbb{C}$. Suppose $T_1, T_2, \ldots, T_k$ are normal operators $V \to V$ such that $T_i T_j = T_j T_i$ for all $1 \le i, j \le k$. Show that there exists an isometry $U : \mathbb{C}^n \to V$ such that $U^{-1} T_i U$ is a diagonal matrix for all $1 \le i \le k$. 
+\end{exercise}
+
+\section{Positivity of operators}
+
+We now restrict our attention further to a smaller class of operators. 
+
+\begin{definition}
+  Let $V$ be a finite-dimensional Hilbert space. An operator $T : V \to V$ is called
+  \begin{itemize}
+    \item \textdef{positive definite}\index{positive definite} if it is self-adjoint and $\langle v, Tv \rangle > 0$ for all nonzero $v \in V$,
+    \item \textdef{positive semi-definite}\index{positive semi-definite} if it is self-adjoint and $\langle v, Tv \rangle \ge 0$ for all $v \in V$. 
+  \end{itemize}
+\end{definition}
+
+Clearly, being positive definite is a stronger condition than being positive semi-definite, as the terminology suggests. 
+
+\begin{exercise}
+  \slogan{Positive definite operators correspond to inner products}
+  Let $V$ be a finite-dimensional Hilbert space. Show that the sesquilinear form
+  \[
+    V \times V \to k; \quad (x, y) \mapsto \langle x, Ty \rangle
+  \]
+  defines an inner product on $V$ if and only if $T : V \to V$ is positive definite. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V, W$ be finite-dimensional Hilbert spaces, and let $T : V \to W$ be a linear operator. Show that $T^\dagger T : V \to V$ is positive semi-definite. 
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space and $T : V \to V$ be a self-adjoint operator. 
+  \begin{enumerate}
+    \item[(a)] Show that $T$ is positive definite if and only if all the eigenvalues of $T$ are positive.
+    \item[(b)] Show that $T$ is positive semi-definite if and only if all the eigenvalues of $T$ are nonnegative. 
+  \end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Positive semi-definite plus invertible is positive definite}
+  Let $V$ be a finite-dimensional Hilbert space, and $T : V \to V$ be a positive semi-definite operator. If $T$ is invertible, show that $T$ is positive definite. Conversely, show that a positive definite operator is necessarily invertible. 
+\end{exercise}
+
+The good thing about positive definite or semi-definite operators is that there are many things we can do with positive numbers, e.g., taking the square root. Let $T : V \to V$ be a positive semi-definite operator. Apply the spectral theorem to get a decomposition
+\[
+  T = U \Lambda U^{-1}.
+\]
+The condition that $T$ is positive semi-definite is equivalent to all the diagonal entries of $\Lambda$ being nonnegative. Then we can define $\sqrt{\Lambda}$ as the diagonal matrix with diagonal entries the square root of the diagonal entries of $\Lambda$. Then it is clear that $(\sqrt{\Lambda})^2 = \Lambda$. Moreover, if we define the \textdef{square root}\index{square root of an operator} of $T$ as
+\[
+  \sqrt{T} = U \sqrt{\Lambda} U^{-1},
+\]
+then $\sqrt{T}$ is positive semi-definite and $(\sqrt{T})^2 = T$. An uncomfortable fact about this construction is that the decomposition $T = U \Lambda U^{-1}$ is not unique. However, the following proposition tells us that the square root is well-defined. 
+
+\begin{proposition}
+  \slogan{Positive square root of a positive semi-definite operator is unique}
+  Let $V$ be a finite-dimensional Hilbert space, and let $T : V \to V$ be a positive semi-definite operator. Then there exists a unique positive semi-definite operator $S : V \to V$ such that $S^2 = T$. 
+\end{proposition}
+
+\begin{proof}
+  Existence of $S$ is demonstrated by the above construction. Let us now consider a positive semi-definite $S$ such that $S^2 = T$. Since both $S$ and $T$ are positive semi-definite, the spectral theorem gives decompositions
+  \begin{align*}
+    V &= \bigoplus_{\lambda \ge 0} V_{\lambda}^{(S)}, \quad V_{\lambda}^{(S)} = \ker (S - \lambda I), \\
+    V &= \bigoplus_{\lambda \ge 0} V_{\lambda}^{(T)}, \quad V_{\lambda}^{(T)} = \ker (T - \lambda I).
+  \end{align*}
+  Then for $v \in V_\lambda^{(S)}$ we have $S^2 v = S (\lambda v) = \lambda^2 v$, and hence $V_{\lambda}^{(S)} \subseteq V_{\lambda^2}^{(T)}$. Since $V = \bigoplus_{\lambda \ge 0} V_{\lambda}^{(S)} = \bigoplus_{\lambda \ge 0} V_{\lambda^2}^{(T)}$, we have $V_{\lambda}^{(S)} = V_{\lambda^2}^{(T)}$ for all $\lambda \ge 0$. Therefore $S v = \sqrt{\lambda} v$ for $v \in V_\lambda^{(T)} = V_{\sqrt{\lambda}}^{(S)}$. This uniquely determines $S$. 
+\end{proof}
+
+Obviously, if we do not require $S$ to be positive semi-definite, there can be many self-adjoint $S$ such that $S^2 = T$. For instance, take $S = \pm I$ and $T = I$. In this case, we will have $V_{\lambda}^{(T)} = V_{\sqrt{\lambda}}^{(S)} \oplus V_{-\sqrt{\lambda}}^{(S)}$ in the above proof. 
+
+\begin{exercise}
+  \slogan{One can take the cube root of a self-adjoint operator}
+  Let $V$ be a finite-dimensional Hilbert space and $T : V \to V$ be a self-adjoint operator (not necessarily positive definite). Show that there exists a unique self-adjoint operator $S : V \to V$ such that $S^3 = T$. Moreover, show that $S$ is positive semi-definite if $T$ is positive semi-definite. 
+\end{exercise}
+
+\sectionline
+
+We have noted that $T^\dagger T$ is positive semi-definite for every linear operator $T$. There is a decomposition based on this fact. 
+
+\begin{theorem}[polar decomposition] \index{polar decomposition}
+  \slogan{Every linear operator has a polar decomposition}
+  Let $V$ be a finite-dimensional Hilbert space, and let $T : V \to V$ be a linear operator. There exists a unitary operator $U : V \to V$ and a positive semi-definite operator $P : V \to V$ such that
+  \[
+    T = UP.
+  \]
+  Moreover, if $T$ is invertible, such a decomposition is unique. 
+\end{theorem}
+
+\begin{proof}
+  Note that if $T = UP$ then $T^\dagger T = (P U^{-1}) (UP) = P^2$. So the only choice we have is $P = \sqrt{T^\dagger T}$, which makes sense since $T^\dagger T$ is positive semi-definite. It now suffices to show that there is a unitary matrix $U$ such that
+  \[
+    T = U \sqrt{T^\dagger T}.
+  \]
+  By Lemma~\ref{lem:5.5.left_mult_by_unitary}, we need only check that $\lVert Tv \rVert = \lVert \sqrt{T^\dagger T} v \rVert$. But
+  \[
+    \lVert Tv \rVert^2 = \langle Tv, Tv \rangle = \langle v, T^\dagger T v \rangle = \langle v, (\sqrt{T^\dagger T})^2 v \rangle = \lVert \sqrt{T^\dagger T} v \rVert^2
+  \]
+  because $\sqrt{T^\dagger T}$ is self-adjoint. 
+
+  If $T$ is invertible, $U$ is uniquely determined by the formula $U = T P^{-1}$. 
+\end{proof}
+
+\begin{lemma} \label{lem:5.5.left_mult_by_unitary}
+  Let $V, W$ be finite-dimensional Hilbert spaces, and let $T, S : V \to W$ be linear operators. If $\lVert Tv \rVert = \lVert Sv \rVert$ for all $v \in V$, then there exists an isometry $U : W \to W$ such that $S = UT$. 
+\end{lemma}
+
+\begin{proof}
+  The condition implies that $Tv = 0$ if and only if $Sv = 0$, i.e., $\ker T = \ker S$. By the first isomorphism theorem, there exists a linear isomorphism $U_0 : \im T \to \im S$ such that $U_0 T = S$. 
+  \[ \begin{tikzcd}
+      V \arrow{r}{T} \arrow{dr}[']{S} & \im T \arrow[dashed]{d}{U_0}[']{\cong} \\ & \im S
+  \end{tikzcd} \]
+  The condition $\lVert Tv \rVert = \lVert Sv \rVert$ implies that $U_0$ is further an isometry. 
+
+  Let $w_1, \ldots, w_n$ be an orthonormal basis of $W$ such that $w_1, \ldots, w_k$ is an orthonormal basis of $\im T \subseteq W$. Since $U_0$ is an isometry, the images $U_0 w_1, \ldots, U_0 w_k$ form an orthonormal basis of $\im S \subseteq W$. We now extend $U_0 w_1, \ldots, U_0 w_k$ to an orthonormal basis $U_0 w_1, \ldots, U_0 w_k, \tilde{w}_{k+1}, \ldots, \tilde{w}_n$ of $W$. Now we can extend $U_0 : \im T \to \im S$ to $U : W \to W$ by defining
+  \[
+    U w_i = \begin{cases} U_0 w_i & \text{if } 1 \le i \le k \\ \tilde{w}_{i} & \text{if } k+1 \le i \le n. \end{cases}
+  \]
+  Because $U$ sends an orthonormal basis to an orthonormal basis, it is an isometry. Moreover, $S = UT$ by construction. 
+\end{proof}
+
+\begin{exercise}
+  Find a polar decomposition for the matrix
+  \[
+    T = \begin{bmatrix} 3 & 4 & 4 & 3 \\ 1 & -2 & -2 & 1 \\ 3 & 2 & -2 & -3 \\ 1 & 0 & 0 & -1 \end{bmatrix}.
+  \]
+\end{exercise}
+
+\begin{exercise} \label{exer:5.5.singular_decomp_for_square}
+  Let $V$ be a finite-dimensional Hilbert space, and let $T : V \to V$ be a linear operator. Show that there exist isometries $U : k^n \to V$ and $W : V \to k^n$ and an $n \times n$ diagonal matrix $\Lambda$ with nonnegative diagonal entries such that
+  \[
+    T = U \Lambda W.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  Let $V$ be a finite-dimensional Hilbert space, and let $T : V \to V$ be a linear operator. Show that the eigenvalues of $T^\dagger T$ and of $T T^\dagger$ are identical. 
+\end{exercise}
+
+The above decomposition $T = U \Lambda W$ is called \textdef{singular value decomposition}\index{singular value decomposition}. But the interesting fact is that this decomposition holds for rectangular matrices as well. 
+
+\begin{theorem}[singular value decomposition] 
+  \slogan{Every linear operator has a singular value decomposition}
+  Let $H, G$ be finite-dimensional Hilbert spaces with $n=\dim H$ and $m=\dim G$, and let $T : H \to G$ be a linear operator. Then there exist isometries $U : k^m \to G$ and $V : H \to k^n$, and a diagonal matrix with nonnegative diagonal entries $\Sigma : k^n \to k^m$ such that 
+  \[
+    T = U \Sigma V. 
+  \]
+  (Here, a diagonal rectangular matrix is a matrix $\Sigma = (\sigma_{ij})$ such that $\sigma_{ij} = 0$ if $i \neq j$.)
+\end{theorem}
+
+\begin{proof}
+  Note that if we have a singular decomposition for $T^\dagger$, say $T^\dagger = U \Sigma V$, then we can take the adjoint of both sides and get
+  \[
+    T = V^\dagger \Sigma^\dagger U^\dagger.
+  \]
+  Here, $V^\dagger$ and $U^\dagger$ are isometries as well, and hence we get a singular decomposition for $T$. Thus we may prove existence of a singular decomposition either for $T$ or $T^\dagger$, and hence we may as well assume that $n = \dim H \le \dim G = m$.
+
+  Because $\dim H \le \dim G$, there exists a linear subspace $G_0 \subseteq G$ such that $\im T \subseteq G_0$ and $\dim G_0 = \dim H$. Let us factor $T : H \to G$ as $T_0 : H \to G_0$ composed with $i : G_0 \hookrightarrow G$. Sending an orthonormal basis of $G_0$ to an orthonormal basis of $H$ defines an isometry $\Phi : G_0 \to H$. 
+  \[ \begin{tikzcd}
+      H \arrow{r}{T_0} & G_0 \arrow[hook]{r}{i} \arrow[shift left]{d}{\Phi} & G \\
+      & H \arrow[shift left]{u}{\Phi^{-1}}
+  \end{tikzcd} \]
+  
+  We can now apply Exercise~\ref{exer:5.5.singular_decomp_for_square} to the operator $\Phi T_0 : H \to H$. This gives a decomposition
+  \[
+    \Phi T_0 = U \Sigma V, \quad T_0 = (\Phi^{-1} U) \Sigma V.
+  \]
+  But this $T_0$ is an operator $H \to G_0$, and to get the original $T$, we need to compose with the inclusion $i : G_0 \hookrightarrow G$. So
+  \[
+    T = i (\Phi^{-1} U) \Sigma V.
+  \]
+
+  We need to take care of the embedding $i$. At this point, the operator $(\Phi^{-1} U) : k^n \to G_0$ is a composition of isometries, hence also isometry. Then we extend this isometry $\Phi^{-1} U$ to an isometry $\tilde{U} : k^m \to G$ so that the following diagram commutes. 
+  \[ \begin{tikzcd}
+      k^n \arrow{r}{\Sigma} \arrow{dr}[']{\tilde{\Sigma}} & k^n \arrow[hook]{d} \arrow{r}{\Phi^{-1} U} & G_0 \arrow[hook]{d}{i} \\
+      & k^m \arrow[dashed]{r}{\tilde{U}} & G
+  \end{tikzcd} \]
+  (To see existence of $\tilde{U}$, we can use Lemma~\ref{lem:5.5.left_mult_by_unitary}. It is not hard to verify that the two operators $k^n \to k^m$ and $i \Phi^{-1} U$ satisfy the assumptions.) Now the composition $\tilde{\Sigma} : k^n \xrightarrow{\Sigma} k^n \hookrightarrow k^m$ is a diagonal matrix, and $\tilde{U}$ is a unitary operator so that $i \Phi^{-1} U \Sigma = \tilde{U} \tilde{\Sigma}$. Then
+  \[
+    T = \tilde{U} \tilde{\Sigma} V.
+  \]
+  This finishes the proof.
+\end{proof}
+
+\begin{exercise}
+  Show that in the singular value decomposition of $T$, the diagonal entries of $\Sigma$ (including multiplicities) do not depend on the decomposition. The set of diagonal entries is called the \textdef{singular values}\index{singular value} of $T$. 
+\end{exercise}
+
+For instance, the singular values of a self-adjoint operator are the absolute values of its eigenvalues. 
+
+\begin{exercise}
+  Find the singular value decomposition of the matrix
+  \[
+    T = \begin{bmatrix} 1 & 7 & -1 & -7 \\ 7 & -1 & -7 & 1 \\ 5 & 5 & 5 & 5 \end{bmatrix}.
+  \]
+\end{exercise}
+
+\begin{exercise}
+  \slogan{Singular values measure the distance from the space of operators with small rank}
+  Let $V, W$ be finite-dimensional Hilbert spaces, and let $T : V \to W$ be a linear operator. Let the singular values of $T$ be
+  \[
+    s_1 \ge s_2 \ge \cdots \ge s_n \ge 0,
+  \]
+  where $n = \min(\dim V, \dim W)$. Show that
+  \[
+    s_k = \min\{ \lVert T - L \rVert : (L : V \to W) \text{ is a linear operator with } \rank L < k \},
+  \]
+  for $1 \le k \le n$. 
+\end{exercise}
+
+
