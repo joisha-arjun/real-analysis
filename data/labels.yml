@@ -1,2 +1,30 @@
-labels: {}
-aliases: {}
+labels:
+  basic-topology.metric-spaces:
+    type: section
+    number: "2.1"
+    title: "Metric Spaces"
+    path: /basic-topology/metric-spaces/
+    anchor: top
+    available: true
+    aliases: []
+
+  basic-topology.metric-spaces.metric-space:
+    type: definition
+    number: "2.1.1"
+    title: ""
+    path: /basic-topology/metric-spaces/
+    anchor: metric-spaces.metric-space
+    available: true
+    aliases: ["def:metric-space"]
+
+  basic-topology.metric-spaces.remark-1:
+    type: remark
+    number: "2.1.2"
+    title: ""
+    path: /basic-topology/metric-spaces/
+    anchor: metric-spaces.remark-1
+    available: true
+    aliases: []
+
+aliases:
+  "def:metric-space": basic-topology.metric-spaces.metric-space

@@ -1,2 +1,10 @@
-letters: []
-entries: []
+letters:
+  - M
+entries:
+  - term: metric space
+    letter: M
+    occurrences:
+      - path: /basic-topology/metric-spaces/
+        anchor: idx-basic-topology-metric-space
+        context: Definition 2.1.1
+    letter_anchor: true

@@ -271,6 +271,34 @@ HILBERT_SECTIONS = {
     "Positivity of operators": ("hilbert.positivity", "positivity-of-operators", "5.5"),
 }
 
+TOPOLOGY_SECTIONS = {
+    "Metric Spaces": (
+        "basic-topology.metric-spaces",
+        "metric-spaces",
+        "2.1",
+    ),
+    "Compact Sets": (
+        "basic-topology.compact-sets",
+        "compact-sets",
+        "2.2",
+    ),
+    "Perfect Sets": (
+        "basic-topology.perfect-sets",
+        "perfect-sets",
+        "2.3",
+    ),
+    "Connected Sets": (
+        "basic-topology.connected-sets",
+        "connected-sets",
+        "2.4",
+    ),
+    "Exercises": (
+        "basic-topology.exercises",
+        "exercises",
+        "2.5",
+    ),
+}
+
 MODULE_SECTIONS = {
     "Commutative rings": ("modules.rings", "commutative-rings", "4.1"),
     "Modules": ("modules.modules", "modules", "4.2"),
@@ -1093,6 +1121,33 @@ def convert_hilbert(output_root: Path) -> dict[str, object]:
     sections_data = [{"label":i,"type":"section","number":n,"title":t,"path":f"/linear-algebra-over-r-and-c/{s}/","anchor":"top","available":True,"aliases":[]} for t,(i,s,n) in HILBERT_SECTIONS.items()]
     return {"labels":labels,"index":indexes,"diagrams":sorted(diagrams),"figures":[],"sections":sections_data}
 
+def convert_topology(output_root: Path) -> dict[str, object]:
+    source = (ROOT / "latex" / "02Topology.tex").read_text(encoding="utf-8")
+    source = re.sub(r"^\s*%.*$", "", source, flags=re.MULTILINE)
+    intro, sections = split_source(source)
+    labels, indexes, diagrams = [], [], {}
+    counts: Counter[str] = Counter()
+    chapter_dir = output_root / "content" / "basic-topology"
+    chapter_dir.mkdir(parents=True, exist_ok=True)
+    chapter_state = ConversionState("Basic Topology", "2", "/basic-topology/", [], [], namespace="basic-topology", index_counts=counts)
+    (chapter_dir / "_index.md").write_text(
+        "+++\ntitle = \"Basic Topology\"\ntemplate = \"chapter.html\"\npage_template = \"page.html\"\nsort_by = \"weight\"\nweight = 20\n[extra]\nbook_id = \"basic-topology\"\nnumber = 2\n+++\n\n" + convert_plain(intro, chapter_state, "Chapter 2"), encoding="utf-8")
+    diagram_ids = {}
+    for weight, (title, body) in enumerate(sections, 1):
+        section_id, slug, number = TOPOLOGY_SECTIONS[title]
+        state = ConversionState(title, number, f"/basic-topology/{slug}/", infer_semantic_labels(body, section_id), diagram_ids.get(title, []), namespace="basic-topology", index_counts=counts)
+        body = replace_diagrams(body, state)
+        converted = convert_fragment(body, state, f"§{number} {title}") + render_footnotes(state)
+        if state.label_index != len(state.labels) or state.diagram_index != len(state.diagrams): raise ValueError(f"{title}: conversion metadata mismatch")
+        page_dir = chapter_dir / slug; page_dir.mkdir(parents=True, exist_ok=True)
+        (page_dir / "index.md").write_text(f'+++\ntitle = "{title}"\ntemplate = "page.html"\nweight = {weight*10}\n[extra]\nbook_id = "{section_id}"\nnumber = "{number}"\nsource = "latex/02Topology.tex"\n+++\n\n{converted}', encoding="utf-8")
+        labels += state.label_records; indexes += state.index_records; diagrams.update(state.diagram_sources)
+    diagram_dir = output_root / "diagrams" / "src"; diagram_dir.mkdir(parents=True, exist_ok=True)
+    for identifier, source_text in diagrams.items(): (diagram_dir / f"{identifier}.tex").write_text(source_text, encoding="utf-8")
+    sections_data = [{"label":i,"type":"section","number":n,"title":t,"path":f"/basic-topology/{s}/","anchor":"top","available":True,"aliases":[]} for t,(i,s,n) in TOPOLOGY_SECTIONS.items()]
+    return {"labels":labels,"index":indexes,"diagrams":sorted(diagrams),"figures":[],"sections":sections_data}
+
+
 
 def strip_unnumbered_chapter(source: str) -> str:
     source = re.sub(r"\\chapter\*\{[^}]+\}\s*\\addcontentsline\{[^}]+\}\{[^}]+\}\{[^}]+\}", "", source, count=1)
@@ -1122,13 +1177,7 @@ def convert_epilogue(output_root: Path) -> dict[str, object]:
 
 
 CONVERTERS = {
-    "sets": (convert_sets, 1),
-    "vector-spaces": (convert_vector_spaces, 2),
-    "multilinear": (convert_multilinear, 3),
-    "modules": (convert_modules, 4),
-    "hilbert": (convert_hilbert, 5),
-    "preface": (convert_preface, "Preface"),
-    "epilogue": (convert_epilogue, "Epilogue"),
+    "basic-topology": (convert_topology, 2),
 }
 
 GENERATED_CONTENT_DIRS = (
@@ -1140,7 +1189,6 @@ GENERATED_CONTENT_DIRS = (
     "linear-algebra-without-division",
     "linear-algebra-over-r-and-c",
 )
-
 
 def clean_generated(output_root: Path) -> None:
     for name in GENERATED_CONTENT_DIRS:

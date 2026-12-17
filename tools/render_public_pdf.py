@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIR = ROOT / "latex"
-OUTPUT = ROOT / "static" / "downloads" / "LinAlg.pdf"
+OUTPUT = ROOT / "static" / "downloads" / "RealAnalysis.pdf"
 INDEX_ENTRY = re.compile(r"\\indexentry\{(.*)\|hyperpage\}\{([^}]*)\}")
 
 
@@ -66,18 +66,18 @@ def main() -> None:
             shutil.copy2(source, work / source.name)
 
         subprocess.run(
-            ["tectonic", "--keep-intermediates", "LinAlg.tex"],
+            ["tectonic", "--keep-intermediates", "RealAnalysis.tex"],
             cwd=work,
             check=True,
         )
-        build_index(work / "LinAlg.idx", work / "LinAlg.ind")
+        build_index(work / "RealAnalysis.idx", work / "RealAnalysis.ind")
         subprocess.run(
-            ["tectonic", "--keep-intermediates", "--reruns", "1", "LinAlg.tex"],
+            ["tectonic", "--keep-intermediates", "--reruns", "1", "RealAnalysis.tex"],
             cwd=work,
             check=True,
         )
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(work / "LinAlg.pdf", OUTPUT)
+        shutil.copy2(work / "RealAnalysis.pdf", OUTPUT)
 
     print(f"wrote {OUTPUT.relative_to(ROOT)}")
 

@@ -24,9 +24,9 @@ DIAGRAMS_FILE = ROOT / "data" / "diagrams.yml"
 INDEX_FILE = ROOT / "data" / "index.yml"
 PILOT = ROOT / "content" / "vector-spaces" / "products-and-direct-sums" / "index.md"
 PILOT_PATH = "/vector-spaces/products-and-direct-sums/"
-SOURCE = ROOT / "latex" / "02VecSp.tex"
+SOURCE = ROOT / "latex" / "02Topology.tex"
 PUBLIC = ROOT / "public"
-DOWNLOAD_PDF = ROOT / "static" / "downloads" / "LinAlg.pdf"
+DOWNLOAD_PDF = ROOT / "static" / "downloads" / "RealAnalysis.pdf"
 
 NUMBERED_TYPES = {
     "theorem",
@@ -288,7 +288,7 @@ def validate_sets_structure(validation: Validation, labels: dict[str, dict[str, 
     validation.note("Chapter 1 structure: " + ", ".join(f"{kind}={count}" for kind, count in actual.items()))
 
 
-def validate_vector_spaces_structure(
+def validate_topology_structure(
     validation: Validation,
     labels: dict[str, dict[str, object]],
     aliases: dict[str, str],
@@ -296,15 +296,11 @@ def validate_vector_spaces_structure(
     source = SOURCE.read_text(encoding="utf-8")
     section_matches = list(re.finditer(r"\\section\{([^}]+)\}(?:\s*\\label\{[^}]+\})?", source))
     slugs = {
-        "Fields": "fields",
-        "Vector spaces": "vector-spaces",
-        "Matrices": "matrices",
-        "Products and direct sums": "products-and-direct-sums",
-        "Subspaces and quotients": "subspaces-and-quotients",
-        "Vector spaces from linear maps": "vector-spaces-from-linear-maps",
-        "Bases and dimension": "bases-and-dimension",
-        "Dual spaces": "dual-spaces",
-        "Linear algebra in combinatorics": "linear-algebra-in-combinatorics",
+        "Metric Spaces": "metric-spaces",
+        "Compact Sets": "compact-sets",
+        "Perfect Sets": "perfect-sets",
+        "Connected Sets": "connected-sets",
+        "Exercises": "exercises",
     }
     types = sorted(NUMBERED_TYPES)
     totals = Counter()
@@ -314,10 +310,10 @@ def validate_vector_spaces_structure(
         title = match.group(1)
         end = section_matches[index].start() if index < len(section_matches) else len(source)
         section_source = source[match.end() : end]
-        path = ROOT / "content" / "vector-spaces" / slugs[title] / "index.md"
+        path = ROOT / "content" / "basic-topology" / slugs[title] / "index.md"
         markdown = path.read_text(encoding="utf-8")
         section_number = f"2.{index}"
-        web_path = f"/vector-spaces/{slugs[title]}/"
+        web_path = f"/basic-topology/{slugs[title]}/"
 
         expected = {kind: len(re.findall(rf"\\begin\{{{kind}\}}", section_source)) for kind in types}
         expected["proof"] = len(re.findall(r"\\begin\{proof\}", section_source))
@@ -351,8 +347,8 @@ def validate_vector_spaces_structure(
         validation.check(used == registered, f"{section_number} registry/component mismatch: registry-only={sorted(registered-used)}, content-only={sorted(used-registered)}")
 
     markdown = "\n".join(
-        (ROOT / "content" / "vector-spaces" / slug / "index.md").read_text(encoding="utf-8")
-        for slug in slugs.values()
+        (ROOT / "content" / "basic-topology" / slug / "index.md").read_text(encoding="utf-8")
+        for slug in (slugs[m.group(1)] for m in section_matches)
     )
     expected_diagrams = len(re.findall(r"\\begin\{tikzcd\}", source)) + len(re.findall(r"\\begin\{figure\}", source))
     actual_diagrams = len(re.findall(r"<book\.diagram\b", markdown))
@@ -686,12 +682,7 @@ def main() -> int:
             validation.check(old in labels[new].get("aliases", []), f"alias {old} is not listed on {new}")
 
     validate_source_graph(validation)
-    validate_pilot_structure(validation, labels, aliases)
-    validate_sets_structure(validation, labels, aliases)
-    validate_vector_spaces_structure(validation, labels, aliases)
-    validate_multilinear_structure(validation, labels, aliases)
-    validate_modules_structure(validation, labels, aliases)
-    validate_hilbert_and_backmatter(validation, labels, aliases)
+    validate_topology_structure(validation, labels, aliases)
     validate_math_source(validation)
     validate_index(validation)
     validate_diagrams(validation)

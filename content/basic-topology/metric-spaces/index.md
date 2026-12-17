@@ -1,22 +1,18 @@
 +++
 title = "Metric Spaces"
 template = "page.html"
-weight = 20
-draft = true
+weight = 10
 [extra]
 book_id = "basic-topology.metric-spaces"
 number = "2.1"
+source = "latex/02Topology.tex"
 +++
 
-We begin by introducing the notion of a finite set.
-
-{% <book.definition label="def:finite-set"> %}
-
-A set $X$ is said to be **finite** if there exists
-$n \in \mathbb{Z}_{\geq 0}$ and a bijection
-
-$$
-f : X \to \{1,\ldots,n\}.
-$$
-
+{% <book.definition label="basic-topology.metric-spaces.metric-space"> %}
+A <dfn>metric space</dfn>{{ <book.index anchor="idx-basic-topology-metric-space" /> }}
+is a set $X$ equipped with a metric $d$.
 {% </book.definition> %}
+
+{% <book.remark label="basic-topology.metric-spaces.remark-1"> %}
+See Definition {{ <book.ref label="def:metric-space" /> }}.
+{% </book.remark> %}
